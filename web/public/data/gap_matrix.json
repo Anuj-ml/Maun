@@ -1,0 +1,151 @@
+{
+  "clusters": [
+    "cluster_digital_arrest",
+    "cluster_kyc_freeze",
+    "cluster_electricity_disconnect"
+  ],
+  "languages": [
+    "hi",
+    "en",
+    "ta",
+    "bn",
+    "mr",
+    "or"
+  ],
+  "cells": [
+    {
+      "cluster_id": "cluster_digital_arrest",
+      "lang": "hi",
+      "warnings": 1,
+      "reports": 0,
+      "status": "warned"
+    },
+    {
+      "cluster_id": "cluster_digital_arrest",
+      "lang": "en",
+      "warnings": 1,
+      "reports": 0,
+      "status": "warned"
+    },
+    {
+      "cluster_id": "cluster_digital_arrest",
+      "lang": "ta",
+      "warnings": 1,
+      "reports": 0,
+      "status": "warned"
+    },
+    {
+      "cluster_id": "cluster_digital_arrest",
+      "lang": "bn",
+      "warnings": 0,
+      "reports": 0,
+      "status": "nodata"
+    },
+    {
+      "cluster_id": "cluster_digital_arrest",
+      "lang": "mr",
+      "warnings": 0,
+      "reports": 1,
+      "status": "gap"
+    },
+    {
+      "cluster_id": "cluster_digital_arrest",
+      "lang": "or",
+      "warnings": 0,
+      "reports": 1,
+      "status": "gap"
+    },
+    {
+      "cluster_id": "cluster_kyc_freeze",
+      "lang": "hi",
+      "warnings": 1,
+      "reports": 0,
+      "status": "warned"
+    },
+    {
+      "cluster_id": "cluster_kyc_freeze",
+      "lang": "en",
+      "warnings": 1,
+      "reports": 0,
+      "status": "warned"
+    },
+    {
+      "cluster_id": "cluster_kyc_freeze",
+      "lang": "ta",
+      "warnings": 0,
+      "reports": 1,
+      "status": "gap"
+    },
+    {
+      "cluster_id": "cluster_kyc_freeze",
+      "lang": "bn",
+      "warnings": 1,
+      "reports": 0,
+      "status": "warned"
+    },
+    {
+      "cluster_id": "cluster_kyc_freeze",
+      "lang": "mr",
+      "warnings": 1,
+      "reports": 0,
+      "status": "warned"
+    },
+    {
+      "cluster_id": "cluster_kyc_freeze",
+      "lang": "or",
+      "warnings": 0,
+      "reports": 0,
+      "status": "nodata"
+    },
+    {
+      "cluster_id": "cluster_electricity_disconnect",
+      "lang": "hi",
+      "warnings": 1,
+      "reports": 0,
+      "status": "warned"
+    },
+    {
+      "cluster_id": "cluster_electricity_disconnect",
+      "lang": "en",
+      "warnings": 1,
+      "reports": 0,
+      "status": "warned"
+    },
+    {
+      "cluster_id": "cluster_electricity_disconnect",
+      "lang": "ta",
+      "warnings": 0,
+      "reports": 0,
+      "status": "nodata"
+    },
+    {
+      "cluster_id": "cluster_electricity_disconnect",
+      "lang": "bn",
+      "warnings": 0,
+      "reports": 1,
+      "status": "gap"
+    },
+    {
+      "cluster_id": "cluster_electricity_disconnect",
+      "lang": "mr",
+      "warnings": 0,
+      "reports": 1,
+      "status": "gap"
+    },
+    {
+      "cluster_id": "cluster_electricity_disconnect",
+      "lang": "or",
+      "warnings": 0,
+      "reports": 0,
+      "status": "nodata"
+    }
+  ],
+  "speakers": {
+    "hi": 528347193,
+    "en": 259678,
+    "ta": 69026881,
+    "bn": 97237669,
+    "mr": 83026680,
+    "or": 37521324
+  }
+}

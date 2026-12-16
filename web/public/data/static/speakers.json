@@ -1,0 +1,30 @@
+{
+  "source": "Census of India 2011, Statement 1 / Table C-16: Distribution of the 22 Scheduled Languages and English (Mother Tongue / First-Language Speakers)",
+  "note": "Speaker counts reflect first-language (mother tongue) speakers in Census 2011. Headline gap speaker counts in Maun are index-based estimates summing speakers of languages marked 'gap' for a given scam cluster.",
+  "total_india_2011": 1210854977,
+  "speakers": {
+    "hi": 528347193,
+    "bn": 97237669,
+    "mr": 83026680,
+    "te": 81127740,
+    "ta": 69026881,
+    "gu": 55492554,
+    "ur": 50772631,
+    "kn": 43706512,
+    "or": 37521324,
+    "ml": 34838819,
+    "pa": 33124726,
+    "as": 15311351,
+    "mai": 13583464,
+    "sat": 7368192,
+    "ks": 6797587,
+    "ne": 2926168,
+    "sd": 2772264,
+    "doi": 2596767,
+    "kok": 2256502,
+    "mni": 1761079,
+    "brx": 1482929,
+    "sa": 24821,
+    "en": 259678
+  }
+}

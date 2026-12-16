@@ -1,0 +1,28 @@
+:root {
+  /* Night World (ref-01, ref-02, ref-05) */
+  --midnight: #0a1026;
+  --harbor: #152142;
+  --harbor-edge: rgba(240, 236, 227, 0.14);
+  --lamp: #f4c77b;
+  --lamp-core: #ffe8b3;
+  --static: #e0457b;
+  --fog: #94a3c4;
+  --ink-night: #f0ece3;
+
+  /* Paper Evidence World (ref-10, ref-11, ref-12) */
+  --cobalt: #1848d8;
+  --paper: #f3ebdd;
+  --paper-proof: #f5f2e9;
+  --excerpt: #eed5dc;
+  --receipt: #f4e49c;
+  --ink: #191b22;
+  --ink-muted: #4b5060;
+  --amber-deep: #b8681c;
+  --rule-paper: rgba(25, 27, 34, 0.16);
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", "Noto Sans Devanagari", serif;
+  --font-chapter: "Barlow Condensed", "Inter", sans-serif;
+  --font-body: "Newsreader", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Oriya", "Noto Sans Gurmukhi", "Noto Naskh Arabic", "Noto Sans Ol Chiki", "Noto Sans Meetei Mayek", serif;
+  --font-ui: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Oriya", "Noto Sans Gurmukhi", "Noto Naskh Arabic", "Noto Sans Ol Chiki", "Noto Sans Meetei Mayek", system-ui, sans-serif;
+}

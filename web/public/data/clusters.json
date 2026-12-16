@@ -1,0 +1,138 @@
+[
+  {
+    "cluster_id": "cluster_digital_arrest",
+    "scam_type": "digital_arrest",
+    "medoid_id": "w_da_en_1",
+    "member_ids": [
+      "w_da_hi_1",
+      "w_da_en_1",
+      "w_da_ta_1",
+      "s_da_hi_1",
+      "s_da_mr_1",
+      "r_da_mr_1",
+      "r_da_or_1"
+    ],
+    "by_lang": {
+      "hi": {
+        "warnings": 1,
+        "reports": 0,
+        "exemplars": 1
+      },
+      "en": {
+        "warnings": 1,
+        "reports": 0,
+        "exemplars": 0
+      },
+      "ta": {
+        "warnings": 1,
+        "reports": 0,
+        "exemplars": 0
+      },
+      "mr": {
+        "warnings": 0,
+        "reports": 1,
+        "exemplars": 1
+      },
+      "or": {
+        "warnings": 0,
+        "reports": 1,
+        "exemplars": 0
+      },
+      "bn": {
+        "warnings": 0,
+        "reports": 0,
+        "exemplars": 0
+      }
+    }
+  },
+  {
+    "cluster_id": "cluster_kyc_freeze",
+    "scam_type": "kyc_freeze",
+    "medoid_id": "w_kyc_en_1",
+    "member_ids": [
+      "w_kyc_hi_1",
+      "w_kyc_en_1",
+      "w_kyc_bn_1",
+      "w_kyc_mr_1",
+      "s_kyc_hi_1",
+      "s_kyc_ta_1",
+      "r_kyc_ta_1"
+    ],
+    "by_lang": {
+      "hi": {
+        "warnings": 1,
+        "reports": 0,
+        "exemplars": 1
+      },
+      "en": {
+        "warnings": 1,
+        "reports": 0,
+        "exemplars": 0
+      },
+      "bn": {
+        "warnings": 1,
+        "reports": 0,
+        "exemplars": 0
+      },
+      "mr": {
+        "warnings": 1,
+        "reports": 0,
+        "exemplars": 0
+      },
+      "ta": {
+        "warnings": 0,
+        "reports": 1,
+        "exemplars": 1
+      },
+      "or": {
+        "warnings": 0,
+        "reports": 0,
+        "exemplars": 0
+      }
+    }
+  },
+  {
+    "cluster_id": "cluster_electricity_disconnect",
+    "scam_type": "electricity_disconnect",
+    "medoid_id": "w_el_en_1",
+    "member_ids": [
+      "w_el_hi_1",
+      "w_el_en_1",
+      "s_el_hi_1",
+      "r_el_bn_1",
+      "r_el_mr_1"
+    ],
+    "by_lang": {
+      "hi": {
+        "warnings": 1,
+        "reports": 0,
+        "exemplars": 1
+      },
+      "en": {
+        "warnings": 1,
+        "reports": 0,
+        "exemplars": 0
+      },
+      "bn": {
+        "warnings": 0,
+        "reports": 1,
+        "exemplars": 0
+      },
+      "mr": {
+        "warnings": 0,
+        "reports": 1,
+        "exemplars": 0
+      },
+      "ta": {
+        "warnings": 0,
+        "reports": 0,
+        "exemplars": 0
+      },
+      "or": {
+        "warnings": 0,
+        "reports": 0,
+        "exemplars": 0
+      }
+    }
+  }
+]

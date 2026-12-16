@@ -1,0 +1,67 @@
+[
+  {
+    "cluster_id": "cluster_digital_arrest",
+    "nodes": [
+      {
+        "id": "s_da_hi_1",
+        "date": "2026-10-03",
+        "lang": "hi"
+      },
+      {
+        "id": "w_da_hi_1",
+        "date": "2026-10-05",
+        "lang": "hi"
+      },
+      {
+        "id": "w_da_en_1",
+        "date": "2026-10-05",
+        "lang": "en"
+      },
+      {
+        "id": "w_da_ta_1",
+        "date": "2026-10-12",
+        "lang": "ta"
+      },
+      {
+        "id": "s_da_mr_1",
+        "date": "2026-11-02",
+        "lang": "mr"
+      },
+      {
+        "id": "r_da_mr_1",
+        "date": "2026-11-10",
+        "lang": "mr"
+      },
+      {
+        "id": "r_da_or_1",
+        "date": "2026-11-18",
+        "lang": "or"
+      }
+    ],
+    "edges": [
+      {
+        "from": "s_da_hi_1",
+        "to": "w_da_en_1",
+        "sim_delta": 0.84
+      },
+      {
+        "from": "w_da_en_1",
+        "to": "w_da_ta_1",
+        "sim_delta": 0.81
+      },
+      {
+        "from": "w_da_hi_1",
+        "to": "s_da_mr_1",
+        "sim_delta": 0.79
+      },
+      {
+        "from": "s_da_mr_1",
+        "to": "r_da_or_1",
+        "sim_delta": 0.74
+      }
+    ],
+    "emerging": [
+      "r_da_or_1"
+    ]
+  }
+]

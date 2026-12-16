@@ -56,8 +56,8 @@ FORBIDDEN_STRINGS = [
 ]
 
 SECRET_PATTERNS = [
-    re.compile(r"sk-[A-Za-z0-9_-]{16,}"),
-    re.compile(r"PARAM2_API_KEY\s*=\s*['\"]?sk-"),
+    re.compile(r"(?<![A-Za-z0-9_-])sk-(?=.*[A-Z0-9])[A-Za-z0-9_-]{16,}"),
+    re.compile(r"PARAM2_API_KEY\s*=\s*['\"]?[A-Za-z0-9_-]{8,}"),
 ]
 
 SKIP_DIRS = {".git", "node_modules", "web/dist", ".venv", "venv", "data/raw", "__pycache__"}

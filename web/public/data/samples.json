@@ -1,0 +1,152 @@
+[
+  {
+    "id": "sample_da_mr",
+    "label": "Marathi · Digital Arrest (constructed)",
+    "text": "तुमच्या आधारवर सिमकार्ड आणि मनी लाँड्रिंग केस आहे, लगेच व्हिडिओ कॉलवर या नाहीतर डिजिटल अटक होईल.",
+    "script": "devanagari",
+    "result": {
+      "status": "match",
+      "matches": [
+        {
+          "id": "w_da_hi_1",
+          "sim": 0.82
+        },
+        {
+          "id": "w_da_en_1",
+          "sim": 0.79
+        },
+        {
+          "id": "w_da_ta_1",
+          "sim": 0.76
+        }
+      ],
+      "pair_versions": [
+        "w_da_hi_1",
+        "w_da_en_1",
+        "w_da_ta_1"
+      ],
+      "scam_scores": {
+        "digital_arrest": 0.24,
+        "parcel_customs": 0.08,
+        "kyc_freeze": -0.02
+      },
+      "sentences": [
+        {
+          "text": "तुमच्या आधारवर सिमकार्ड आणि मनी लाँड्रिंग केस आहे, लगेच व्हिडिओ कॉलवर या नाहीतर डिजिटल अटक होईल.",
+          "start": 0,
+          "end": 99,
+          "score": 0.24,
+          "type": "digital_arrest",
+          "advisory_id": "w_da_hi_1"
+        }
+      ],
+      "neighbors": [
+        {
+          "id": "w_da_en_1",
+          "sim": 0.79
+        },
+        {
+          "id": "w_da_ta_1",
+          "sim": 0.76
+        },
+        {
+          "id": "s_da_hi_1",
+          "sim": 0.83
+        }
+      ]
+    }
+  },
+  {
+    "id": "sample_kyc_ta",
+    "label": "Tamil · KYC Freeze (constructed)",
+    "text": "உங்கள் வங்கி கணக்கு KYC முடக்கப்படும். உடனே லிங்கை கிளிக் செய்து OTP பகிரவும்.",
+    "script": "tamil",
+    "result": {
+      "status": "match",
+      "matches": [
+        {
+          "id": "w_kyc_en_1",
+          "sim": 0.81
+        },
+        {
+          "id": "w_kyc_hi_1",
+          "sim": 0.78
+        },
+        {
+          "id": "w_kyc_bn_1",
+          "sim": 0.75
+        }
+      ],
+      "pair_versions": [
+        "w_kyc_hi_1",
+        "w_kyc_en_1",
+        "w_kyc_bn_1",
+        "w_kyc_mr_1"
+      ],
+      "scam_scores": {
+        "kyc_freeze": 0.21,
+        "upi_refund_qr": 0.05,
+        "digital_arrest": -0.03
+      },
+      "sentences": [
+        {
+          "text": "உங்கள் வங்கி கணக்கு KYC முடக்கப்படும்.",
+          "start": 0,
+          "end": 37,
+          "score": 0.14,
+          "type": "kyc_freeze",
+          "advisory_id": "w_kyc_en_1"
+        },
+        {
+          "text": "உடனே லிங்கை கிளிக் செய்து OTP பகிரவும்.",
+          "start": 38,
+          "end": 78,
+          "score": 0.23,
+          "type": "kyc_freeze",
+          "advisory_id": "w_kyc_en_1"
+        }
+      ],
+      "neighbors": [
+        {
+          "id": "w_kyc_en_1",
+          "sim": 0.81
+        },
+        {
+          "id": "w_kyc_hi_1",
+          "sim": 0.78
+        },
+        {
+          "id": "w_kyc_bn_1",
+          "sim": 0.75
+        }
+      ]
+    }
+  },
+  {
+    "id": "sample_abstain_en",
+    "label": "English · Benign message (abstain)",
+    "text": "Meeting moved to 4 PM in conference room B. Please bring the Q3 budget sheet.",
+    "script": "latin",
+    "result": {
+      "status": "abstain",
+      "matches": [
+        {
+          "id": "w_kyc_en_1",
+          "sim": 0.29
+        }
+      ],
+      "pair_versions": [],
+      "scam_scores": {
+        "kyc_freeze": -0.11,
+        "digital_arrest": -0.14
+      },
+      "sentences": [],
+      "neighbors": [
+        {
+          "id": "l_en_1",
+          "sim": 0.31
+        }
+      ]
+    }
+  }
+]

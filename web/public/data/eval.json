@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "is_fixture": true,
+    "note": "Contract fixture only \u2014 replaced by real eval/run_all.py output."
+  },
+  "E1": {
+    "n": 0,
+    "recall_at_5_raw": 0.0,
+    "recall_at_5_centered": 0.0,
+    "alpha_sweep": []
+  },
+  "E2": {
+    "n": 0,
+    "tau_hi": 0.72,
+    "tau_lo": 0.56,
+    "precision": 0.0,
+    "coverage": 0.0
+  },
+  "E3": {
+    "n": 0,
+    "auroc_knn": 0.0,
+    "auroc_centroid": 0.0,
+    "fpr_at_tpr90": 0.0
+  },
+  "E4": {
+    "n": 0,
+    "purity_at_10_raw": 0.0,
+    "purity_at_10_centered": 0.0,
+    "ari": 0.0
+  },
+  "E5": {
+    "n": 40,
+    "status": "pending_human_audit"
+  },
+  "E6": {
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  "E7": {
+    "n": 100,
+    "status": "pending_human_audit"
+  },
+  "E8": {
+    "n": 0,
+    "romanized_delta_recall5": 0.0
+  }
+}
