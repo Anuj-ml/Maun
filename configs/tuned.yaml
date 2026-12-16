@@ -1,0 +1,11 @@
+# Dev-tuned thresholds — written by eval/tune.py (never edit by hand for test)
+alpha: 0.75
+tau_hi: 0.72
+tau_lo: 0.56
+tau_scam: 0.08
+tau_s: 0.10
+tau_c: 0.68
+tau_r: 0.62
+cluster_method: "mutual_knn"
+tuned_at: null
+dev_split_hash: null

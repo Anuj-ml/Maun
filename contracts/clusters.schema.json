@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Maun Clusters",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["cluster_id", "scam_type", "medoid_id", "member_ids", "by_lang"],
+    "properties": {
+      "cluster_id": {"type": "string"},
+      "scam_type": {"type": "string"},
+      "medoid_id": {"type": "string"},
+      "member_ids": {"type": "array", "items": {"type": "string"}},
+      "by_lang": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "required": ["warnings", "reports", "exemplars"],
+          "properties": {
+            "warnings": {"type": "integer", "minimum": 0},
+            "reports": {"type": "integer", "minimum": 0},
+            "exemplars": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    }
+  }
+}

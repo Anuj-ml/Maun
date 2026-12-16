@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Maun Corpus",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "type", "lang", "script", "text", "source", "url", "date", "verdict", "scam_type", "pair_id", "split", "constructed", "vec_idx"],
+    "properties": {
+      "id": {"type": "string"},
+      "type": {"type": "string", "enum": ["warning", "report", "scam_exemplar", "legit_exemplar"]},
+      "lang": {"type": "string"},
+      "script": {"type": "string"},
+      "text": {"type": "string", "maxLength": 300},
+      "source": {"type": "string"},
+      "url": {"type": "string"},
+      "date": {"type": ["string", "null"]},
+      "verdict": {"type": ["string", "null"], "enum": ["false", "misleading", "true", "advisory", null]},
+      "scam_type": {"type": ["string", "null"]},
+      "pair_id": {"type": ["string", "null"]},
+      "split": {"type": "string", "enum": ["dev", "test"]},
+      "constructed": {"type": "boolean"},
+      "vec_idx": {"type": "integer", "minimum": 0}
+    }
+  }
+}

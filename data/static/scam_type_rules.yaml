@@ -1,0 +1,81 @@
+# Auditable rule-based scam_type taxonomy mapping (no AI model labels).
+# Rules are evaluated in order; first match wins, else "other".
+scam_types:
+  digital_arrest:
+    - 'digital\s*arrest'
+    - 'डिजिटल\s*अरेस्ट'
+    - 'டிஜிட்டல்\s*கைது'
+    - 'ডিজিটাল\s*গ্রেপ্তার'
+    - 'ડિજિટલ\s*ધરપકડ'
+    - 'डिजिटल\s*अटक'
+    - 'cbi|ncb|ed\s+officer|trai\s+disconnect.*police|skype.*interrogation|video\s+call.*warrant'
+    - 'money\s+laundering.*arrest|наркотик|सुप्रीम\s*कोर्ट\s*वारंट'
+  parcel_customs:
+    - 'fedex|dhl|bluedart|customs|parcel.*drugs|mdma|passport.*parcel|courier.*seized'
+    - 'कस्टम.*पार्सल|पार्सल.*ड्रग्स|कोरियर.*जब्त'
+    - 'பார்சல்.*சுங்க|கொரியர்'
+    - 'পার্সেল.*কাস্টমস'
+  kyc_freeze:
+    - '\bkyc\b.*(expire|suspend|block|freeze|update|pending|deactivate)'
+    - 'account\s*(will\s*be\s*)?(block|freeze|suspend|close)|re-?kyc'
+    - 'केवाईसी|खाता\s*बंद|खाता\s*ब्लॉक|सिम\s*बंद'
+    - 'கேஒய்சி|வங்கி\s*கணக்கு\s*முடக்க'
+    - 'কেওয়াইসি|ব্যাংক\s*অ্যাকাউন্ট\s*বন্ধ'
+    - 'કેવાયસી|ખાતું\s*બંધ'
+    - 'केवायसी|खाते\s*बंद'
+  aadhaar_pan_update:
+    - 'aadhaar|aadhar|pan\s*card|uidai.*update|pan.*link|pan.*suspend'
+    - 'आधार|पैन\s*कार्ड|यूपीआई.*पैन'
+    - 'ஆதார்|பான்\s*கார்டு'
+    - 'আধার|প্যান\s*কার্ড'
+  electricity_disconnect:
+    - 'electricity|power\s*(supply|cut|disconnect)|bill\s*not\s*updated|meter\s*disconnect'
+    - 'बिजली\s*(का|बिल|कनेक्शन|काट)|विद्युत'
+    - 'மின்சார\s*கட்டணம்|மின்\s*இணைப்பு'
+    - 'বিদ্যুৎ\s*বিল|বিদ্যুৎ\s*সংযোগ'
+    - 'વીજ\s*બિલ|વીજળી\s*કનેક્શન'
+    - 'वीज\s*बिल'
+  upi_refund_qr:
+    - '\bupi\b.*(refund|cashback|pin|qr)|scan\s*qr.*receive|collect\s*request|phonepe|gpay|paytm.*refund'
+    - 'क्यूआर\s*कोड|यूपीआई\s*पिन|रिफंड.*यूपीआई|कैशबैक'
+    - 'கியூஆர்\s*கோட்|யுபிஐ'
+    - 'কিউআর\s*কোড|ইউপিআই'
+  fake_challan_apk:
+    - 'e-?challan|echallan|parivahan.*\.apk|traffic\s*challan|rto\s*challan|\.apk\b'
+    - 'ई-?चालान|ट्रैफिक\s*चालान|एपीके'
+    - 'இ-சலான்|போக்குவரத்து\s*அபராதம்'
+  investment_task:
+    - 'telegram\s*task|prepaid\s*task|crypto|forex|ipo\s*allotment|stock\s*tip|guaranteed\s*return|double\s*money|ponzi|sebi.*register'
+    - 'टेलीग्राम\s*टास्क|निवेश.*दोगुना|शेयर\s*बाजार\s*टिप्स|गैरंटीड\s*रिटर्न'
+    - 'முதலீடு|பங்குச்\s*சந்தை|டெலிகிராம்'
+    - 'বিনিয়োগ|টেলিগ্রাম\s*টাস্ক'
+  job_task:
+    - 'work\s*from\s*home|part[\s-]*time\s*job|like\s*youtube\s*video|review\s*hotel|amazon\s*job|data\s*entry\s*fee'
+    - 'वर्क\s*फ्रॉम\s*होम|पार्ट\s*टाइम\s*जॉब|नौकरी.*पंजीकरण|वीडियो\s*लाइक'
+    - 'வீட்டிலிருந்தே\s*வேலை|பகுதி\s*நேர\s*வேலை'
+    - 'ঘরে\s*বসে\s*কাজ|পার্ট\s*টাইম'
+  loan_app:
+    - 'instant\s*loan|loan\s*app|chinese\s*loan|harass.*loan|credit\s*limit\s*increase|rbi.*loan\s*app'
+    - 'लोन\s*ऐप|तुरंत\s*लोन|इंस्टेंट\s*लोन'
+    - 'உடனடி\s*கடன்|லோன்\s*ஆப்'
+    - 'তাৎক্ষণিক\s*ঋণ|লোন\s*অ্যাপ'
+  lottery_prize:
+    - 'kbc\s*lottery|kaun\s*banega|jackpot|lucky\s*draw|won\s*25\s*lakh|prize\s*money|whatsapp\s*winner'
+    - 'लॉटरी|केबीसी|इनाम|करोड़.*जीता|लकी\s*ड्रॉ'
+    - 'லாட்டரி|பரிசு'
+    - 'লটারি|পুরস্কার'
+  sextortion:
+    - 'sextortion|nude\s*video|video\s*call.*blackmail|intimate\s*video|morphed\s*photo'
+    - 'सेक्सटॉर्शन|अश्लील\s*वीडियो|ब्लैकमेल'
+  fake_customer_care:
+    - 'customer\s*care\s*number|helpline\s*number|anydesk|teamviewer|quicksupport|screen\s*shar'
+    - 'कस्टमर\s*केयर|हेल्पलाइन\s*नंबर|एनीडेस्क|स्क्रीन\s*शेयर'
+    - 'வாடிக்கையாளர்\s*சேவை'
+  fake_govt_scheme:
+    - 'pm[\s-]*kisan|free\s*laptop|free\s*scooter|free\s*recharge|sarkari\s*yojana|ayushman|ladli|solar\s*yojana|ration\s*card.*link|pib\s*fact\s*check|viral.*scheme'
+    - 'पीएम\s*किसान|मुफ्त\s*लैपटॉप|मुफ्त\s*रिचार्ज|सरकारी\s*योजना|फर्जी\s*योजना|राशन\s*कार्ड'
+    - 'இலவச\s*லேப்டாப்|இலவச\s*ரீசார்ஜ்|அரசு\s*திட்டம்'
+    - 'বিনামূল্যে\s*রিচার্জ|সরকারি\s*প্রকল্প'
+  miracle_cure:
+    - 'miracle\s*cure|diabetes\s*cure|cancer\s*cure|ayurvedic.*guarantee|weight\s*loss.*days|covid\s*cure'
+    - 'चमत्कारी\s*इलाज|शुगर\s*जड़\s*से|कैंसर\s*का\s*पक्का'

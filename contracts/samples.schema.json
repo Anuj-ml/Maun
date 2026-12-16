@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Maun Precomputed Samples",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "label", "text", "script", "result"],
+    "properties": {
+      "id": {"type": "string"},
+      "label": {"type": "string"},
+      "text": {"type": "string"},
+      "script": {"type": "string"},
+      "result": {
+        "type": "object",
+        "required": ["status", "matches", "pair_versions", "scam_scores", "sentences", "neighbors"],
+        "properties": {
+          "status": {"type": "string", "enum": ["match", "weak", "abstain"]},
+          "matches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "sim"],
+              "properties": {
+                "id": {"type": "string"},
+                "sim": {"type": "number"}
+              }
+            }
+          },
+          "pair_versions": {"type": "array", "items": {"type": "string"}},
+          "scam_scores": {"type": "object", "additionalProperties": {"type": "number"}},
+          "sentences": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text", "start", "end", "score", "type", "advisory_id"],
+              "properties": {
+                "text": {"type": "string"},
+                "start": {"type": "integer", "minimum": 0},
+                "end": {"type": "integer", "minimum": 0},
+                "score": {"type": "number"},
+                "type": {"type": ["string", "null"]},
+                "advisory_id": {"type": ["string", "null"]}
+              }
+            }
+          },
+          "neighbors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "sim"],
+              "properties": {
+                "id": {"type": "string"},
+                "sim": {"type": "number"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

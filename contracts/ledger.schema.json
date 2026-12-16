@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Maun API Call Ledger Summary",
+  "type": "object",
+  "required": ["total_calls", "total_texts", "by_purpose"],
+  "properties": {
+    "total_calls": {"type": "integer", "minimum": 0},
+    "total_texts": {"type": "integer", "minimum": 0},
+    "by_purpose": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["purpose", "n_calls", "n_texts", "dims", "instruction"],
+        "properties": {
+          "purpose": {"type": "string"},
+          "n_calls": {"type": "integer", "minimum": 0},
+          "n_texts": {"type": "integer", "minimum": 0},
+          "dims": {"type": "integer", "minimum": 1},
+          "instruction": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

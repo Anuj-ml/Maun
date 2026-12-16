@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Maun Gap Matrix",
+  "type": "object",
+  "required": ["clusters", "languages", "cells", "speakers"],
+  "properties": {
+    "clusters": {"type": "array", "items": {"type": "string"}},
+    "languages": {"type": "array", "items": {"type": "string"}},
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["cluster_id", "lang", "warnings", "reports", "status"],
+        "properties": {
+          "cluster_id": {"type": "string"},
+          "lang": {"type": "string"},
+          "warnings": {"type": "integer", "minimum": 0},
+          "reports": {"type": "integer", "minimum": 0},
+          "status": {"type": "string", "enum": ["warned", "gap", "nodata"]}
+        }
+      }
+    },
+    "speakers": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    }
+  }
+}

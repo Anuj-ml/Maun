@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Maun Lineage",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["cluster_id", "nodes", "edges", "emerging"],
+    "properties": {
+      "cluster_id": {"type": "string"},
+      "nodes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["id", "date", "lang"],
+          "properties": {
+            "id": {"type": "string"},
+            "date": {"type": "string"},
+            "lang": {"type": "string"}
+          }
+        }
+      },
+      "edges": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["from", "to", "sim_delta"],
+          "properties": {
+            "from": {"type": "string"},
+            "to": {"type": "string"},
+            "sim_delta": {"type": "number"}
+          }
+        }
+      },
+      "emerging": {"type": "array", "items": {"type": "string"}}
+    }
+  }
+}

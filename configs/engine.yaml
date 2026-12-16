@@ -1,0 +1,29 @@
+# Maun engine configuration (non-tuned defaults)
+seed: 42
+model_id: "bharatgenai/Param2-Embedding-1.4B"
+
+# Language-cone centering
+center_group: "script"          # "script" | "lang" (ablation)
+center_shrinkage_k: 20
+
+# Matching & evidence
+top_k_matches: 5
+top_k_evidence_neighbors: 3
+probe_k_neighbors: 5
+
+# Scam intent scoring (non-parametric kNN)
+scam_score_top_k: 3
+intent_instruction: "Represent whether this message asks the reader for money, credentials, or urgent action."
+
+# Sentence splitting & heatmap
+min_sentence_tokens: 4
+min_sentence_chars: 25
+
+# Clustering & lineage
+cluster_knn_k: 8
+cluster_min_size: 3
+
+# UMAP layout
+umap_n_neighbors: 15
+umap_min_dist: 0.1
+umap_metric: "cosine"

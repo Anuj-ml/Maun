@@ -1,0 +1,8 @@
+# Feature flags — decided empirically by API probe (docs/API_NOTES.md)
+use_instruction: false
+use_matryoshka: false
+dims_full: 2048
+batch_size: 32
+api_base_url: ""
+api_endpoint: "/v1/embeddings"
+model_id: "bharatgenai/Param2-Embedding-1.4B"
