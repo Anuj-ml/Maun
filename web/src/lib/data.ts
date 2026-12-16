@@ -50,18 +50,18 @@ export async function loadInitialData(): Promise<AppDataBundle> {
     indiaGeo,
     sampleChatText,
   ] = await Promise.all([
-    fetchJson<CorpusItem[]>("/data/corpus.json"),
-    fetchJson<ClusterItem[]>("/data/clusters.json"),
-    fetchJson<GapMatrix>("/data/gap_matrix.json"),
-    fetchJson<LineageCluster[]>("/data/lineage.json"),
-    fetchJson<SampleEntry[]>("/data/samples.json"),
-    fetchJson<Record<string, any>>("/data/eval.json"),
-    fetchJson<LedgerSummary>("/data/ledger.json"),
-    fetchJson<Record<string, LangMeta>>("/data/static/lang_names.json"),
-    fetchJson<LangRegions>("/data/static/lang_regions.json"),
-    fetchJson<{ speakers: Record<string, number> }>("/data/static/speakers.json"),
-    fetchJson<GeoJSON.FeatureCollection>("/data/india_states.json").catch(() => null),
-    fetch("/data/sample_chat.txt")
+    fetchJson<CorpusItem[]>("./data/corpus.json"),
+    fetchJson<ClusterItem[]>("./data/clusters.json"),
+    fetchJson<GapMatrix>("./data/gap_matrix.json"),
+    fetchJson<LineageCluster[]>("./data/lineage.json"),
+    fetchJson<SampleEntry[]>("./data/samples.json"),
+    fetchJson<Record<string, any>>("./data/eval.json"),
+    fetchJson<LedgerSummary>("./data/ledger.json"),
+    fetchJson<Record<string, LangMeta>>("./data/static/lang_names.json"),
+    fetchJson<LangRegions>("./data/static/lang_regions.json"),
+    fetchJson<{ speakers: Record<string, number> }>("./data/static/speakers.json"),
+    fetchJson<GeoJSON.FeatureCollection>("./data/india_states.json").catch(() => null),
+    fetch("./data/sample_chat.txt")
       .then((r) => (r.ok ? r.text() : ""))
       .catch(() => ""),
   ]);
@@ -70,7 +70,7 @@ export async function loadInitialData(): Promise<AppDataBundle> {
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 1800);
-    const hr = await fetch("/api/health", { signal: ctrl.signal });
+    const hr = await fetch("./api/health", { signal: ctrl.signal });
     clearTimeout(timer);
     if (hr.ok) {
       const h = (await hr.json()) as { mode?: string };
@@ -106,8 +106,8 @@ export async function loadInitialData(): Promise<AppDataBundle> {
 export async function ensureLayouts(bundle: AppDataBundle): Promise<{ raw: LayoutData; centered: LayoutData }> {
   if (!bundle.layoutRaw || !bundle.layoutCentered) {
     const [raw, centered] = await Promise.all([
-      fetchJson<LayoutData>("/data/layout_raw.json"),
-      fetchJson<LayoutData>("/data/layout_centered.json"),
+      fetchJson<LayoutData>("./data/layout_raw.json"),
+      fetchJson<LayoutData>("./data/layout_centered.json"),
     ]);
     bundle.layoutRaw = raw;
     bundle.layoutCentered = centered;

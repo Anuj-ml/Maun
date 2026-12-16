@@ -3,3 +3,7 @@
 Log autonomous defaults and schema/contract changes as one line each.
 
 - `2026-12-17`: `.gitignore` includes `!.env.example` after `.env.*` so the template stays tracked while `.env` and secrets stay ignored.
+- `2026-12-17`: Google News RSS editions that silently fall back to `feed_lang=hi` (`ur`, `kn`, `or`, `as`, `ne`, etc.) are filtered out by declared-language vs `script_of()` validation; `kn`, `or`, `ur`, `ne` are sourced from native RSS (`kannada.oneindia.com`, `dharitri.com`, `feeds.bbci.co.uk`).
+- `2026-12-17`: Until real `data/vectors/raw_default.npy` lands, `web/public/data/` keeps the consistent contract fixture bundle so all V0-V5 views and `samples.json` IDs stay aligned, while `data/processed/corpus.json` holds the frozen 12,391-item real corpus.
+- `2026-12-17`: Simplified `web/public/data/india_states.json` to 107 KB with top-3 largest rings per MultiPolygon sorted by planar area before striding and D3 spherical clockwise outer-ring winding.
+- `2026-12-17`: Added static `web/public/api/health` snapshot fallback and `base: "./"` in Vite so static snapshot builds run with zero console errors at both `/` and GitHub Pages `/Maun/`.

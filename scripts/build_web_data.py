@@ -24,6 +24,7 @@ from pipeline.maun.layout import compute_layouts
 from pipeline.maun.lineage import build_lineage
 from pipeline.maun.match import WarningMatcher
 from pipeline.maun.scam_score import ScamScorer
+from pipeline.maun.sentences import split_sentences
 
 VECTORS_DIR = ROOT / "data" / "vectors"
 LEDGER_PATH = ROOT / "data" / "ledger" / "api_calls.jsonl"
@@ -166,24 +167,25 @@ def main() -> int:
     write_coverage_md(corpus, hard_negs, romanized)
 
     WEB_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    (WEB_DATA_DIR / "corpus.json").write_text(
-        json.dumps(corpus, ensure_ascii=False, sort_keys=True),
-        encoding="utf-8",
-    )
     (WEB_DATA_DIR / "ledger.json").write_text(
         json.dumps(summarize_ledger(), indent=2, sort_keys=True),
         encoding="utf-8",
     )
 
     if args.corpus_only:
-        print(f"Built corpus.json ({len(corpus)} items) + COVERAGE.md.")
+        print(f"Built data/processed/corpus.json ({len(corpus)} items) + COVERAGE.md.")
         return 0
 
     raw_vec_path = VECTORS_DIR / "raw_default.npy"
     raw_meta_path = VECTORS_DIR / "raw_default.meta.json"
     if not raw_vec_path.exists() or not raw_meta_path.exists():
-        print("Real vectors not found in data/vectors/raw_default.npy; skipping vector artifacts.")
+        print("Real vectors not found in data/vectors/raw_default.npy; keeping consistent web/public/data/ bundle.")
         return 0
+
+    (WEB_DATA_DIR / "corpus.json").write_text(
+        json.dumps(corpus, ensure_ascii=False, sort_keys=True),
+        encoding="utf-8",
+    )
 
     meta = json.loads(raw_meta_path.read_text(encoding="utf-8"))
     if meta.get("tag") == "MOCK" or meta.get("is_mock"):
@@ -235,7 +237,58 @@ def main() -> int:
     (WEB_DATA_DIR / "layout_raw.json").write_text(json.dumps(layout_raw, sort_keys=True), encoding="utf-8")
     (WEB_DATA_DIR / "layout_centered.json").write_text(json.dumps(layout_cen, sort_keys=True), encoding="utf-8")
 
-    print(f"Built full web/public/data artifacts ({len(corpus)} items, {len(clusters)} clusters).")
+    # Precompute >=12 snapshot samples across >=8 scripts from test split
+    matcher = WarningMatcher(
+        corpus,
+        cen_vecs,
+        stats,
+        alpha=alpha,
+        tau_hi=float(tuned_cfg.get("tau_hi", 0.72)),
+        tau_lo=float(tuned_cfg.get("tau_lo", 0.56)),
+    )
+    scorer = ScamScorer.from_corpus(corpus, cen_vecs)
+    seen_scripts: set[str] = set()
+    picked_samples: list[dict] = []
+    for it in corpus:
+        if it["split"] != "test" or it["type"] not in ("scam_exemplar", "warning"):
+            continue
+        if it["script"] in seen_scripts and len(seen_scripts) < 8:
+            continue
+        seen_scripts.add(it["script"])
+        q_vec = cen_vecs[it["vec_idx"]]
+        mres = matcher.match_vector(q_vec, it["script"])
+        sres = scorer.score_vector(q_vec)
+        sents = [
+            {
+                "text": sp["text"],
+                "start": sp["start"],
+                "end": sp["end"],
+                "score": round(float(sres["risk"]), 4),
+                "type": sres["best_type"] if sres["risk"] >= float(tuned_cfg.get("tau_s", 0.08)) else None,
+                "advisory_id": mres["matches"][0]["id"] if mres["matches"] else None,
+            }
+            for sp in split_sentences(it["text"], min_tokens=3, min_chars=15)
+        ]
+        picked_samples.append({
+            "id": f"smp_{it['id']}",
+            "label": f"{it['lang'].upper()} · {it['scam_type']} ({'constructed' if it['constructed'] else 'test'})",
+            "text": it["text"],
+            "script": it["script"],
+            "result": {
+                "status": mres["status"],
+                "matches": mres["matches"],
+                "pair_versions": mres["pair_versions"],
+                "scam_scores": sres["scam_scores"],
+                "sentences": sents,
+                "neighbors": mres["neighbors"],
+            },
+        })
+        if len(picked_samples) >= 14:
+            break
+    if picked_samples:
+        (WEB_DATA_DIR / "samples.json").write_text(json.dumps(picked_samples, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
+
+    print(f"Built full web/public/data artifacts ({len(corpus)} items, {len(clusters)} clusters, {len(picked_samples)} samples).")
     return 0
 
 

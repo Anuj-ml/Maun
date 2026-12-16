@@ -138,8 +138,8 @@ textarea {
   border: none;
   background: transparent;
   color: var(--fog);
-  font-size: 12px;
-  padding: 6px 2px;
+  font-size: 11px;
+  padding: 6px 1px;
   cursor: pointer;
   border-top: 2px solid transparent;
 }
