@@ -1,0 +1,14 @@
+.env
+.env.*
+*.key
+.git
+.playwright-mcp
+data/raw
+data/vectors/raw_*.npy
+data/vectors/cache
+docs
+tests
+web/node_modules
+web/dist
+__pycache__
+*.pyc
