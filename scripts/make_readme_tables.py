@@ -52,10 +52,27 @@ def render_tables() -> str:
         f"| E1 Cross-lingual retrieval | MRR | {e1.get('mrr_raw', 0)} | {e1.get('mrr_centered', 0)} | {e1.get('n', 0)} |",
         f"| E2 Abstention | Precision / Coverage | — | {e2.get('precision', 0)} / {e2.get('coverage', 0)} | {e2.get('n', 0)} |",
         f"| E3 Scam intent | AUROC (Centroid vs kNN) | {e3.get('auroc_centroid', 0)} | {e3.get('auroc_knn', 0)} | {e3.get('n', 0)} |",
+        *(
+            [f"| E3 Scam intent (instruction) | AUROC (Intent instruction) | {e3.get('auroc_centroid', 0)} | {e3.get('auroc_instruction')} | {e3.get('n', 0)} |"]
+            if e3.get("auroc_instruction") is not None
+            else []
+        ),
         f"| E4 Language collapse | Language Purity@10 | {e4.get('purity_at_10_raw', 0)} | {e4.get('purity_at_10_centered', 0)} | {e4.get('n', 0)} |",
         f"| E6 Chat scan (constructed) | Precision / Recall | — | {e6.get('precision', 0)} / {e6.get('recall', 0)} | {e6.get('n', 0)} |",
-        f"| E8 Romanized slice (constructed) | Δ Recall@5 | — | {e8.get('romanized_delta_recall5', 0)} | {e8.get('n_romanized_constructed', 0)} |",
+        f"| E8 Romanized slice (constructed) | Recall@5 (Δ vs clean) | {e1.get('recall_at_5_centered', 0)} | {e8.get('romanized_recall_at_5', 0)} ({e8.get('romanized_delta_recall5', 0):+}) | {e8.get('n_romanized_constructed', 0)} |",
         "",
+    ])
+    if e1.get("dims_sweep"):
+        lines.extend([
+            "### Matryoshka Dimension Sweep (`E1`, centered)",
+            "",
+            "| Dims | Recall@5 | MRR | FP16 Vector Size (MB) |",
+            "|---:|---:|---:|---:|",
+        ])
+        for row in e1["dims_sweep"]:
+            lines.append(f"| {row['dims']} | {row['recall_at_5']} | {row['mrr']} | {row['payload_mb_fp16']} |")
+        lines.append("")
+    lines.extend([
         "### Corpus Coverage (`data/processed/COVERAGE.md`)",
         "",
     ])

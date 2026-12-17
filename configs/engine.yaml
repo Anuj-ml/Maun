@@ -1,6 +1,6 @@
 # Maun engine configuration (non-tuned defaults)
 seed: 42
-model_id: "bharatgenai/Param2-Embedding-1.4B"
+model_id: "param2-embedding"
 
 # Language-cone centering
 center_group: "script"          # "script" | "lang" (ablation)

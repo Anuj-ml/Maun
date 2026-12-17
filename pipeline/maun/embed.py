@@ -33,9 +33,9 @@ def load_features(path: Path = FEATURES_PATH) -> dict:
             "use_matryoshka": False,
             "dims_full": 2048,
             "batch_size": 32,
-            "api_base_url": "",
+            "api_base_url": "https://api-3cf4b59f.bharatgen.com",
             "api_endpoint": "/v1/embeddings",
-            "model_id": "bharatgenai/Param2-Embedding-1.4B",
+            "model_id": "param2-embedding",
         }
     return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
 
@@ -189,7 +189,7 @@ def embed(
 
     text_list = list(texts)
     cfg = features or load_features()
-    model_id = str(cfg.get("model_id", "bharatgenai/Param2-Embedding-1.4B"))
+    model_id = str(cfg.get("model_id", "param2-embedding"))
     use_instruction = bool(cfg.get("use_instruction", False))
     use_matryoshka = bool(cfg.get("use_matryoshka", False))
     dims_full = int(cfg.get("dims_full", 2048))

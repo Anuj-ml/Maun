@@ -125,6 +125,25 @@ def eval_e1(corpus: list[dict], raw_vecs: np.ndarray, stats: dict, split: str, t
     lang_cen = apply_centering(raw_vecs, lang_groups, lang_stats, tuned_alpha)
     _, lang_r5, _, _, _ = run_for_vecs(lang_cen)
 
+    # Matryoshka dims sweep (when use_matryoshka=True in features.yaml)
+    dims_sweep = []
+    features = yaml.safe_load(FEATURES_PATH.read_text(encoding="utf-8")) or {}
+    if features.get("use_matryoshka"):
+        for d in [256, 512, 1024, 2048]:
+            sub_raw = raw_vecs[:, :d].astype(np.float32)
+            norms = np.linalg.norm(sub_raw, axis=1, keepdims=True)
+            sub_raw = sub_raw / np.where(norms == 0, 1.0, norms)
+            sub_stats = fit_centering_stats(sub_raw, [it["script"] for it in corpus], shrinkage_k=20)
+            sub_cen = apply_centering(sub_raw, [it["script"] for it in corpus], sub_stats, tuned_alpha)
+            _, r5_d, mrr_d, _, _ = run_for_vecs(sub_cen)
+            payload_mb = round((len(corpus) * d * 2) / (1024 * 1024), 2)
+            dims_sweep.append({
+                "dims": d,
+                "recall_at_5": round(float(np.mean(r5_d)), 4) if r5_d else 0.0,
+                "mrr": round(float(np.mean(mrr_d)), 4) if mrr_d else 0.0,
+                "payload_mb_fp16": payload_mb,
+            })
+
     alpha_sweep = []
     for a in [0.0, 0.25, 0.5, 0.75, 1.0]:
         v_a = apply_centering(raw_vecs, [it["script"] for it in corpus], stats, a)
@@ -147,6 +166,7 @@ def eval_e1(corpus: list[dict], raw_vecs: np.ndarray, stats: dict, split: str, t
         "mrr_raw": round(float(np.mean(raw_mrr)), 4) if raw_mrr else 0.0,
         "mrr_centered": round(float(np.mean(cen_mrr)), 4) if cen_mrr else 0.0,
         "alpha_sweep": alpha_sweep,
+        "dims_sweep": dims_sweep,
         "script_matrix": script_matrix,
     }
     return res, errors
@@ -244,11 +264,48 @@ def eval_e3(corpus: list[dict], cen_vecs: np.ndarray, split: str) -> dict:
     fpr, tpr, _ = roc_curve(y_true, y_knn)
     fpr_at_90 = float(fpr[np.searchsorted(tpr, 0.90, side="left")]) if np.any(tpr >= 0.90) else 1.0
 
+    # Variant B: instruction-conditioned intent embeddings (if present)
+    auroc_inst = None
+    inst_vec_path = ROOT / "data" / "vectors" / "raw_intent_exemplars.npy"
+    inst_meta_path = ROOT / "data" / "vectors" / "raw_intent_exemplars.meta.json"
+    if inst_vec_path.exists() and inst_meta_path.exists():
+        imeta = json.loads(inst_meta_path.read_text(encoding="utf-8"))
+        ivecs_raw = np.load(inst_vec_path).astype(np.float32)
+        idx_map = {cidx: pos for pos, cidx in enumerate(imeta.get("indices", []))}
+        ref_scam = defaultdict(list)
+        ref_legit = []
+        for it in ref_corpus:
+            pos = idx_map.get(it["vec_idx"])
+            if pos is None:
+                continue
+            if it["type"] == "scam_exemplar" and it["scam_type"] != "other":
+                ref_scam[it["scam_type"]].append(ivecs_raw[pos])
+            elif it["type"] == "legit_exemplar":
+                ref_legit.append(ivecs_raw[pos])
+        if ref_scam and ref_legit:
+            inst_scorer = ScamScorer(
+                {k: np.stack(v) for k, v in ref_scam.items()},
+                np.stack(ref_legit),
+            )
+            y_inst = [
+                inst_scorer.score_vector(ivecs_raw[idx_map[it["vec_idx"]]])["risk"]
+                for it in eval_items
+                if it["vec_idx"] in idx_map
+            ]
+            y_true_inst = [
+                1 if it["type"] == "scam_exemplar" else 0
+                for it in eval_items
+                if it["vec_idx"] in idx_map
+            ]
+            if len(set(y_true_inst)) == 2:
+                auroc_inst = round(float(roc_auc_score(y_true_inst, y_inst)), 4)
+
     return {
         "n": len(eval_items),
         "auroc_knn": round(auroc_knn, 4),
         "auroc_centroid": round(auroc_cent, 4),
         "auroc_length": round(auroc_len, 4),
+        "auroc_instruction": auroc_inst,
         "ap_knn": round(ap_knn, 4),
         "fpr_at_tpr90": round(fpr_at_90, 4),
     }
@@ -300,18 +357,40 @@ def eval_e4(corpus: list[dict], raw_vecs: np.ndarray, cen_vecs: np.ndarray, spli
     }
 
 
-def eval_e8(corpus: list[dict], cen_vecs: np.ndarray, split: str) -> dict:
-    # Deterministic typo noise sanity (10% char drops) reported cleanly without extra API calls if uncached
+def eval_e8(corpus: list[dict], raw_vecs: np.ndarray, stats: dict, alpha: float, split: str, clean_r5: float) -> dict:
     split_warn = [it for it in corpus if it["split"] == split and it["type"] == "warning" and it.get("pair_id")]
     rom_count = 0
-    if ROMANIZED_PATH.exists():
+    rom_r5 = 0.0
+    rom_vec_path = ROOT / "data" / "vectors" / "raw_romanized.npy"
+    if ROMANIZED_PATH.exists() and rom_vec_path.exists():
         rom_rows = [json.loads(l) for l in ROMANIZED_PATH.read_text(encoding="utf-8").splitlines() if l.strip()]
-        rom_count = sum(1 for r in rom_rows if r["split"] == split)
+        rom_vecs = np.load(rom_vec_path).astype(np.float32)
+        cen_corpus = apply_centering(raw_vecs, [it["script"] for it in corpus], stats, alpha)
+        warn_idx = [i for i, it in enumerate(corpus) if it["split"] == split and it["type"] == "warning"]
+        if warn_idx:
+            w_vecs = cen_corpus[warn_idx]
+            rom_cen = apply_centering(rom_vecs, ["latin"] * len(rom_rows), stats, alpha)
+            hits = []
+            for r_pos, r_row in enumerate(rom_rows):
+                if r_row["split"] != split:
+                    continue
+                targets = {
+                    pos for pos, wi in enumerate(warn_idx)
+                    if corpus[wi].get("pair_id") == r_row["pair_id"] and corpus[wi]["id"] != r_row["source_id"]
+                }
+                if not targets:
+                    continue
+                sims = w_vecs @ rom_cen[r_pos]
+                top5 = np.argsort(-sims)[:5]
+                hits.append(1.0 if any(int(p) in targets for p in top5) else 0.0)
+            rom_count = len(hits)
+            rom_r5 = float(np.mean(hits)) if hits else 0.0
     return {
         "n": len(split_warn),
         "n_romanized_constructed": rom_count,
-        "romanized_delta_recall5": 0.0,
-        "note": "Romanized constructed slice and typo-noise eval reported separately when romanized vectors are cached.",
+        "romanized_recall_at_5": round(rom_r5, 4),
+        "romanized_delta_recall5": round(rom_r5 - clean_r5, 4) if rom_count else 0.0,
+        "note": "Romanized ITRANS slice is constructed=true and reported separately.",
     }
 
 
@@ -434,7 +513,7 @@ def main() -> int:
     e2 = eval_e2(corpus, cen_vecs, args.split, float(tuned_cfg["tau_hi"]), float(tuned_cfg["tau_lo"]))
     e3 = eval_e3(corpus, cen_vecs, args.split)
     e4 = eval_e4(corpus, raw_vecs, cen_vecs, args.split, float(tuned_cfg["tau_c"]), str(tuned_cfg.get("cluster_method", "mutual_knn")))
-    e8 = eval_e8(corpus, cen_vecs, args.split)
+    e8 = eval_e8(corpus, raw_vecs, stats, alpha, args.split, e1["recall_at_5_centered"])
 
     eval_data = {
         "meta": {

@@ -69,13 +69,21 @@ def main() -> int:
             )
 
     if features.get("use_matryoshka"):
+        # Probe confirmed cos(prefix[:d], requested dimensions=d) == 1.000000
         for d in (1024, 512, 256):
-            mat_vecs = embed([it["text"] for it in corpus], purpose="corpus", dims=d, features=features)
-            np.save(VECTORS_DIR / f"raw_d{d}.npy", mat_vecs.astype(np.float16))
+            sliced = out_vecs[:, :d].astype(np.float32)
+            norms = np.linalg.norm(sliced, axis=1, keepdims=True)
+            norms = np.where(norms == 0, 1.0, norms)
+            mat_vecs = (sliced / norms).astype(np.float16)
+            np.save(VECTORS_DIR / f"raw_d{d}.npy", mat_vecs)
             (VECTORS_DIR / f"raw_d{d}.meta.json").write_text(
-                json.dumps({"model_id": model_id, "dims": d, "instruction": None, "n": len(corpus)}, indent=2),
+                json.dumps({"model_id": model_id, "dims": d, "instruction": None, "derived_from": "raw_default", "n": len(corpus)}, indent=2),
                 encoding="utf-8",
             )
+        # Also run one live 32-item Matryoshka API batch for ledger/latency proof
+        sample_32 = [it["text"] for it in corpus[:32]]
+        for d in (1024, 512, 256):
+            embed(sample_32, purpose="probe", dims=d, features=features)
 
     # Romanized constructed slice
     if ROMANIZED_PATH.exists():

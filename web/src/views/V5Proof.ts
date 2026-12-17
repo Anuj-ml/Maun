@@ -47,7 +47,7 @@ export function renderV5Proof(container: HTMLElement, bundle: AppDataBundle): vo
   c3.appendChild(createLeaderCallout(`E3 Scam AUROC (n=${e3.n ?? 0})`, `${Number(e3.auroc_knn ?? 0).toFixed(3)}`, "#B8681C"));
   const e3Sub = document.createElement("div");
   e3Sub.style.cssText = "font-size:13px;color:var(--ink-muted);margin-top:6px;";
-  e3Sub.textContent = `Centroid baseline: ${Number(e3.auroc_centroid ?? 0).toFixed(3)} · FPR@TPR0.9: ${Number(e3.fpr_at_tpr90 ?? 0).toFixed(3)}`;
+  e3Sub.textContent = `Centroid: ${Number(e3.auroc_centroid ?? 0).toFixed(3)}${e3.auroc_instruction != null ? ` · Instruction: ${Number(e3.auroc_instruction).toFixed(3)}` : ""} · FPR@TPR0.9: ${Number(e3.fpr_at_tpr90 ?? 0).toFixed(3)}`;
   c3.appendChild(e3Sub);
 
   const c4 = document.createElement("div");
@@ -213,6 +213,25 @@ export function renderV5Proof(container: HTMLElement, bundle: AppDataBundle): vo
     </ul>
   `;
 
-  paper.append(metricsRow, bubbleSection, ledgerSection, covSection, limSection);
+  // Optional Matryoshka dims sweep (only rendered if present in eval.json)
+  const dimsSweep = Array.isArray(e1.dims_sweep) ? e1.dims_sweep : [];
+  let matSection: HTMLElement | null = null;
+  if (dimsSweep.length > 0) {
+    matSection = document.createElement("section");
+    matSection.style.cssText = "margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--rule-paper);";
+    matSection.innerHTML = `
+      <h2 class="chapter-title" style="font-size:24px;margin:0 0 6px;">Matryoshka dimension sweep (E1)</h2>
+      <table style="width:100%;max-width:520px;border-collapse:collapse;font-size:13px;" class="tabular">
+        <thead><tr style="border-bottom:1.5px solid #191B22;text-align:left;"><th style="padding:5px;">Dims</th><th style="padding:5px;text-align:right;">Recall@5</th><th style="padding:5px;text-align:right;">MRR</th><th style="padding:5px;text-align:right;">FP16 size (MB)</th></tr></thead>
+        <tbody>
+          ${dimsSweep.map((r: any) => `<tr style="border-bottom:1px solid var(--rule-paper);"><td style="padding:5px;">${r.dims}</td><td style="padding:5px;text-align:right;">${(r.recall_at_5 * 100).toFixed(1)}%</td><td style="padding:5px;text-align:right;">${Number(r.mrr).toFixed(3)}</td><td style="padding:5px;text-align:right;">${r.payload_mb_fp16}</td></tr>`).join("")}
+        </tbody>
+      </table>
+    `;
+  }
+
+  paper.append(metricsRow);
+  if (matSection) paper.append(matSection);
+  paper.append(bubbleSection, ledgerSection, covSection, limSection);
   container.append(topNight, torn, paper);
 }

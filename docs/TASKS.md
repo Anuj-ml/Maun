@@ -6,7 +6,7 @@ Tick a box only when its **Done when** is verified by running it. Commit + push 
 
 - [x] **[D] Repo skeleton.** Layout from `SPEC.md` §6, `.gitignore` (`.env`, `data/raw/`), `CLAUDE.md` symlink to `AGENTS.md`, empty `STATUS/DECISIONS/BLOCKERS/HUMAN.md`, `Makefile` (`make all`, `make audit`, `make web`). Done when: fresh clone → `make audit` passes.
 - [x] **[D] `scripts/audit_models.py` + pre-push hook.** Fails on forbidden imports/strings (`AGENTS.md` §1.6) in any tracked file outside `docs/`. Done when: a test file importing `torch` makes it fail.
-- [ ] **[B] API probe.** Read `docs/API_NOTES.md`. Call the API once with a tiny batch; record: endpoint/auth shape, max batch, rate limits, output dim, and whether `instruction` and `dimensions` work. Write facts into `API_NOTES.md` and `configs/features.yaml`. Done when: both feature flags are decided by observation, not assumption.
+- [x] **[B] API probe.** Read `docs/API_NOTES.md`. Call the API once with a tiny batch; record: endpoint/auth shape, max batch, rate limits, output dim, and whether `instruction` and `dimensions` work. Write facts into `API_NOTES.md` and `configs/features.yaml`. Done when: both feature flags are decided by observation, not assumption.
 - [x] **[B] `embed.py` + cache + ledger + `script.py`** with unit tests. Done when: second identical call makes zero network requests and the ledger shows exactly one entry.
 - [x] **[A] Contract fixtures.** `contracts/*.schema.json` + `contracts/fixtures/*` (≈30 items, 6 languages, mix of warned/gap/nodata). Done when: Lane C can render every view from fixtures.
 - [x] **[A] Static data:** `speakers.json`, `lang_regions.json`, `lang_names.json`. Done when: all 22 scheduled languages + English present with sources noted.
