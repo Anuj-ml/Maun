@@ -1,0 +1,7 @@
+{
+  "model_id": "param2-embedding",
+  "dims": 2048,
+  "instruction": null,
+  "constructed": true,
+  "n": 80
+}

@@ -2,7 +2,7 @@ import * as d3 from "d3";
 import { createHexLanguageDock } from "../components/HexLanguageDock";
 import { createTornEdgeSvg } from "../components/TornEdge";
 import type { AppDataBundle } from "../lib/data";
-import { formatIndianNumber, labelScamType } from "../lib/script";
+import { clusterChipLabel, formatIndianNumber, rankFeaturedClusters } from "../lib/script";
 import type { GapCell, ViewId } from "../lib/types";
 
 export function renderV0Map(
@@ -11,13 +11,14 @@ export function renderV0Map(
   onNavigate: (view: ViewId) => void,
 ): void {
   container.innerHTML = "";
-  const clusters = bundle.clusters;
+  const clusters = rankFeaturedClusters(bundle.clusters, bundle.gapMatrix);
   if (!clusters.length) {
     container.innerHTML = `<p style="color:var(--fog);">No cluster data available yet.</p>`;
     return;
   }
 
-  let activeClusterId = clusters[0].cluster_id;
+  const featured = clusters.slice(0, 8);
+  let activeClusterId = featured[0].cluster_id;
   let mapMode: "glow" | "dots" = "glow";
   let selectedLang: string | null = null;
 
@@ -99,13 +100,13 @@ export function renderV0Map(
     modeBtn.textContent = mapMode === "glow" ? "Switch to dot-matrix map" : "Switch to night-glow map";
 
     rail.innerHTML = "";
-    clusters.slice(0, 8).forEach((cl) => {
+    featured.forEach((cl) => {
       const active = cl.cluster_id === activeClusterId;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.setAttribute("role", "radio");
       btn.setAttribute("aria-checked", active ? "true" : "false");
-      btn.textContent = labelScamType(cl.scam_type);
+      btn.textContent = clusterChipLabel(cl, bundle.gapMatrix, featured);
       btn.style.cssText = `
         min-height:40px;padding:6px 12px;cursor:pointer;font-size:13px;
         border:1px solid ${active ? "var(--lamp)" : "var(--harbor-edge)"};

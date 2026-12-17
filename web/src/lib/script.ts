@@ -62,6 +62,42 @@ export function labelScamType(st: string | null | undefined): string {
   return SCAM_LABELS[st] ?? st.replace(/_/g, " ");
 }
 
+export function rankFeaturedClusters<
+  T extends { cluster_id: string; scam_type: string; member_ids: string[]; by_lang: Record<string, { warnings?: number; reports?: number }> },
+>(clusters: T[], gapMatrix: { cells: { cluster_id: string; status: string }[] }): T[] {
+  const gapsByCid = new Map<string, number>();
+  const warnsByCid = new Map<string, number>();
+  for (const c of gapMatrix.cells) {
+    if (c.status === "gap") gapsByCid.set(c.cluster_id, (gapsByCid.get(c.cluster_id) ?? 0) + 1);
+    else if (c.status === "warned") warnsByCid.set(c.cluster_id, (warnsByCid.get(c.cluster_id) ?? 0) + 1);
+  }
+  return [...clusters].sort((a, b) => {
+    const aNamed = a.scam_type !== "other" ? 1 : 0;
+    const bNamed = b.scam_type !== "other" ? 1 : 0;
+    if (aNamed !== bNamed) return bNamed - aNamed;
+    const aGaps = gapsByCid.get(a.cluster_id) ?? 0;
+    const bGaps = gapsByCid.get(b.cluster_id) ?? 0;
+    if (aGaps !== bGaps) return bGaps - aGaps;
+    const aWarns = warnsByCid.get(a.cluster_id) ?? 0;
+    const bWarns = warnsByCid.get(b.cluster_id) ?? 0;
+    if (aWarns !== bWarns) return bWarns - aWarns;
+    return b.member_ids.length - a.member_ids.length;
+  });
+}
+
+export function clusterChipLabel(
+  cl: { cluster_id: string; scam_type: string; by_lang: Record<string, { warnings?: number; reports?: number }> },
+  gapMatrix: { cells: { cluster_id: string; status: string }[] },
+  siblings: { cluster_id: string; scam_type: string }[],
+): string {
+  const base = labelScamType(cl.scam_type);
+  const gapCnt = gapMatrix.cells.filter((c) => c.cluster_id === cl.cluster_id && c.status === "gap").length;
+  const dupCount = siblings.filter((s) => s.scam_type === cl.scam_type).length;
+  if (gapCnt > 0) return `${base} · ${gapCnt} gap${gapCnt > 1 ? "s" : ""}`;
+  if (dupCount > 1) return `${base} (${Object.keys(cl.by_lang).length} langs)`;
+  return base;
+}
+
 export function formatIndianNumber(n: number): string {
   if (n >= 1e7) return `${(n / 1e7).toFixed(1)} crore`;
   if (n >= 1e5) return `${(n / 1e5).toFixed(1)} lakh`;

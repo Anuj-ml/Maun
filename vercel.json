@@ -1,6 +1,18 @@
 {
   "buildCommand": "cd web && npm install && npm run build",
   "outputDirectory": "web/dist",
-  "framework": null,
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.py"
+    }
+  ],
+  "functions": {
+    "api/index.py": {
+      "memory": 1024,
+      "maxDuration": 30,
+      "excludeFiles": "{web/node_modules/**,web/dist/**,data/raw/**,data/vectors/raw_*.npy,data/vectors/cache/**,docs/**,.git/**}"
+    }
+  }
 }

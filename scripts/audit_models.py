@@ -60,7 +60,7 @@ SECRET_PATTERNS = [
     re.compile(r"PARAM2_API_KEY\s*=\s*['\"]?[A-Za-z0-9_-]{8,}"),
 ]
 
-SKIP_DIRS = {".git", "node_modules", "web/dist", ".venv", "venv", "data/raw", "__pycache__"}
+SKIP_DIRS = {".git", "node_modules", "web/dist", ".venv", "venv", "data/raw", "data/vectors/cache", "__pycache__"}
 SELF_PATH = Path(__file__).resolve()
 
 

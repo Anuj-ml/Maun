@@ -1,11 +1,9 @@
 # STATUS: Maun
 
 - **Done:**
-  - P0 foundations (`audit_models.py`, pre-push hook, `embed.py` + cache + ledger, `script.py`, `contracts/`, static data).
-  - P1 real corpus frozen at **12,391 items** (`data/processed/corpus.json` + `COVERAGE.md`): 6,784 warnings, 2,563 scam exemplars (12 non-other scam types), 315 legit exemplars, 2,729 reports across 13 languages, 691 cross-lingual pairs (271 test), 172 hard negatives (126 dev / 46 test), 80 romanized constructed items.
-  - P3 engine modules (`center`, `scam_score`, `match`, `sentences`, `cluster`, `gap`, `lineage`, `layout`, `chat`, `embed_corpus`) + P4 eval scripts (`tune.py`, `run_all.py`).
-  - P5 full web app V0–V5 built & visually verified at 390px and 1440px (0 console errors, self-hosted Noto Indic fonts, 35-state India GeoJSON, reference components).
-  - P6 `server/app.py` with snapshot fallback (10/10 pytest passing) + GitHub Pages CI + Dockerfile + P7 `README.md` & `CREDITS.md`.
-- **In progress:** Waiting on Param 2 API `base_url` to run live API probe (`scripts/probe_api.py`), P2 corpus embedding (`pipeline/maun/embed_corpus.py`), and P4 dev tuning + single test eval run.
-- **Next:** Once `api_base_url` is set in `configs/features.yaml`: `python scripts/probe_api.py` → `python -m pipeline.maun.embed_corpus` → `python eval/tune.py` → `python eval/run_all.py --split dev` → `python eval/run_all.py --split test` → `python scripts/build_web_data.py` → `python scripts/make_readme_tables.py` → `cd web && npm run build`.
-- **Blockers:** Param 2 hosted inference `base_url` behind `techfest26.bharatgen.com/login` (see `docs/BLOCKERS.md` & `docs/HUMAN.md`); Vercel deploy requires interactive device login (GitHub Pages workflow added).
+  - P0–P4: Frozen **12,391-item** real corpus, all real `param2-embedding` vectors + SHA-256 disk cache + ledger (`246` calls, `15,443` texts), dev tuning (`alpha=1.0`, `tau_hi=0.575`, `tau_lo=0.435`, `hdbscan`), single test eval (`E1 Recall@5 0.3708 -> 0.4069`, `E2 Prec 0.4779 / Cov 0.5097`, `E3 AUROC kNN 0.9976 / inst 1.0`, `E4 Purity@10 0.3993 -> 0.3698`, `E8 Romanized 0.2424`).
+  - P5: V0–V5 built with real 12,391-item data, `41` warning-gap clusters (`tau_r=0.45`), `14` test samples across `11` scripts; Playwright audit green (`1440×900` & `390×844`, `0` console errors).
+  - P6–P7: Full-stack Vercel config (`vercel.json`, `api/index.py`, lean `requirements.txt` + `requirements-pipeline.txt`, `/tmp` read-only FS fallback in `embed.py`), live `api/index.py` verified (`mode: live`, `check` & `chat` `snapshot_mode: False`), offline `10/10` pytest passing, `audit_models.py` green, `README.md` synced.
+- **In progress:** Pushing final commits to `origin/main` and verifying Vercel full-stack deploy.
+- **Next:** Claim/promote Vercel project & add `PARAM2_API_KEY` env var (see `docs/HUMAN.md`), plus E5/E7 audits.
+- **Blockers:** Vercel CLI `vercel login` / secret env var setup requires Anuj's Vercel account (testing `--temporary` deploy next).

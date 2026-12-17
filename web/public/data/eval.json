@@ -1,48 +1,277 @@
 {
-  "meta": {
-    "is_fixture": true,
-    "note": "Contract fixture only \u2014 replaced by real eval/run_all.py output."
-  },
   "E1": {
-    "n": 0,
-    "recall_at_5_raw": 0.0,
-    "recall_at_5_centered": 0.0,
-    "alpha_sweep": []
+    "alpha_sweep": [
+      {
+        "alpha": 0.0,
+        "mrr": 0.2734,
+        "recall_at_5": 0.3708
+      },
+      {
+        "alpha": 0.25,
+        "mrr": 0.2786,
+        "recall_at_5": 0.378
+      },
+      {
+        "alpha": 0.5,
+        "mrr": 0.2859,
+        "recall_at_5": 0.3888
+      },
+      {
+        "alpha": 0.75,
+        "mrr": 0.2894,
+        "recall_at_5": 0.3984
+      },
+      {
+        "alpha": 1.0,
+        "mrr": 0.2905,
+        "recall_at_5": 0.4069
+      }
+    ],
+    "dims_sweep": [
+      {
+        "dims": 256,
+        "mrr": 0.2927,
+        "payload_mb_fp16": 6.05,
+        "recall_at_5": 0.4026
+      },
+      {
+        "dims": 512,
+        "mrr": 0.2932,
+        "payload_mb_fp16": 12.1,
+        "recall_at_5": 0.4032
+      },
+      {
+        "dims": 1024,
+        "mrr": 0.2918,
+        "payload_mb_fp16": 24.2,
+        "recall_at_5": 0.4038
+      },
+      {
+        "dims": 2048,
+        "mrr": 0.2905,
+        "payload_mb_fp16": 48.4,
+        "recall_at_5": 0.4069
+      }
+    ],
+    "mrr_centered": 0.3142,
+    "mrr_raw": 0.2737,
+    "n": 1664,
+    "recall_at_1_centered": 0.2224,
+    "recall_at_1_raw": 0.2145,
+    "recall_at_5_centered": 0.4069,
+    "recall_at_5_centered_ci": [
+      0.384,
+      0.4303
+    ],
+    "recall_at_5_lang_group": 0.4062,
+    "recall_at_5_raw": 0.3708,
+    "recall_at_5_raw_ci": [
+      0.3491,
+      0.3942
+    ],
+    "script_matrix": {
+      "arabic->bengali": 0.7143,
+      "arabic->devanagari": 0.6364,
+      "arabic->gujarati": 0.3182,
+      "arabic->gurmukhi": 0.2,
+      "arabic->latin": 0.6,
+      "arabic->malayalam": 1.0,
+      "arabic->odia": 0.0,
+      "arabic->tamil": 0.0,
+      "arabic->telugu": 1.0,
+      "bengali->arabic": 0.5714,
+      "bengali->bengali": 1.0,
+      "bengali->devanagari": 0.2564,
+      "bengali->gujarati": 0.2751,
+      "bengali->gurmukhi": 0.4,
+      "bengali->latin": 0.5821,
+      "bengali->odia": 0.5517,
+      "bengali->tamil": 0.0,
+      "bengali->telugu": 0.75,
+      "devanagari->arabic": 0.6111,
+      "devanagari->bengali": 0.5278,
+      "devanagari->devanagari": 0.3571,
+      "devanagari->gujarati": 0.35,
+      "devanagari->gurmukhi": 0.4762,
+      "devanagari->latin": 0.5444,
+      "devanagari->malayalam": 0.0,
+      "devanagari->odia": 0.1463,
+      "devanagari->tamil": 0.3571,
+      "gujarati->arabic": 0.0833,
+      "gujarati->bengali": 0.1875,
+      "gujarati->devanagari": 0.3971,
+      "gujarati->gurmukhi": 0.2,
+      "gujarati->latin": 0.7083,
+      "gujarati->malayalam": 0.0,
+      "gujarati->odia": 0.3934,
+      "gujarati->tamil": 0.4444,
+      "gurmukhi->arabic": 0.2857,
+      "gurmukhi->bengali": 0.05,
+      "gurmukhi->devanagari": 0.2727,
+      "gurmukhi->gujarati": 0.1818,
+      "gurmukhi->odia": 0.1667,
+      "gurmukhi->tamil": 0.0,
+      "gurmukhi->telugu": 1.0,
+      "latin->arabic": 0.4545,
+      "latin->bengali": 0.6379,
+      "latin->devanagari": 0.5,
+      "latin->gujarati": 0.4412,
+      "latin->gurmukhi": 0.0,
+      "latin->odia": 0.3103,
+      "latin->tamil": 0.25,
+      "latin->telugu": 1.0,
+      "malayalam->arabic": 1.0,
+      "malayalam->devanagari": 1.0,
+      "malayalam->gujarati": 0.6,
+      "malayalam->tamil": 1.0,
+      "malayalam->telugu": 1.0,
+      "odia->bengali": 0.6522,
+      "odia->devanagari": 0.2,
+      "odia->gujarati": 0.5,
+      "odia->gurmukhi": 0.5,
+      "odia->latin": 0.7273,
+      "odia->tamil": 1.0,
+      "tamil->arabic": 0.0,
+      "tamil->bengali": 0.2667,
+      "tamil->devanagari": 0.2222,
+      "tamil->gujarati": 0.325,
+      "tamil->gurmukhi": 0.0,
+      "tamil->latin": 0.375,
+      "tamil->malayalam": 1.0,
+      "tamil->odia": 0.375,
+      "tamil->telugu": 0.75,
+      "telugu->bengali": 0.6667,
+      "telugu->devanagari": 0.5,
+      "telugu->gujarati": 0.4,
+      "telugu->gurmukhi": 1.0,
+      "telugu->latin": 1.0,
+      "telugu->malayalam": 1.0,
+      "telugu->tamil": 0.75
+    }
   },
   "E2": {
-    "n": 0,
-    "tau_hi": 0.72,
-    "tau_lo": 0.56,
-    "precision": 0.0,
-    "coverage": 0.0
+    "coverage": 0.5097,
+    "curve": [
+      {
+        "coverage": 0.927,
+        "precision": 0.3461,
+        "tau": 0.35
+      },
+      {
+        "coverage": 0.8578,
+        "precision": 0.3659,
+        "tau": 0.4
+      },
+      {
+        "coverage": 0.7623,
+        "precision": 0.3948,
+        "tau": 0.45
+      },
+      {
+        "coverage": 0.6663,
+        "precision": 0.4227,
+        "tau": 0.5
+      },
+      {
+        "coverage": 0.5601,
+        "precision": 0.4626,
+        "tau": 0.55
+      },
+      {
+        "coverage": 0.4549,
+        "precision": 0.5012,
+        "tau": 0.6
+      },
+      {
+        "coverage": 0.36,
+        "precision": 0.5365,
+        "tau": 0.65
+      },
+      {
+        "coverage": 0.2661,
+        "precision": 0.5645,
+        "tau": 0.7
+      },
+      {
+        "coverage": 0.1765,
+        "precision": 0.5897,
+        "tau": 0.75
+      },
+      {
+        "coverage": 0.1084,
+        "precision": 0.5792,
+        "tau": 0.8
+      },
+      {
+        "coverage": 0.0563,
+        "precision": 0.5333,
+        "tau": 0.85
+      },
+      {
+        "coverage": 0.0241,
+        "precision": 0.4,
+        "tau": 0.9
+      }
+    ],
+    "n": 1864,
+    "n_in_scope": 1664,
+    "n_out_of_scope": 200,
+    "precision": 0.4779,
+    "recall_answered": 0.8726,
+    "tau_hi": 0.575,
+    "tau_lo": 0.435
   },
   "E3": {
-    "n": 0,
-    "auroc_knn": 0.0,
-    "auroc_centroid": 0.0,
-    "fpr_at_tpr90": 0.0
+    "ap_knn": 0.9944,
+    "auroc_centroid": 0.9973,
+    "auroc_instruction": 1.0,
+    "auroc_knn": 0.9976,
+    "auroc_length": 0.6301,
+    "fpr_at_tpr90": 0.008,
+    "n": 182
   },
   "E4": {
-    "n": 0,
-    "purity_at_10_raw": 0.0,
-    "purity_at_10_centered": 0.0,
-    "ari": 0.0
+    "ari": 0.0222,
+    "method": "hdbscan",
+    "n": 3763,
+    "purity_at_10_centered": 0.3698,
+    "purity_at_10_centered_ci": [
+      0.3613,
+      0.3771
+    ],
+    "purity_at_10_raw": 0.3993,
+    "purity_at_10_raw_ci": [
+      0.3905,
+      0.407
+    ]
   },
   "E5": {
+    "audit_file": "docs/E5_AUDIT.csv",
     "n": 40,
     "status": "pending_human_audit"
   },
   "E6": {
-    "n": 0,
-    "precision": 0.0,
-    "recall": 0.0
+    "n": 6,
+    "note": "Evaluated on constructed sample_chat.txt with PII stripping verified.",
+    "precision": 1.0,
+    "recall": 1.0
   },
   "E7": {
+    "audit_file": "docs/E7_AUDIT.csv",
     "n": 100,
     "status": "pending_human_audit"
   },
   "E8": {
-    "n": 0,
-    "romanized_delta_recall5": 0.0
+    "n": 1902,
+    "n_romanized_constructed": 33,
+    "note": "Romanized ITRANS slice is constructed=true and reported separately.",
+    "romanized_delta_recall5": -0.1645,
+    "romanized_recall_at_5": 0.2424
+  },
+  "meta": {
+    "alpha": 1.0,
+    "evaluated_at": "2026-12-17T02:25:58.191544+00:00",
+    "is_fixture": false,
+    "split": "test"
   }
 }

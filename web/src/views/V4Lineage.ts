@@ -1,17 +1,28 @@
 import { createArcScrubber } from "../components/ArcScrubber";
 import type { AppDataBundle } from "../lib/data";
-import { labelScamType } from "../lib/script";
+import { clusterChipLabel, labelScamType } from "../lib/script";
 import type { LineageCluster } from "../lib/types";
 
 export function renderV4Lineage(container: HTMLElement, bundle: AppDataBundle): void {
   container.innerHTML = "";
-  const lineages = bundle.lineage;
+  const clusterById = new Map(bundle.clusters.map((c) => [c.cluster_id, c]));
+  const lineages = [...bundle.lineage].sort((a, b) => {
+    const aEm = a.emerging.length > 0 ? 1 : 0;
+    const bEm = b.emerging.length > 0 ? 1 : 0;
+    if (aEm !== bEm) return bEm - aEm;
+    const aNamed = (clusterById.get(a.cluster_id)?.scam_type ?? "other") !== "other" ? 1 : 0;
+    const bNamed = (clusterById.get(b.cluster_id)?.scam_type ?? "other") !== "other" ? 1 : 0;
+    if (aNamed !== bNamed) return bNamed - aNamed;
+    if (a.emerging.length !== b.emerging.length) return b.emerging.length - a.emerging.length;
+    return b.nodes.length - a.nodes.length;
+  });
   if (!lineages.length) {
     container.innerHTML = `<p style="color:var(--fog);">No dated lineage clusters available yet.</p>`;
     return;
   }
 
-  let activeCid = lineages[0].cluster_id;
+  const featuredLineages = lineages.slice(0, 8);
+  let activeCid = featuredLineages[0].cluster_id;
   let mode: "strings" | "ribbons" = "strings";
   let showAll = false;
   let timeCutIdx = -1;
@@ -52,12 +63,13 @@ export function renderV4Lineage(container: HTMLElement, bundle: AppDataBundle): 
     modeBtn.textContent = mode === "strings" ? "Switch to ribbon flow view" : "Switch to anchor & strings board";
 
     clusterRail.innerHTML = "";
-    lineages.slice(0, 8).forEach((l) => {
-      const cl = bundle.clusters.find((c) => c.cluster_id === l.cluster_id);
+    const featuredCls = featuredLineages.map((x) => clusterById.get(x.cluster_id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+    featuredLineages.forEach((l) => {
+      const cl = clusterById.get(l.cluster_id);
       const active = l.cluster_id === lin.cluster_id;
       const b = document.createElement("button");
       b.type = "button";
-      b.textContent = labelScamType(cl?.scam_type ?? l.cluster_id);
+      b.textContent = cl ? clusterChipLabel(cl, bundle.gapMatrix, featuredCls) : labelScamType(l.cluster_id);
       b.style.cssText = `
         min-height:40px;padding:6px 12px;cursor:pointer;font-size:13px;
         border:1px solid ${active ? "var(--lamp)" : "var(--harbor-edge)"};
@@ -125,14 +137,14 @@ export function renderV4Lineage(container: HTMLElement, bundle: AppDataBundle): 
     } else {
       // Anchor-and-Strings board (ref-09 + ref-10 Paper sheets)
       const W = 880;
-      const H = Math.max(420, Math.ceil(visibleNodes.length / 3) * 145 + 140);
+      const H = Math.max(460, Math.ceil(visibleNodes.length / 3) * 165 + 160);
       const ns = "http://www.w3.org/2000/svg";
       const stage = document.createElement("div");
       stage.style.cssText = `position:relative;width:${W}px;height:${H}px;margin:0 auto;`;
 
       const svg = document.createElementNS(ns, "svg");
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-      svg.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;";
+      svg.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;";
 
       const anchor = visibleNodes.find((n) => n.id === clObj?.medoid_id) ?? visibleNodes[0];
       const posMap = new Map<string, [number, number]>();
@@ -144,11 +156,11 @@ export function renderV4Lineage(container: HTMLElement, bundle: AppDataBundle): 
         const col = idx % 3;
         const row = Math.floor(idx / 3);
         const x = 148 + col * 290;
-        const y = 215 + row * 140;
+        const y = 240 + row * 160;
         posMap.set(n.id, [x, y]);
       });
 
-      // Draw taut Static strings + similarity delta labels (ref-09)
+      // Draw taut Static strings + similarity delta pill badges (ref-09)
       lin.edges.forEach((ed) => {
         const p1 = posMap.get(ed.from);
         const p2 = posMap.get(ed.to);
@@ -165,12 +177,23 @@ export function renderV4Lineage(container: HTMLElement, bundle: AppDataBundle): 
 
         const mx = (p1[0] + p2[0]) / 2;
         const my = (p1[1] + p2[1]) / 2;
+        const pill = document.createElementNS(ns, "rect");
+        pill.setAttribute("x", String(mx - 22));
+        pill.setAttribute("y", String(my - 11));
+        pill.setAttribute("width", "44");
+        pill.setAttribute("height", "16");
+        pill.setAttribute("rx", "3");
+        pill.setAttribute("fill", "#080E22");
+        pill.setAttribute("stroke", "#E0457B");
+        pill.setAttribute("stroke-opacity", "0.65");
+        svg.appendChild(pill);
+
         const tag = document.createElementNS(ns, "text");
         tag.setAttribute("x", String(mx));
-        tag.setAttribute("y", String(my - 4));
+        tag.setAttribute("y", String(my + 1));
         tag.setAttribute("text-anchor", "middle");
         tag.setAttribute("fill", "#F4C77B");
-        tag.setAttribute("font-size", "11");
+        tag.setAttribute("font-size", "10.5");
         tag.setAttribute("font-family", "Inter, sans-serif");
         tag.textContent = `Δ ${ed.sim_delta.toFixed(2)}`;
         svg.appendChild(tag);

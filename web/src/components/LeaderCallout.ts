@@ -78,11 +78,23 @@ export function createCometGlyphSvg(
 export function createLeaderCallout(label: string, value: string, accent = "#F4C77B"): HTMLElement {
   const row = document.createElement("div");
   row.style.display = "flex";
-  row.style.alignItems = "center";
-  row.style.gap = "10px";
+  row.style.flexDirection = "column";
+  row.style.gap = "4px";
 
-  const left = document.createElement("div");
-  left.innerHTML = `<span class="italic-annot" style="font-size:15px;">${label}</span> <span class="serif-numeral tabular" style="font-size:32px;color:${accent};margin-left:6px;">${value}</span>`;
+  const labelEl = document.createElement("div");
+  labelEl.className = "italic-annot";
+  labelEl.style.fontSize = "14px";
+  labelEl.textContent = label;
+
+  const valRow = document.createElement("div");
+  valRow.style.display = "flex";
+  valRow.style.alignItems = "center";
+  valRow.style.gap = "10px";
+
+  const valEl = document.createElement("span");
+  valEl.className = "serif-numeral tabular";
+  valEl.style.cssText = `font-size:32px;line-height:1;color:${accent};white-space:nowrap;`;
+  valEl.textContent = value;
 
   const ns = "http://www.w3.org/2000/svg";
   const line = document.createElementNS(ns, "svg");
@@ -92,6 +104,7 @@ export function createLeaderCallout(label: string, value: string, accent = "#F4C
   line.style.flexShrink = "0";
   line.innerHTML = `<polyline points="0,12 56,12 68,6 76,6" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/><circle cx="76" cy="6" r="2.5" fill="${accent}"/>`;
 
-  row.append(left, line);
+  valRow.append(valEl, line);
+  row.append(labelEl, valRow);
   return row;
 }

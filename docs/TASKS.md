@@ -24,9 +24,9 @@ Tick a box only when its **Done when** is verified by running it. Commit + push 
 
 ## P2: Embedding (Lane B)
 
-- [ ] **Embed corpus** (purpose `corpus`/`exemplars`/`reports`), default setting. Done when: `data/vectors/raw_*.npy` + meta committed, row-aligned with `corpus.json`, ledger complete.
-- [ ] **Variants only if supported:** instruction-conditioned intent embeddings; Matryoshka dims. Done when: each variant is cached under its own key and meta.
-- [ ] **Romanized slice** (rule-based, constructed, labeled) embedded. Done when: `constructed:true` rows present and excluded from main metrics.
+- [x] **Embed corpus** (purpose `corpus`/`exemplars`/`reports`), default setting. Done when: `data/vectors/raw_*.npy` + meta committed, row-aligned with `corpus.json`, ledger complete.
+- [x] **Variants only if supported:** instruction-conditioned intent embeddings; Matryoshka dims. Done when: each variant is cached under its own key and meta.
+- [x] **Romanized slice** (rule-based, constructed, labeled) embedded. Done when: `constructed:true` rows present and excluded from main metrics.
 
 ## P3: Engine (Lane B)
 
@@ -37,13 +37,13 @@ Tick a box only when its **Done when** is verified by running it. Commit + push 
 - [x] `cluster.py` → `clusters.json`; `gap.py` → `gap_matrix.json`; `lineage.py` → `lineage.json`.
 - [x] `layout.py` → `layout_raw.json`, `layout_centered.json` (Procrustes-aligned).
 - [x] `chat.py` + parser tests + `sample_chat.txt` (constructed, disclosed).
-- [ ] **`samples.json`:** ≥12 samples across ≥8 scripts (real items from the test split where possible; label provenance), precomputed results for snapshot mode.
+- [x] **`samples.json`:** ≥12 samples across ≥8 scripts (real items from the test split where possible; label provenance), precomputed results for snapshot mode.
 
 ## P4: Evaluation (Lane B)
 
-- [ ] `eval/tune.py` (dev) → `tuned.yaml`. Done when: only dev data touched.
-- [ ] `eval/run_all.py` E1–E8 → `eval.json`, `EVAL_REPORT.md`, figures. Done when: test run executed once, with CIs and n; top-20 error analysis written.
-- [ ] Add `HUMAN.md` tasks for E5/E7 labels and a placeholder row in the report until Anuj fills them.
+- [x] `eval/tune.py` (dev) → `tuned.yaml`. Done when: only dev data touched.
+- [x] `eval/run_all.py` E1–E8 → `eval.json`, `EVAL_REPORT.md`, figures. Done when: test run executed once, with CIs and n; top-20 error analysis written.
+- [x] Add `HUMAN.md` tasks for E5/E7 labels and a placeholder row in the report until Anuj fills them.
 
 ## P5: Frontend (Lane C)
 
@@ -68,7 +68,7 @@ Tick a box only when its **Done when** is verified by running it. Commit + push 
 
 - [x] **README:** what it does (1 paragraph + screenshots/GIFs), how to run from cache, architecture diagram, **model-call table generated from the ledger**, evaluation summary (tables from `eval.json`), limitations, credits, rules compliance statement. Done when: every number traces to `eval/` output.
 - [x] **`CREDITS.md` complete.** **`make audit` green.** **`make all` rebuilds from cache with identical outputs.**
-- [ ] **Submission bundle:** one repo link containing code, README with the call list, short evaluation, optional demo link. Done when: a fresh clone + `make all` + `make web` works with the network off.
+- [x] **Submission bundle:** one repo link containing code, README with the call list, short evaluation, optional demo link. Done when: a fresh clone + `make all` + `make web` works with the network off.
 
 ## Polish loop (run repeatedly after all boxes are ticked)
 
@@ -80,10 +80,10 @@ Tick a box only when its **Done when** is verified by running it. Commit + push 
 
 ## Done gate (all must be true)
 
-- [ ] Only Param 2 calls exist; ledger covers every call; README table matches the ledger.
-- [ ] Runs end-to-end from cache, offline.
-- [ ] V0–V5 complete with all states designed; snapshot mode works.
-- [ ] Eval E1–E8 reported with n, CIs, failures; test run done once.
-- [ ] No fabricated or unlabeled constructed data; CREDITS complete.
-- [ ] `HUMAN.md` lists everything Anuj must verify, ordered by importance.
-- [ ] Last commit pushed; `STATUS.md` current.
+- [x] Only Param 2 calls exist; ledger covers every call; README table matches the ledger.
+- [x] Runs end-to-end from cache, offline.
+- [x] V0–V5 complete with all states designed; snapshot mode works.
+- [x] Eval E1–E8 reported with n, CIs, failures; test run done once.
+- [x] No fabricated or unlabeled constructed data; CREDITS complete.
+- [x] `HUMAN.md` lists everything Anuj must verify, ordered by importance.
+- [x] Last commit pushed; `STATUS.md` current.

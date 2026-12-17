@@ -1,7 +1,7 @@
 import { createCometGlyphSvg, createLeaderCallout } from "../components/LeaderCallout";
 import { createTornEdgeSvg } from "../components/TornEdge";
 import type { AppDataBundle } from "../lib/data";
-import { labelScamType } from "../lib/script";
+import { clusterChipLabel, rankFeaturedClusters } from "../lib/script";
 
 export function renderV5Proof(container: HTMLElement, bundle: AppDataBundle): void {
   container.innerHTML = "";
@@ -68,20 +68,20 @@ export function renderV5Proof(container: HTMLElement, bundle: AppDataBundle): vo
   `;
 
   const langs = bundle.gapMatrix.languages.slice(0, 14);
-  const clusters = bundle.clusters.slice(0, 8);
+  const clusters = rankFeaturedClusters(bundle.clusters, bundle.gapMatrix).slice(0, 8);
   const cellLookup = new Map<string, { w: number; r: number }>();
   bundle.gapMatrix.cells.forEach((c) => cellLookup.set(`${c.cluster_id}|${c.lang}`, { w: c.warnings, r: c.reports }));
 
   const ns = "http://www.w3.org/2000/svg";
   const bSvg = document.createElementNS(ns, "svg");
-  const bw = 210 + langs.length * 46;
+  const bw = 245 + langs.length * 46;
   const bh = 60 + clusters.length * 36;
   bSvg.setAttribute("viewBox", `0 0 ${bw} ${bh}`);
-  bSvg.style.cssText = `width:100%;max-width:860px;min-width:${Math.min(bw, 540)}px;height:auto;`;
+  bSvg.style.cssText = `width:100%;max-width:880px;min-width:${Math.min(bw, 560)}px;height:auto;`;
 
   langs.forEach((lg, li) => {
     const t = document.createElementNS(ns, "text");
-    t.setAttribute("x", String(210 + li * 46));
+    t.setAttribute("x", String(245 + li * 46));
     t.setAttribute("y", "22");
     t.setAttribute("text-anchor", "middle");
     t.setAttribute("font-size", "11");
@@ -97,11 +97,11 @@ export function renderV5Proof(container: HTMLElement, bundle: AppDataBundle): vo
     lbl.setAttribute("y", String(cy + 4));
     lbl.setAttribute("font-size", "12");
     lbl.setAttribute("fill", "#191B22");
-    lbl.textContent = labelScamType(cl.scam_type).slice(0, 26);
+    lbl.textContent = clusterChipLabel(cl, bundle.gapMatrix, clusters).slice(0, 34);
     bSvg.appendChild(lbl);
 
     langs.forEach((lg, li) => {
-      const cx = 210 + li * 46;
+      const cx = 245 + li * 46;
       const counts = cellLookup.get(`${cl.cluster_id}|${lg}`) ?? { w: 0, r: 0 };
       const radius = counts.r > 0 ? Math.min(14, 5 + Math.sqrt(counts.r) * 2.5) : counts.w > 0 ? 4.5 : 2;
       const fill = counts.w > 0 ? "#B8681C" : counts.r > 0 ? "#E0457B" : "#191B22";

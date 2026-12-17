@@ -55,38 +55,54 @@ def bootstrap_ci(values: list[float], n_boot: int = 1000, seed: int = 42) -> lis
 
 def eval_e1(corpus: list[dict], raw_vecs: np.ndarray, stats: dict, split: str, tuned_alpha: float) -> tuple[dict, list[dict]]:
     split_items = [i for i, it in enumerate(corpus) if it["split"] == split]
-    warning_idx = [i for i in split_items if it["type"] == "warning"]
+    warning_idx = [i for i in split_items if corpus[i]["type"] == "warning"]
+    pair_warn_langs: dict[str, set[str]] = defaultdict(set)
+    pair_warn_pos: dict[str, list[int]] = defaultdict(list)
+    wi_to_pos: dict[int, int] = {}
+    for pos, wi in enumerate(warning_idx):
+        wi_to_pos[wi] = pos
+        pid = corpus[wi].get("pair_id")
+        if pid:
+            pair_warn_langs[pid].add(corpus[wi]["lang"])
+            pair_warn_pos[pid].append(pos)
+
     queries = [
         i for i in split_items
-        if it_has_cross(i, warning_idx, corpus)
+        if corpus[i]["type"] in ("warning", "scam_exemplar")
+        and corpus[i].get("pair_id")
+        and any(lg != corpus[i]["lang"] for lg in pair_warn_langs.get(corpus[i]["pair_id"], ()))
     ]
 
-    def run_for_vecs(vecs: np.ndarray) -> tuple[list[float], list[float], list[float], list[dict], dict]:
-        w_vecs = vecs[warning_idx]
+    def run_for_vecs(vecs: np.ndarray, collect_errors: bool = False) -> tuple[list[float], list[float], list[float], list[dict], dict]:
+        if not queries or not warning_idx:
+            return [], [], [], [], {}
+        sim_mat = vecs[queries] @ vecs[warning_idx].T
         r1, r5, mrr = [], [], []
         errors: list[dict] = []
         by_script_pair: dict[str, list[int]] = defaultdict(list)
 
-        for qi in queries:
+        for q_row, qi in enumerate(queries):
             q = corpus[qi]
             pid = q["pair_id"]
             targets = {
-                pos for pos, wi in enumerate(warning_idx)
-                if corpus[wi].get("pair_id") == pid and corpus[wi]["lang"] != q["lang"]
+                pos for pos in pair_warn_pos.get(pid, ())
+                if corpus[warning_idx[pos]]["lang"] != q["lang"]
             }
-            sims = w_vecs @ vecs[qi]
-            for pos, wi in enumerate(warning_idx):
-                if wi == qi:
-                    sims[pos] = -2.0
-            order = np.argsort(-sims)
-            ranked = [int(p) for p in order]
-            hit1 = 1.0 if ranked[0] in targets else 0.0
-            hit5 = 1.0 if any(p in targets for p in ranked[:5]) else 0.0
+            sims = sim_mat[q_row]
+            self_pos = wi_to_pos.get(qi)
+            if self_pos is not None:
+                sims[self_pos] = -2.0
+            top_k_pos = np.argsort(-sims)[:20] if collect_errors else np.argpartition(-sims, min(5, len(sims) - 1))[:5]
+            top1_pos = int(top_k_pos[0]) if collect_errors else int(np.argmax(sims))
+            hit1 = 1.0 if top1_pos in targets else 0.0
+            hit5 = 1.0 if any(int(p) in targets for p in top_k_pos[:5]) else 0.0
             rr = 0.0
-            for rank, p in enumerate(ranked, start=1):
-                if p in targets:
-                    rr = 1.0 / rank
-                    break
+            if hit5 == 1.0 or collect_errors:
+                order = np.argsort(-sims)
+                for rank, p in enumerate(order, start=1):
+                    if int(p) in targets:
+                        rr = 1.0 / rank
+                        break
             r1.append(hit1)
             r5.append(hit5)
             mrr.append(rr)
@@ -94,8 +110,8 @@ def eval_e1(corpus: list[dict], raw_vecs: np.ndarray, stats: dict, split: str, t
             first_target_script = corpus[warning_idx[next(iter(targets))]]["script"]
             by_script_pair[f"{q['script']}->{first_target_script}"].append(int(hit5))
 
-            if hit5 == 0.0:
-                pred = corpus[warning_idx[ranked[0]]]
+            if collect_errors and hit5 == 0.0:
+                pred = corpus[warning_idx[top1_pos]]
                 cause = "short_text" if len(q["text"]) < 60 else (
                     "mixed_script" if q["script"] == "mixed" else (
                         "same_scam_near_dup" if pred["scam_type"] == q["scam_type"] else "cross_script_drift"
@@ -108,7 +124,7 @@ def eval_e1(corpus: list[dict], raw_vecs: np.ndarray, stats: dict, split: str, t
                     "text": q["text"][:140],
                     "expected_pair": pid,
                     "predicted_id": pred["id"],
-                    "predicted_sim": round(float(sims[ranked[0]]), 4),
+                    "predicted_sim": round(float(sims[top1_pos]), 4),
                     "cause": cause,
                 })
 
@@ -117,7 +133,7 @@ def eval_e1(corpus: list[dict], raw_vecs: np.ndarray, stats: dict, split: str, t
 
     raw_r1, raw_r5, raw_mrr, _, _ = run_for_vecs(raw_vecs)
     cen_vecs = apply_centering(raw_vecs, [it["script"] for it in corpus], stats, tuned_alpha)
-    cen_r1, cen_r5, cen_mrr, errors, script_matrix = run_for_vecs(cen_vecs)
+    cen_r1, cen_r5, cen_mrr, errors, script_matrix = run_for_vecs(cen_vecs, collect_errors=True)
 
     # Group=lang ablation
     lang_stats = fit_centering_stats(raw_vecs, [it["lang"] for it in corpus], shrinkage_k=20)
@@ -182,26 +198,41 @@ def it_has_cross(idx: int, warning_idx: list[int], corpus: list[dict]) -> bool:
 
 def eval_e2(corpus: list[dict], cen_vecs: np.ndarray, split: str, tau_hi: float, tau_lo: float) -> dict:
     split_idx = [i for i, it in enumerate(corpus) if it["split"] == split]
-    warn_idx = [i for i in split_idx if it["type"] == "warning"]
+    warn_idx = [i for i in split_idx if corpus[i]["type"] == "warning"]
     if not warn_idx:
         return {"n": 0, "tau_hi": tau_hi, "tau_lo": tau_lo, "precision": 0.0, "coverage": 0.0, "curve": []}
 
+    pair_warn_langs: dict[str, set[str]] = defaultdict(set)
+    wi_to_pos: dict[int, int] = {}
+    for pos, wi in enumerate(warn_idx):
+        wi_to_pos[wi] = pos
+        pid = corpus[wi].get("pair_id")
+        if pid:
+            pair_warn_langs[pid].add(corpus[wi]["lang"])
+
     w_vecs = cen_vecs[warn_idx]
-    in_scope = [i for i in split_idx if it_has_cross(i, warn_idx, corpus)]
-    oos = [i for i in split_idx if it["type"] in ("legit_exemplar", "report") and it["scam_type"] == "other"][:200]
+    in_scope = [
+        i for i in split_idx
+        if corpus[i]["type"] in ("warning", "scam_exemplar")
+        and corpus[i].get("pair_id")
+        and any(lg != corpus[i]["lang"] for lg in pair_warn_langs.get(corpus[i]["pair_id"], ()))
+    ]
+    oos = [i for i in split_idx if corpus[i]["type"] in ("legit_exemplar", "report") and corpus[i]["scam_type"] == "other"][:200]
 
     records: list[tuple[float, bool, bool]] = []  # (sim, is_in_scope, top1_correct)
-    for qi in in_scope:
-        sims = w_vecs @ cen_vecs[qi]
-        for pos, wi in enumerate(warn_idx):
-            if wi == qi:
-                sims[pos] = -2.0
-        best_pos = int(np.argmax(sims))
-        ok = corpus[warn_idx[best_pos]].get("pair_id") == corpus[qi].get("pair_id")
-        records.append((float(sims[best_pos]), True, bool(ok)))
-    for oi in oos:
-        sim = float(np.max(w_vecs @ cen_vecs[oi]))
-        records.append((sim, False, False))
+    if in_scope:
+        q_sim = cen_vecs[in_scope] @ w_vecs.T
+        for row, qi in enumerate(in_scope):
+            self_pos = wi_to_pos.get(qi)
+            if self_pos is not None:
+                q_sim[row, self_pos] = -2.0
+            best_pos = int(np.argmax(q_sim[row]))
+            ok = corpus[warn_idx[best_pos]].get("pair_id") == corpus[qi].get("pair_id")
+            records.append((float(q_sim[row, best_pos]), True, bool(ok)))
+    if oos:
+        oos_max = np.max(cen_vecs[oos] @ w_vecs.T, axis=1)
+        for sim in oos_max:
+            records.append((float(sim), False, False))
 
     curve = []
     for tau in np.linspace(0.35, 0.90, 12):
@@ -230,20 +261,25 @@ def eval_e2(corpus: list[dict], cen_vecs: np.ndarray, split: str, tau_hi: float,
 
 
 def eval_e3(corpus: list[dict], cen_vecs: np.ndarray, split: str) -> dict:
-    # Held-out split queries vs opposite-split exemplars (or dev-only exemplars when on test!)
-    ref_split = "dev" if split == "test" else "dev"
-    ref_corpus = [it for it in corpus if it["split"] == ref_split]
+    # Held-out split queries vs dev exemplars
+    ref_corpus = [it for it in corpus if it["split"] == "dev"]
     scorer = ScamScorer.from_corpus(ref_corpus, cen_vecs)
 
-    eval_items = [it for it in corpus if it["split"] == split and it["type"] in ("scam_exemplar", "legit_exemplar")]
+    eval_items = [
+        it for it in corpus
+        if it["split"] == split and (
+            it["type"] == "legit_exemplar"
+            or (it["type"] in ("scam_exemplar", "warning") and it["scam_type"] != "other")
+        )
+    ]
     if not eval_items:
         return {"n": 0, "auroc_knn": 0.0, "auroc_centroid": 0.0, "ap_knn": 0.0, "fpr_at_tpr90": 0.0}
 
-    y_true = [1 if it["type"] == "scam_exemplar" else 0 for it in eval_items]
+    y_true = [0 if it["type"] == "legit_exemplar" else 1 for it in eval_items]
     y_knn = [scorer.score_vector(cen_vecs[it["vec_idx"]])["risk"] for it in eval_items]
 
     # Single-centroid baseline
-    scam_ref = [cen_vecs[it["vec_idx"]] for it in ref_corpus if it["type"] == "scam_exemplar"]
+    scam_ref = [cen_vecs[it["vec_idx"]] for it in ref_corpus if it["type"] in ("scam_exemplar", "warning") and it["scam_type"] != "other"]
     legit_ref = [cen_vecs[it["vec_idx"]] for it in ref_corpus if it["type"] == "legit_exemplar"]
     scam_c = np.mean(scam_ref, axis=0) if scam_ref else np.zeros(cen_vecs.shape[1])
     legit_c = np.mean(legit_ref, axis=0) if legit_ref else np.zeros(cen_vecs.shape[1])
@@ -293,7 +329,7 @@ def eval_e3(corpus: list[dict], cen_vecs: np.ndarray, split: str) -> dict:
                 if it["vec_idx"] in idx_map
             ]
             y_true_inst = [
-                1 if it["type"] == "scam_exemplar" else 0
+                0 if it["type"] == "legit_exemplar" else 1
                 for it in eval_items
                 if it["vec_idx"] in idx_map
             ]
@@ -317,10 +353,11 @@ def _purity_at_k(vecs: np.ndarray, scripts: list[str], k: int = 10) -> tuple[flo
     sims = vecs @ vecs.T
     np.fill_diagonal(sims, -2.0)
     kk = min(k, len(vecs) - 1)
+    top_idx = np.argpartition(-sims, kk, axis=1)[:, :kk]
     vals: list[float] = []
     for i in range(len(vecs)):
-        top = np.argsort(-sims[i])[:kk]
-        vals.append(sum(1 for j in top if scripts[int(j)] == scripts[i]) / kk)
+        si = scripts[i]
+        vals.append(sum(1 for j in top_idx[i] if scripts[int(j)] == si) / kk)
     return float(np.mean(vals)), vals
 
 

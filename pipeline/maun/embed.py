@@ -100,7 +100,13 @@ def _append_ledger(
     model_id: str,
     is_mock: bool = False,
 ) -> None:
-    ledger_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        ledger_path.parent.mkdir(parents=True, exist_ok=True)
+        target_path = ledger_path
+    except OSError:
+        fallback_dir = Path("/tmp/maun_ledger")
+        fallback_dir.mkdir(parents=True, exist_ok=True)
+        target_path = fallback_dir / ledger_path.name
     batch_hash = hashlib.sha256("\n".join(batch_texts).encode("utf-8")).hexdigest()
     entry = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -113,8 +119,11 @@ def _append_ledger(
     }
     if is_mock:
         entry["tag"] = "MOCK"
-    with ledger_path.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(entry, sort_keys=True) + "\n")
+    try:
+        with target_path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry, sort_keys=True) + "\n")
+    except OSError:
+        pass
 
 
 def _call_param2_api(
@@ -207,7 +216,12 @@ def embed(
     if is_mock and cache_dir is None:
         raise ValueError("MockEmbedder cannot write to the production cache directory; pass a temp cache_dir.")
 
-    cdir.mkdir(parents=True, exist_ok=True)
+    runtime_cache = Path("/tmp/maun_cache") if os.environ.get("VERCEL") else cdir
+    try:
+        runtime_cache.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        runtime_cache = Path("/tmp/maun_cache")
+        runtime_cache.mkdir(parents=True, exist_ok=True)
 
     keys = [cache_key(model_id, target_dims, eff_instruction, t) for t in text_list]
     cached_vecs: dict[str, np.ndarray] = {}
@@ -217,6 +231,8 @@ def embed(
         if key in cached_vecs:
             continue
         vec_file = cdir / f"{key}.npy"
+        if not vec_file.exists() and runtime_cache != cdir:
+            vec_file = runtime_cache / f"{key}.npy"
         if vec_file.exists():
             vec = np.load(vec_file).astype(np.float32)
             if vec.shape == (target_dims,) and not np.isnan(vec).any():
@@ -278,7 +294,10 @@ def embed(
                 is_mock=is_mock,
             )
             for k, vec in zip(batch_keys, norm_arr):
-                np.save(cdir / f"{k}.npy", vec.astype(np.float16))
+                try:
+                    np.save(runtime_cache / f"{k}.npy", vec.astype(np.float16))
+                except OSError:
+                    pass
                 cached_vecs[k] = vec
 
     out = np.stack([cached_vecs[k] for k in keys], axis=0).astype(np.float32)

@@ -96,26 +96,37 @@ export function renderV3Chat(
     ];
     for (const [rx, st] of cues) {
       if (rx.test(cleanLower)) {
-        const matchingSample = bundle.samples.find((s) => Object.keys(s.result.scam_scores)[0] === st) ?? bundle.samples[0];
-        if (matchingSample) {
-          return {
-            result: {
-              ...matchingSample.result,
-              snapshot_mode: true,
-              sentences: [
-                {
-                  text: msg.cleanText,
-                  start: 0,
-                  end: msg.cleanText.length,
-                  score: 0.18,
-                  type: st,
-                  advisory_id: matchingSample.result.matches[0]?.id ?? null,
-                },
-              ],
-            },
-            type: st,
-          };
-        }
+        const msgScript = scriptOf(msg.cleanText);
+        const warningHits = bundle.corpus.filter(
+          (it) => it.type === "warning" && (it.scam_type === st || (st === "kyc_freeze" && it.scam_type === "aadhaar_pan_update")),
+        );
+        warningHits.sort((a, b) => Number(b.script === msgScript) - Number(a.script === msgScript));
+        const fallbackSmp = bundle.samples.find((s) => Object.keys(s.result.scam_scores)[0] === st) ?? bundle.samples[0];
+        const matches = warningHits.length
+          ? warningHits.slice(0, 3).map((w, idx) => ({ id: w.id, sim: idx === 0 ? 0.58 : 0.49 }))
+          : fallbackSmp?.result.matches ?? [];
+        const neighbors = warningHits.filter((w) => w.script !== msgScript).slice(0, 3).map((w) => ({ id: w.id, sim: 0.49 }));
+        return {
+          result: {
+            status: matches.length ? "match" : "abstain",
+            matches,
+            pair_versions: warningHits.filter((w) => w.pair_id && w.pair_id === warningHits[0]?.pair_id).map((w) => w.id),
+            scam_scores: { [st]: 0.58 },
+            snapshot_mode: true,
+            sentences: [
+              {
+                text: msg.cleanText,
+                start: 0,
+                end: msg.cleanText.length,
+                score: 0.58,
+                type: st,
+                advisory_id: matches[0]?.id ?? null,
+              },
+            ],
+            neighbors: neighbors.length ? neighbors : fallbackSmp?.result.neighbors ?? [],
+          },
+          type: st,
+        };
       }
     }
     return { result: null, type: null };

@@ -157,6 +157,7 @@ def summarize_ledger() -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--corpus-only", action="store_true")
+    parser.add_argument("--reuse-layout", action="store_true")
     args = parser.parse_args()
 
     corpus = build_corpus()
@@ -209,13 +210,17 @@ def main() -> int:
     cen_vecs = apply_centering(raw_vecs, [it["script"] for it in corpus], stats, alpha)
     np.save(VECTORS_DIR / "centered_default.npy", cen_vecs.astype(np.float16))
 
+    tau_r = float(engine_cfg.get("cluster_tau_r", 0.45))
+    if "tau_r" in tuned_cfg:
+        tau_r = min(tau_r, float(tuned_cfg["tau_r"]))
+    tau_r = max(tau_r, float(tuned_cfg.get("tau_lo", 0.435)))
     clusters, _ = build_clusters(
         corpus,
         cen_vecs,
         method=str(tuned_cfg.get("cluster_method", "mutual_knn")),
         knn_k=int(engine_cfg.get("cluster_knn_k", 8)),
         tau_c=float(tuned_cfg.get("tau_c", 0.68)),
-        tau_r=float(tuned_cfg.get("tau_r", 0.62)),
+        tau_r=tau_r,
         min_size=int(engine_cfg.get("cluster_min_size", 3)),
     )
     (WEB_DATA_DIR / "clusters.json").write_text(json.dumps(clusters, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
@@ -226,16 +231,26 @@ def main() -> int:
     lineage = build_lineage(clusters, corpus, cen_vecs, tau_lo=float(tuned_cfg.get("tau_lo", 0.56)))
     (WEB_DATA_DIR / "lineage.json").write_text(json.dumps(lineage, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
 
-    layout_raw, layout_cen = compute_layouts(
-        corpus,
-        raw_vecs,
-        cen_vecs,
-        n_neighbors=int(engine_cfg.get("umap_n_neighbors", 15)),
-        min_dist=float(engine_cfg.get("umap_min_dist", 0.1)),
-        seed=int(engine_cfg.get("seed", 42)),
-    )
-    (WEB_DATA_DIR / "layout_raw.json").write_text(json.dumps(layout_raw, sort_keys=True), encoding="utf-8")
-    (WEB_DATA_DIR / "layout_centered.json").write_text(json.dumps(layout_cen, sort_keys=True), encoding="utf-8")
+    raw_layout_path = WEB_DATA_DIR / "layout_raw.json"
+    cen_layout_path = WEB_DATA_DIR / "layout_centered.json"
+    corpus_ids = [it["id"] for it in corpus]
+    reuse_ok = False
+    if args.reuse_layout and raw_layout_path.exists() and cen_layout_path.exists():
+        lr = json.loads(raw_layout_path.read_text(encoding="utf-8"))
+        lc = json.loads(cen_layout_path.read_text(encoding="utf-8"))
+        if lr.get("ids") == corpus_ids and lc.get("ids") == corpus_ids:
+            reuse_ok = True
+    if not reuse_ok:
+        layout_raw, layout_cen = compute_layouts(
+            corpus,
+            raw_vecs,
+            cen_vecs,
+            n_neighbors=int(engine_cfg.get("umap_n_neighbors", 15)),
+            min_dist=float(engine_cfg.get("umap_min_dist", 0.1)),
+            seed=int(engine_cfg.get("seed", 42)),
+        )
+        raw_layout_path.write_text(json.dumps(layout_raw, sort_keys=True), encoding="utf-8")
+        cen_layout_path.write_text(json.dumps(layout_cen, sort_keys=True), encoding="utf-8")
 
     # Precompute >=12 snapshot samples across >=8 scripts from test split
     matcher = WarningMatcher(
@@ -248,13 +263,39 @@ def main() -> int:
     )
     scorer = ScamScorer.from_corpus(corpus, cen_vecs)
     seen_scripts: set[str] = set()
+    picked_items: list[dict] = []
+    # Prefer non-warning scam_exemplar on test split (no self-match) & non-other scam_types first, across >=8 scripts
+    test_scams = sorted(
+        [it for it in corpus if it["split"] == "test" and it["type"] == "scam_exemplar"],
+        key=lambda it: (it["scam_type"] == "other", it["id"]),
+    )
+    test_warns = sorted(
+        [it for it in corpus if it["split"] == "test" and it["type"] == "warning"],
+        key=lambda it: (it["scam_type"] == "other", it["id"]),
+    )
+    test_legit = [it for it in corpus if it["split"] == "test" and it["type"] == "legit_exemplar"]
+    for pool in (test_scams, test_warns):
+        for it in pool:
+            if it["script"] not in seen_scripts:
+                seen_scripts.add(it["script"])
+                picked_items.append(it)
+            if len(picked_items) >= 12:
+                break
+        if len(picked_items) >= 12:
+            break
+    if len(picked_items) < 12:
+        picked_ids = {x["id"] for x in picked_items}
+        for it in test_scams:
+            if it["id"] not in picked_ids:
+                picked_items.append(it)
+                picked_ids.add(it["id"])
+            if len(picked_items) >= 12:
+                break
+    for it in test_legit[:2]:
+        picked_items.append(it)
+
     picked_samples: list[dict] = []
-    for it in corpus:
-        if it["split"] != "test" or it["type"] not in ("scam_exemplar", "warning"):
-            continue
-        if it["script"] in seen_scripts and len(seen_scripts) < 8:
-            continue
-        seen_scripts.add(it["script"])
+    for it in picked_items:
         q_vec = cen_vecs[it["vec_idx"]]
         mres = matcher.match_vector(q_vec, it["script"])
         sres = scorer.score_vector(q_vec)
@@ -269,9 +310,12 @@ def main() -> int:
             }
             for sp in split_sentences(it["text"], min_tokens=3, min_chars=15)
         ]
+        scam_tag = "official / non-scam" if it["type"] == "legit_exemplar" else (
+            it["scam_type"].replace("_", " ") if it["scam_type"] != "other" else mres["status"]
+        )
         picked_samples.append({
             "id": f"smp_{it['id']}",
-            "label": f"{it['lang'].upper()} · {it['scam_type']} ({'constructed' if it['constructed'] else 'test'})",
+            "label": f"{it['lang'].upper()} · {scam_tag} ({'constructed' if it['constructed'] else 'test'})",
             "text": it["text"],
             "script": it["script"],
             "result": {
@@ -283,8 +327,6 @@ def main() -> int:
                 "neighbors": mres["neighbors"],
             },
         })
-        if len(picked_samples) >= 14:
-            break
     if picked_samples:
         (WEB_DATA_DIR / "samples.json").write_text(json.dumps(picked_samples, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
 

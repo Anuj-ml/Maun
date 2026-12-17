@@ -56,11 +56,14 @@ def hdbscan_clusters(
 ) -> np.ndarray:
     """Cluster L2-normalized vectors using HDBSCAN on Euclidean distance (= sqrt(2 - 2*cos))."""
     import hdbscan
+    from sklearn.metrics import pairwise_distances
 
     if len(vectors) < min_cluster_size:
         return np.full(len(vectors), -1, dtype=int)
-    clusterer = hdbscan.HDBSCAN(min_cluster_size=min_cluster_size, metric="euclidean")
-    return clusterer.fit_predict(vectors.astype(np.float64))
+    dist = pairwise_distances(vectors.astype(np.float32), metric="euclidean").astype(np.float64)
+    np.fill_diagonal(dist, 0.0)
+    clusterer = hdbscan.HDBSCAN(min_cluster_size=min_cluster_size, metric="precomputed")
+    return clusterer.fit_predict(dist)
 
 
 def build_clusters(

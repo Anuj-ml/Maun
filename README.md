@@ -20,7 +20,7 @@ Maun maps where Indian digital scams are reported across languages without an in
   │ • match.py      : pair-collapsed retrieval + calibrated abstention  │
   │ • scam_score.py : non-parametric kNN scam-vs-legit exemplar scoring │
   │ • sentences.py  : script-aware sentence manipulation heatmap        │
-  │ • cluster/gap   : mutual-kNN clusters, gap matrix & Census speakers │
+  │ • cluster/gap   : HDBSCAN / mutual-kNN clusters, gap matrix & Census  │
   │ • lineage.py    : cross-lingual variant chains + emerging flags     │
   │ • layout.py     : Procrustes-aligned raw vs centered UMAP galaxy    │
   └─────────────────────────────────────────────────────────────────────┘
@@ -33,7 +33,10 @@ Maun maps where Indian digital scams are reported across languages without an in
 ## Run Offline from Cache
 
 ```bash
-# 1. Audit compliance (zero forbidden AI imports/endpoints/secrets)
+# 1. Install dependencies (requirements.txt is lean serverless runtime; add -r requirements-pipeline.txt for eval/data scripts)
+pip install -r requirements-pipeline.txt
+
+# 2. Audit compliance (zero forbidden AI imports/endpoints/secrets)
 python scripts/audit_models.py
 
 # 2. Rebuild frozen corpus, coverage stats, eval outputs (when cached vectors exist), and README tables
@@ -59,23 +62,40 @@ uvicorn server.app:app --host 0.0.0.0 --port 8000
 <!-- AUTO-GENERATED-TABLES:START -->
 ### Model Call Ledger (`data/ledger/api_calls.jsonl`)
 
-Total API calls: **0** · Total texts embedded: **0**
+Total API calls: **246** · Total texts embedded: **15443**
 
 | Purpose | Calls | Texts | Dims | Instruction |
 |---|---:|---:|---:|---|
-| _(none yet)_ | 0 | 0 | — | — |
+| `corpus` | 108 | 6864 | 2048 | — |
+| `exemplars` | 45 | 2874 | 2048 | — |
+| `exemplars` | 45 | 2878 | 2048 | Represent whether this message asks the reader for money, credentials, or urgent action. |
+| `probe` | 1 | 32 | 256 | — |
+| `probe` | 1 | 32 | 512 | — |
+| `probe` | 1 | 32 | 1024 | — |
+| `query` | 2 | 2 | 2048 | — |
+| `reports` | 43 | 2729 | 2048 | — |
 
 ### Evaluation Summary (`web/public/data/eval.json`)
 
 | Task | Metric | Raw / Baseline | Centered / Ours | n |
 |---|---|---:|---:|---:|
-| E1 Cross-lingual retrieval | Recall@5 (95% CI) | 0.0 [] | 0.0 [] | 0 |
-| E1 Cross-lingual retrieval | MRR | 0 | 0 | 0 |
-| E2 Abstention | Precision / Coverage | — | 0.0 / 0.0 | 0 |
-| E3 Scam intent | AUROC (Centroid vs kNN) | 0.0 | 0.0 | 0 |
-| E4 Language collapse | Language Purity@10 | 0.0 | 0.0 | 0 |
-| E6 Chat scan (constructed) | Precision / Recall | — | 0.0 / 0.0 | 0 |
-| E8 Romanized slice (constructed) | Δ Recall@5 | — | 0.0 | 0 |
+| E1 Cross-lingual retrieval | Recall@5 (95% CI) | 0.3708 [0.3491, 0.3942] | 0.4069 [0.384, 0.4303] | 1664 |
+| E1 Cross-lingual retrieval | MRR | 0.2737 | 0.3142 | 1664 |
+| E2 Abstention | Precision / Coverage | — | 0.4779 / 0.5097 | 1864 |
+| E3 Scam intent | AUROC (Centroid vs kNN) | 0.9973 | 0.9976 | 182 |
+| E3 Scam intent (instruction) | AUROC (Intent instruction) | 0.9973 | 1.0 | 182 |
+| E4 Language collapse | Language Purity@10 | 0.3993 | 0.3698 | 3763 |
+| E6 Chat scan (constructed) | Precision / Recall | — | 1.0 / 1.0 | 6 |
+| E8 Romanized slice (constructed) | Recall@5 (Δ vs clean) | 0.4069 | 0.2424 (-0.1645) | 33 |
+
+### Matryoshka Dimension Sweep (`E1`, centered)
+
+| Dims | Recall@5 | MRR | FP16 Vector Size (MB) |
+|---:|---:|---:|---:|
+| 256 | 0.4026 | 0.2927 | 6.05 |
+| 512 | 0.4032 | 0.2932 | 12.1 |
+| 1024 | 0.4038 | 0.2918 | 24.2 |
+| 2048 | 0.4069 | 0.2905 | 48.4 |
 
 ### Corpus Coverage (`data/processed/COVERAGE.md`)
 
@@ -122,7 +142,7 @@ Total API calls: **0** · Total texts embedded: **0**
 - Languages without public fact-check or regional RSS feeds in our index remain explicitly marked `nodata` rather than padded.
 - Headline gap speaker estimates sum Census 2011 mother-tongue (L1) speaker counts over languages marked `gap` for a cluster; state map fills show dominant language only.
 - Constructed evaluation sets (`romanized_slice.jsonl`, `sample_chat.txt`) are labeled `constructed: true` and reported separately from natural corpus items.
-- See `docs/BLOCKERS.md` and `docs/HUMAN.md` for live Param 2 API `base_url` status and pending human audit sheets (`E5_AUDIT.csv`, `E7_AUDIT.csv`).
+- See `docs/HUMAN.md` for live Vercel deployment steps and pending human audit sheets (`docs/E5_AUDIT.csv`, `docs/E7_AUDIT.csv`).
 
 ## Credits
 

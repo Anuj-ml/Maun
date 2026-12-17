@@ -49,11 +49,12 @@ class ScamScorer:
                     scam_idx_by_type[st].append(item["vec_idx"])
             elif t == "legit_exemplar":
                 legit_idx.append(item["vec_idx"])
-        # Fallback to scam warnings if a scam_type lacks explicit scam_exemplar
-        if not scam_idx_by_type:
-            for item in corpus:
-                if item["type"] == "warning" and (item.get("scam_type") or "other") != "other":
-                    scam_idx_by_type[item["scam_type"]].append(item["vec_idx"])
+        # Augment any scam_type with < 5 scam_exemplars using warnings of that scam_type
+        for item in corpus:
+            if item["type"] == "warning":
+                st = item.get("scam_type") or "other"
+                if st != "other" and len(scam_idx_by_type[st]) < 5:
+                    scam_idx_by_type[st].append(item["vec_idx"])
 
         scam_vecs = {st: vectors[idxs] for st, idxs in scam_idx_by_type.items() if idxs}
         legit_vecs = vectors[legit_idx] if legit_idx else np.zeros((0, vectors.shape[1]), dtype=np.float32)

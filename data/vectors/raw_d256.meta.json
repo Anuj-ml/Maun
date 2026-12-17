@@ -1,0 +1,7 @@
+{
+  "model_id": "param2-embedding",
+  "dims": 256,
+  "instruction": null,
+  "derived_from": "raw_default",
+  "n": 12391
+}

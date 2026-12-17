@@ -1,152 +1,1397 @@
 [
   {
-    "id": "sample_da_mr",
-    "label": "Marathi · Digital Arrest (constructed)",
-    "text": "तुमच्या आधारवर सिमकार्ड आणि मनी लाँड्रिंग केस आहे, लगेच व्हिडिओ कॉलवर या नाहीतर डिजिटल अटक होईल.",
+    "id": "smp_nc_clm_bn_39c9510494a3",
+    "label": "BN · fake govt scheme (test)",
+    "result": {
+      "matches": [
+        {
+          "id": "nc_bn_b8411a91adfe",
+          "sim": 0.8932
+        },
+        {
+          "id": "vn_as_a275d4be2302",
+          "sim": 0.7254
+        },
+        {
+          "id": "nc_sc_hi_b90e3e660322",
+          "sim": 0.7056
+        },
+        {
+          "id": "nc_sc_bn_4bd03f64b780",
+          "sim": 0.6867
+        },
+        {
+          "id": "nc_sc_hi_b94aa960285e",
+          "sim": 0.5808
+        }
+      ],
+      "neighbors": [
+        {
+          "id": "nc_gu_74a663387e84",
+          "sim": 0.7254
+        },
+        {
+          "id": "nc_sc_hi_b90e3e660322",
+          "sim": 0.7056
+        },
+        {
+          "id": "nc_clm_gu_2d8c02ea42bc",
+          "sim": 0.6609
+        }
+      ],
+      "pair_versions": [
+        "vn_as_2f5fb10e6ad2",
+        "vn_as_615565ac1081",
+        "fc_bn_2ae75c731172",
+        "nc_bn_06178ba00506",
+        "nc_bn_14f297571140",
+        "nc_bn_4970f7b24624",
+        "nc_bn_6460d203192a",
+        "nc_bn_755d05a0a400",
+        "nc_bn_b8411a91adfe",
+        "nc_bn_c7feb405cf54",
+        "nc_bn_e10b932b73b6",
+        "nc_bn_fa0e2eaf89a9",
+        "vn_bn_cc25642b99ce",
+        "factly_en_ee4af76ec5c0",
+        "fc_en_2d79d3c852f4",
+        "fc_en_99797810312a",
+        "fc_en_a112ca242945",
+        "nc_en_9723657f64df",
+        "nc_en_b95621769905",
+        "vn_en_8c969356669f",
+        "fc_gu_046917d80ef2",
+        "fc_gu_303bdeb1b13e",
+        "fc_gu_39ae6401384f",
+        "fc_gu_90e9547b60a5",
+        "fc_gu_a97bc77f1413",
+        "fc_gu_e9645a13c762",
+        "fc_gu_fd8559496b48",
+        "nc_gu_088c28632fd0",
+        "nc_gu_2af270586762",
+        "nc_gu_2c7bb49fa11a",
+        "nc_gu_4d0a8a159c52",
+        "nc_gu_5410bc30be0d",
+        "nc_gu_640c1d70b91f",
+        "nc_gu_7896d59e32ac",
+        "nc_gu_78c3c3ff5f5d",
+        "nc_gu_83ccf80c4427",
+        "nc_gu_c45fe3870b55",
+        "nc_gu_c7639de62784",
+        "nc_gu_f2ccabbfa2db",
+        "vn_gu_5058ae069aef",
+        "vn_gu_fc1339ab1e0a",
+        "fc_hi_0733b0275d33",
+        "fc_hi_e86395456ea9",
+        "nc_hi_2f340fe38867",
+        "nc_hi_50d92df6cf85",
+        "nc_hi_bf78e87a7d73",
+        "nc_hi_c6c66820d15b",
+        "nc_hi_efb3f10637c4",
+        "nc_hi_f20d8dfa9eb0",
+        "nc_hi_f83ccec10a9e",
+        "vn_hi_209ea9175371",
+        "vn_ml_48b5bd0e02c3",
+        "vn_ml_a1aea7d5ef96",
+        "vn_ml_fa0034de4b5f",
+        "nc_mr_0ec846e9c6e5",
+        "nc_mr_47b2f68d5343",
+        "nc_mr_6cc8ad1e6674",
+        "vn_mr_c5c318437fda",
+        "vn_mr_cc2a637ee3b3",
+        "fc_or_1527e9632fcc",
+        "fc_or_47ded42ab30b",
+        "fc_or_6141dd54777b",
+        "fc_or_75dd33c1addb",
+        "fc_or_769794eb3338",
+        "fc_or_cbad98d6a418",
+        "fc_or_e8e8fa566729",
+        "vn_or_120ab18a8d6b",
+        "vn_or_551bb0dec905",
+        "vn_or_9d6956c7307a",
+        "vn_or_cd294f46191e",
+        "nc_pa_1a4004be396a",
+        "nc_pa_219ba42eeef7",
+        "nc_pa_2ee5c58dfe64",
+        "nc_pa_48056e6b58e1",
+        "nc_pa_67ae8f39e384",
+        "nc_pa_ce1baffbffe6",
+        "nc_pa_d6f10ed3ef4d",
+        "nc_pa_d812aefff5ad",
+        "fc_ta_2b7682581268",
+        "fc_ta_2cf6540bb225",
+        "fc_ta_cca6dfdb8edb",
+        "vn_ta_9675239b77a7",
+        "factly_te_6b4823fb6964",
+        "vn_te_81e0c5992aee",
+        "vn_te_9c10d6c4c156",
+        "nc_ur_5f33365b384c",
+        "nc_ur_cae6ee26a6e6",
+        "vn_ur_1fdbf086e915",
+        "vn_ur_a4572ef30dcd"
+      ],
+      "scam_scores": {
+        "fake_govt_scheme": 0.446222,
+        "lottery_prize": 0.007689,
+        "upi_refund_qr": 0.045235
+      },
+      "sentences": [
+        {
+          "advisory_id": "nc_bn_b8411a91adfe",
+          "end": 64,
+          "score": 0.4462,
+          "start": 0,
+          "text": "বিজেপির বঙ্গজয় উপলক্ষে বিনামূল্যে রিচার্জের ঘোষণা মোদী সরকারের?",
+          "type": "fake_govt_scheme"
+        },
+        {
+          "advisory_id": "nc_bn_b8411a91adfe",
+          "end": 92,
+          "score": 0.4462,
+          "start": 65,
+          "text": "ভাইরাল পোস্টের সত্যতা জানুন",
+          "type": "fake_govt_scheme"
+        }
+      ],
+      "status": "match"
+    },
+    "script": "bengali",
+    "text": "বিজেপির বঙ্গজয় উপলক্ষে বিনামূল্যে রিচার্জের ঘোষণা মোদী সরকারের? ভাইরাল পোস্টের সত্যতা জানুন"
+  },
+  {
+    "id": "smp_nc_clm_mr_3e120f90c432",
+    "label": "MR · aadhaar pan update (test)",
+    "result": {
+      "matches": [
+        {
+          "id": "nc_mr_53c69922f5f7",
+          "sim": 0.8277
+        },
+        {
+          "id": "nc_sc_pa_1fcc90ff657b",
+          "sim": 0.5911
+        },
+        {
+          "id": "nc_sc_hi_dce6b6b75b31",
+          "sim": 0.5709
+        },
+        {
+          "id": "nc_sc_mr_044fa391d33b",
+          "sim": 0.4947
+        },
+        {
+          "id": "nc_pa_f6b6a93d64a7",
+          "sim": 0.4906
+        }
+      ],
+      "neighbors": [
+        {
+          "id": "nc_clm_gu_315fc119bdc8",
+          "sim": 0.6175
+        },
+        {
+          "id": "nc_sc_pa_1fcc90ff657b",
+          "sim": 0.5911
+        },
+        {
+          "id": "nc_sc_clm_gu_65115aa935ad",
+          "sim": 0.5721
+        }
+      ],
+      "pair_versions": [
+        "nc_gu_d298492b3ff2",
+        "nc_mr_53c69922f5f7"
+      ],
+      "scam_scores": {
+        "aadhaar_pan_update": 0.236492,
+        "electricity_disconnect": 0.054384,
+        "upi_refund_qr": 0.021763
+      },
+      "sentences": [
+        {
+          "advisory_id": "nc_mr_53c69922f5f7",
+          "end": 58,
+          "score": 0.2365,
+          "start": 0,
+          "text": "१ मे पासून फास्टॅगची जागा जीपीएस-आधारित टोल प्रणाली घेणार.",
+          "type": "aadhaar_pan_update"
+        }
+      ],
+      "status": "match"
+    },
     "script": "devanagari",
+    "text": "१ मे पासून फास्टॅगची जागा जीपीएस-आधारित टोल प्रणाली घेणार."
+  },
+  {
+    "id": "smp_nc_sc_clm_en_62691d337fb9",
+    "label": "EN · fake govt scheme (test)",
     "result": {
-      "status": "match",
       "matches": [
         {
-          "id": "w_da_hi_1",
-          "sim": 0.82
+          "id": "nc_sc_hi_bca0b233791b",
+          "sim": 0.4612
         },
         {
-          "id": "w_da_en_1",
-          "sim": 0.79
+          "id": "nc_sc_hi_1a3ef0da4c16",
+          "sim": 0.4564
         },
         {
-          "id": "w_da_ta_1",
-          "sim": 0.76
-        }
-      ],
-      "pair_versions": [
-        "w_da_hi_1",
-        "w_da_en_1",
-        "w_da_ta_1"
-      ],
-      "scam_scores": {
-        "digital_arrest": 0.24,
-        "parcel_customs": 0.08,
-        "kyc_freeze": -0.02
-      },
-      "sentences": [
+          "id": "fc_as_4447de93547a",
+          "sim": 0.4115
+        },
         {
-          "text": "तुमच्या आधारवर सिमकार्ड आणि मनी लाँड्रिंग केस आहे, लगेच व्हिडिओ कॉलवर या नाहीतर डिजिटल अटक होईल.",
-          "start": 0,
-          "end": 99,
-          "score": 0.24,
-          "type": "digital_arrest",
-          "advisory_id": "w_da_hi_1"
+          "id": "nc_sc_hi_b02b5bccc9eb",
+          "sim": 0.3972
+        },
+        {
+          "id": "fc_as_e5a36c7fb417",
+          "sim": 0.3664
         }
       ],
       "neighbors": [
         {
-          "id": "w_da_en_1",
-          "sim": 0.79
+          "id": "nc_sc_clm_hi_5e8826cf464d",
+          "sim": 0.641
         },
         {
-          "id": "w_da_ta_1",
-          "sim": 0.76
+          "id": "nc_clm_gu_77a8cbf290b9",
+          "sim": 0.6375
         },
         {
-          "id": "s_da_hi_1",
-          "sim": 0.83
-        }
-      ]
-    }
-  },
-  {
-    "id": "sample_kyc_ta",
-    "label": "Tamil · KYC Freeze (constructed)",
-    "text": "உங்கள் வங்கி கணக்கு KYC முடக்கப்படும். உடனே லிங்கை கிளிக் செய்து OTP பகிரவும்.",
-    "script": "tamil",
-    "result": {
-      "status": "match",
-      "matches": [
-        {
-          "id": "w_kyc_en_1",
-          "sim": 0.81
-        },
-        {
-          "id": "w_kyc_hi_1",
-          "sim": 0.78
-        },
-        {
-          "id": "w_kyc_bn_1",
-          "sim": 0.75
+          "id": "nc_sc_clm_hi_9ef45c03addb",
+          "sim": 0.5806
         }
       ],
       "pair_versions": [
-        "w_kyc_hi_1",
-        "w_kyc_en_1",
-        "w_kyc_bn_1",
-        "w_kyc_mr_1"
+        "nc_sc_hi_bca0b233791b"
       ],
       "scam_scores": {
-        "kyc_freeze": 0.21,
-        "upi_refund_qr": 0.05,
-        "digital_arrest": -0.03
+        "electricity_disconnect": -0.030588,
+        "fake_govt_scheme": 0.269323,
+        "investment_task": 0.000125
       },
       "sentences": [
         {
-          "text": "உங்கள் வங்கி கணக்கு KYC முடக்கப்படும்.",
+          "advisory_id": "nc_sc_hi_bca0b233791b",
+          "end": 123,
+          "score": 0.2693,
           "start": 0,
-          "end": 37,
-          "score": 0.14,
-          "type": "kyc_freeze",
-          "advisory_id": "w_kyc_en_1"
-        },
-        {
-          "text": "உடனே லிங்கை கிளிக் செய்து OTP பகிரவும்.",
-          "start": 38,
-          "end": 78,
-          "score": 0.23,
-          "type": "kyc_freeze",
-          "advisory_id": "w_kyc_en_1"
+          "text": "Union finance minister Nirmala Sitharaman and RBI governor Shaktikanta Das endorse the government’s new investment project.",
+          "type": "fake_govt_scheme"
         }
       ],
-      "neighbors": [
-        {
-          "id": "w_kyc_en_1",
-          "sim": 0.81
-        },
-        {
-          "id": "w_kyc_hi_1",
-          "sim": 0.78
-        },
-        {
-          "id": "w_kyc_bn_1",
-          "sim": 0.75
-        }
-      ]
-    }
-  },
-  {
-    "id": "sample_abstain_en",
-    "label": "English · Benign message (abstain)",
-    "text": "Meeting moved to 4 PM in conference room B. Please bring the Q3 budget sheet.",
+      "status": "weak"
+    },
     "script": "latin",
+    "text": "Union finance minister Nirmala Sitharaman and RBI governor Shaktikanta Das endorse the government’s new investment project."
+  },
+  {
+    "id": "smp_nc_sc_clm_gu_65115aa935ad",
+    "label": "GU · upi refund qr (test)",
     "result": {
-      "status": "abstain",
       "matches": [
         {
-          "id": "w_kyc_en_1",
-          "sim": 0.29
+          "id": "nc_sc_gu_5c9e92122a59",
+          "sim": 0.6737
+        },
+        {
+          "id": "nc_sc_gu_49388a764cdf",
+          "sim": 0.6651
+        },
+        {
+          "id": "nc_sc_ta_2ad2fed17592",
+          "sim": 0.6343
+        },
+        {
+          "id": "fc_sc_or_689f9cbe55a7",
+          "sim": 0.6077
+        },
+        {
+          "id": "fc_sc_bn_da2c5b4aef67",
+          "sim": 0.5783
         }
       ],
-      "pair_versions": [],
-      "scam_scores": {
-        "kyc_freeze": -0.11,
-        "digital_arrest": -0.14
-      },
-      "sentences": [],
       "neighbors": [
         {
-          "id": "l_en_1",
-          "sim": 0.31
+          "id": "nc_sc_clm_mr_2e527edd8566",
+          "sim": 0.8221
+        },
+        {
+          "id": "nc_sc_clm_mr_c21181adbd1e",
+          "sim": 0.7973
+        },
+        {
+          "id": "nc_sc_clm_hi_bf41de529441",
+          "sim": 0.7921
         }
-      ]
-    }
+      ],
+      "pair_versions": [
+        "nc_sc_gu_5c9e92122a59",
+        "nc_sc_mr_044fa391d33b"
+      ],
+      "scam_scores": {
+        "aadhaar_pan_update": 0.146989,
+        "electricity_disconnect": 0.031518,
+        "upi_refund_qr": 0.236642
+      },
+      "sentences": [
+        {
+          "advisory_id": "nc_sc_gu_5c9e92122a59",
+          "end": 95,
+          "score": 0.2366,
+          "start": 0,
+          "text": "1 એપ્રિલથી મોટો ફેરફાર, Google Pay, PhonePe, Paytm પર 2000થી વધુની ચુકવણી પર 1.1% સરચાર્જ લાગશે",
+          "type": "upi_refund_qr"
+        }
+      ],
+      "status": "match"
+    },
+    "script": "gujarati",
+    "text": "1 એપ્રિલથી મોટો ફેરફાર, Google Pay, PhonePe, Paytm પર 2000થી વધુની ચુકવણી પર 1.1% સરચાર્જ લાગશે"
+  },
+  {
+    "id": "smp_nc_sc_clm_ta_806392cee0bf",
+    "label": "TA · electricity disconnect (test)",
+    "result": {
+      "matches": [
+        {
+          "id": "fc_sc_ta_33689b7ae14b",
+          "sim": 0.638
+        },
+        {
+          "id": "nc_sc_ta_0452a577dc1d",
+          "sim": 0.6279
+        },
+        {
+          "id": "nc_sc_ta_9ecc987b31e5",
+          "sim": 0.6079
+        },
+        {
+          "id": "nc_sc_hi_5315e8587afc",
+          "sim": 0.5415
+        },
+        {
+          "id": "fc_sc_ta_e31c024894ef",
+          "sim": 0.5338
+        }
+      ],
+      "neighbors": [
+        {
+          "id": "nc_sc_clm_bn_49d5b1a56f68",
+          "sim": 0.5913
+        },
+        {
+          "id": "nc_sc_clm_hi_7672442f4cc5",
+          "sim": 0.5708
+        },
+        {
+          "id": "nc_sc_bn_7bf99e0c74b3",
+          "sim": 0.5415
+        }
+      ],
+      "pair_versions": [
+        "fc_sc_bn_bef542d2f839",
+        "fc_sc_bn_da3000091668",
+        "fc_sc_en_0f779f14ef72",
+        "fc_sc_en_43d0e9661ad5",
+        "fc_sc_en_4a636b9183e2",
+        "fc_sc_en_4ce3e89869f7",
+        "fc_sc_en_67e085229e1e",
+        "fc_sc_en_746a283907d4",
+        "fc_sc_en_9e62bdd94e74",
+        "fc_sc_en_a90581e182cd",
+        "fc_sc_en_bd6d74098e67",
+        "fc_sc_en_f15dc84ab550",
+        "fc_sc_gu_831e08f50dae",
+        "fc_sc_gu_e8ced6766cc9",
+        "fc_sc_gu_f8013870fdc8",
+        "nc_sc_gu_79354a322064",
+        "fc_sc_hi_83e658132a79",
+        "fc_sc_hi_8545cec384bf",
+        "fc_sc_hi_91e39b957381",
+        "fc_sc_hi_e29e2e1b453e",
+        "nc_sc_hi_b3909e6f31ca",
+        "fc_sc_mr_58b902a8eb67",
+        "fc_sc_mr_639749ec984a",
+        "fc_sc_mr_740feac9b6fd",
+        "fc_sc_mr_7caae346fa30",
+        "fc_sc_mr_d0a64f7741b9",
+        "fc_sc_or_1ac278dab0e0",
+        "fc_sc_or_bcefbb2fa416",
+        "fc_sc_or_c75a90e266e0",
+        "fc_sc_or_fa4b5d3e27b4",
+        "fc_sc_ta_1376c6f81724",
+        "fc_sc_ta_27786a24ba40",
+        "fc_sc_ta_33689b7ae14b",
+        "fc_sc_ta_c31c65eb1f7a",
+        "fc_sc_ta_d581d27ce99e",
+        "fc_sc_ta_f8f7eb4bbaf4",
+        "nc_sc_ta_49673d5a1cd2"
+      ],
+      "scam_scores": {
+        "aadhaar_pan_update": -0.046477,
+        "electricity_disconnect": 0.454604,
+        "fake_govt_scheme": -0.05538
+      },
+      "sentences": [
+        {
+          "advisory_id": "fc_sc_ta_33689b7ae14b",
+          "end": 73,
+          "score": 0.4546,
+          "start": 0,
+          "text": "தமிழ்நாட்டில் மின் கட்டணம் உயர்ந்துள்ளது என்று பரவும் மின்கட்டண பட்டியல்.",
+          "type": "electricity_disconnect"
+        }
+      ],
+      "status": "match"
+    },
+    "script": "tamil",
+    "text": "தமிழ்நாட்டில் மின் கட்டணம் உயர்ந்துள்ளது என்று பரவும் மின்கட்டண பட்டியல்."
+  },
+  {
+    "id": "smp_nc_clm_pa_028add9bccbd",
+    "label": "PA · abstain (test)",
+    "result": {
+      "matches": [
+        {
+          "id": "nc_hi_5918d19aaf6a",
+          "sim": 0.3485
+        },
+        {
+          "id": "nc_sc_ta_343f98adbeb0",
+          "sim": 0.3127
+        },
+        {
+          "id": "nc_pa_e8340dff4363",
+          "sim": 0.2831
+        },
+        {
+          "id": "fc_sc_en_1d1616b4f2f5",
+          "sim": 0.2699
+        },
+        {
+          "id": "vn_pa_95dfe5144c2d",
+          "sim": 0.2682
+        }
+      ],
+      "neighbors": [
+        {
+          "id": "nc_clm_mr_1e5d93fd7d6f",
+          "sim": 0.7147
+        },
+        {
+          "id": "nc_clm_hi_c887314bc385",
+          "sim": 0.3894
+        },
+        {
+          "id": "nc_clm_ur_a1989a503818",
+          "sim": 0.3871
+        }
+      ],
+      "pair_versions": [
+        "fc_as_3bf38f7d30cd",
+        "fc_as_3f9b61ecc6a9",
+        "fc_as_5e6342bb4899",
+        "fc_as_6664f2ce1693",
+        "fc_as_69f9a23d3a12",
+        "fc_as_76e017308133",
+        "fc_as_b92a36169dce",
+        "fc_as_ba05559973f3",
+        "fc_as_cbfe6eb80424",
+        "fc_as_e2b3d17286f2",
+        "fc_bn_14189db0aad5",
+        "fc_bn_15cfc97a2d85",
+        "fc_bn_1daee7fd9410",
+        "fc_bn_21a8a1d264aa",
+        "fc_bn_2242151cd079",
+        "fc_bn_2748f80291a0",
+        "fc_bn_2e0a38849436",
+        "fc_bn_37894eda2396",
+        "fc_bn_37a9bf6dde0b",
+        "fc_bn_382a4026477b",
+        "fc_bn_3bbf8e5e63b4",
+        "fc_bn_3e7500a2285f",
+        "fc_bn_3e7e34ee8f4a",
+        "fc_bn_4f39697add79",
+        "fc_bn_50140eba7404",
+        "fc_bn_51564af26695",
+        "fc_bn_583146ebbc42",
+        "fc_bn_5eed79aa2c17",
+        "fc_bn_6096a15be9d8",
+        "fc_bn_61c0660a3526",
+        "fc_bn_62e86c949d55",
+        "fc_bn_6d8e04a7b0e9",
+        "fc_bn_7301387a632c",
+        "fc_bn_7511d809ca8b",
+        "fc_bn_7d53771e6fd0",
+        "fc_bn_8076ed063e26",
+        "fc_bn_836e6895c870",
+        "fc_bn_8a59858f3c56",
+        "fc_bn_9075da69dabf",
+        "fc_bn_90ee077d7df5",
+        "fc_bn_921408817c4a",
+        "fc_bn_93a039b54a6a",
+        "fc_bn_96b881baddcd",
+        "fc_bn_96f47a6904b8",
+        "fc_bn_99435a1b3f0f",
+        "fc_bn_9948b9407e80",
+        "fc_bn_b759984d02c5",
+        "fc_bn_b82495673ba2",
+        "fc_bn_b8476abf6f81",
+        "fc_bn_b8e2ceebd059",
+        "fc_bn_bc99e8a18474",
+        "fc_bn_be6a8495c452",
+        "fc_bn_cf8a51ac1dc9",
+        "fc_bn_cf8a5ab7820a",
+        "fc_bn_d0f3b67aa347",
+        "fc_bn_d65dbcd7b70f",
+        "fc_bn_d666f54ade3c",
+        "fc_bn_d6ae8aece962",
+        "fc_bn_d8972132c00e",
+        "fc_bn_e1d6b6f556f2",
+        "fc_bn_e5a41088540c",
+        "fc_bn_e5aeaf269ee9",
+        "fc_bn_e6b67cfba2c7",
+        "fc_bn_e8909faa5b9b",
+        "fc_bn_ea1695942913",
+        "fc_bn_ecf52347eb4a",
+        "fc_bn_ef52b9906682",
+        "fc_bn_f1058ff353a7",
+        "nc_bn_56f1412c76d2",
+        "nc_bn_647e18b26831",
+        "nc_bn_6bf14f1a35c7",
+        "nc_bn_9df1e475e4a8",
+        "fc_en_0de963b54367",
+        "fc_en_1a565a4e66cc",
+        "fc_en_1c22d25a4733",
+        "fc_en_259128bff98c",
+        "fc_en_30e1b426f8a2",
+        "fc_en_333838037aea",
+        "fc_en_37d6a8cdda38",
+        "fc_en_39c1eee41216",
+        "fc_en_446049ae3012",
+        "fc_en_66ee6b2dfc20",
+        "fc_en_6ec3a2441d4a",
+        "fc_en_70e55968a805",
+        "fc_en_7f857096b86c",
+        "fc_en_b5ca24689557",
+        "fc_en_bf1ab9554805",
+        "fc_en_ca2693693270",
+        "fc_en_d3dca5061e63",
+        "fc_en_e577a8865c52",
+        "fc_en_f0c4d311c691",
+        "fc_en_fa01630be89f",
+        "fc_en_fbbc5f200b78",
+        "fc_gu_02c714081744",
+        "fc_gu_03d3343e2d83",
+        "fc_gu_045110e57f30",
+        "fc_gu_053350e5cf2f",
+        "fc_gu_17bb50fd6316",
+        "fc_gu_252650687e04",
+        "fc_gu_2a82d449508f",
+        "fc_gu_2bc64b81777c",
+        "fc_gu_37fae48c25e5",
+        "fc_gu_490ccb97ea03",
+        "fc_gu_5b7ae0dabd10",
+        "fc_gu_5fd77f5c8df2",
+        "fc_gu_6127d46d6d16",
+        "fc_gu_7690b03e13dd",
+        "fc_gu_7fc80833a09f",
+        "fc_gu_81be1aa69d71",
+        "fc_gu_92245f8447c3",
+        "fc_gu_93f3b698bd2b",
+        "fc_gu_9dfb5980de6f",
+        "fc_gu_a7ba84b482e6",
+        "fc_gu_aaa90a16b26b",
+        "fc_gu_abf92b65dd39",
+        "fc_gu_be3813bda3a9",
+        "fc_gu_c768e34cb2b2",
+        "fc_gu_cadbd2e9e0dd",
+        "fc_gu_d29add6718a0",
+        "fc_gu_d302232e4c0d",
+        "fc_gu_e4d28f91a1dd",
+        "fc_gu_ec7bc25779a0",
+        "fc_gu_ecee0e6b096b",
+        "fc_gu_f020e9eb0aa4",
+        "fc_gu_f2d0cb53a815",
+        "fc_gu_f7d791706362",
+        "nc_gu_181db91e3b61",
+        "nc_gu_3ce52ab7a0c4",
+        "fc_hi_00eff2f6d8c9",
+        "fc_hi_03b519dac72c",
+        "fc_hi_12c604e500dc",
+        "fc_hi_1430aa2fa842",
+        "fc_hi_1b50e9451a2a",
+        "fc_hi_2248d9b3f697",
+        "fc_hi_265447d1d1e1",
+        "fc_hi_292e3cc0f892",
+        "fc_hi_2bf32224bea9",
+        "fc_hi_2eabd590f328",
+        "fc_hi_370dc5df1b24",
+        "fc_hi_3962061a4b32",
+        "fc_hi_4400e98defaf",
+        "fc_hi_47ba88c0e3ea",
+        "fc_hi_60845754b1cb",
+        "fc_hi_60b873355dd9",
+        "fc_hi_65973ac64e9d",
+        "fc_hi_660852c4a348",
+        "fc_hi_74a4e63230fb",
+        "fc_hi_7af9b5adf474",
+        "fc_hi_7ef95c9c3244",
+        "fc_hi_83cade469f1d",
+        "fc_hi_8524356d26bd",
+        "fc_hi_8a6b998fe140",
+        "fc_hi_92efa650d599",
+        "fc_hi_99e2a3db0205",
+        "fc_hi_9bfc478973a8",
+        "fc_hi_a630646a1baf",
+        "fc_hi_a6c1c15e3651",
+        "fc_hi_aff74d016945",
+        "fc_hi_b0c454f6e37b",
+        "fc_hi_b1fa47bc404a",
+        "fc_hi_b495569c1389",
+        "fc_hi_b7aea88df9e0",
+        "fc_hi_b95045c3a988",
+        "fc_hi_ba05fee2336e",
+        "fc_hi_be5d854760b2",
+        "fc_hi_c187cb386056",
+        "fc_hi_c6040c9f10ef",
+        "fc_hi_c70135450803",
+        "fc_hi_c899b92fc0ec",
+        "fc_hi_d51a6f2a1cfc",
+        "fc_hi_dace8a6f6a7d",
+        "fc_hi_e2cd626ac6e1",
+        "fc_hi_e3ff37384e87",
+        "fc_hi_ec2c3eb85106",
+        "fc_hi_ec4f76a9c962",
+        "fc_hi_f33d9de86f34",
+        "fc_hi_f649309a4e7d",
+        "fc_hi_f70aa930f88f",
+        "nc_hi_18b5d46f9d2f",
+        "nc_hi_256fec36c53d",
+        "nc_hi_2ce431994a1d",
+        "nc_hi_354dde991965",
+        "nc_hi_5918d19aaf6a",
+        "nc_hi_5fea25e5b08a",
+        "nc_hi_77a50e9416e7",
+        "nc_hi_ad2a40936af6",
+        "nc_hi_bf0555f34b19",
+        "nc_hi_da6eea305fc4",
+        "nc_hi_ded446aac408",
+        "fc_mni_384471f8c891",
+        "fc_mni_5d5af5e753b0",
+        "fc_mni_85a5a9cf129c",
+        "fc_mni_ab7f5b42297a",
+        "fc_mni_e554f5f04d01",
+        "fc_mni_f61d10967275",
+        "nc_mr_888fe93bb97b",
+        "fc_or_07d929231fa1",
+        "fc_or_094d5476031c",
+        "fc_or_099c2ed4c51b",
+        "fc_or_13cdb792aa65",
+        "fc_or_140127b92ada",
+        "fc_or_19940466ef9b",
+        "fc_or_1b1f5daa3ed0",
+        "fc_or_4322c145e66f",
+        "fc_or_4f31a449d317",
+        "fc_or_53c8982dd159",
+        "fc_or_57eab0e6fd56",
+        "fc_or_592c33f67145",
+        "fc_or_59b05b8a7f5e",
+        "fc_or_5c4d25d40357",
+        "fc_or_5faeba5b2375",
+        "fc_or_60006573fac7",
+        "fc_or_6561031a6f66",
+        "fc_or_6af05b46a533",
+        "fc_or_770901d83ffd",
+        "fc_or_81811ad10580",
+        "fc_or_81a12660120d",
+        "fc_or_88f076f5fa4b",
+        "fc_or_9013fe134377",
+        "fc_or_9045a155bdc7",
+        "fc_or_9fb070be697f",
+        "fc_or_b25b61b404e2",
+        "fc_or_b94793b99b53",
+        "fc_or_c443d71dd7e2",
+        "fc_or_cfa9189797c4",
+        "fc_or_d10c179a8823",
+        "fc_or_dfac34609cc2",
+        "fc_or_e2f5bbba4c0f",
+        "fc_or_e50239643d08",
+        "fc_or_e58b9650f01b",
+        "fc_or_e873e75ce487",
+        "fc_or_f4b75125d4fc",
+        "fc_or_f6907e1eeb11",
+        "fc_ta_008b5aeb6556",
+        "fc_ta_06d115aac379",
+        "fc_ta_164284864488",
+        "fc_ta_1bc1e2518a78",
+        "fc_ta_201813419328",
+        "fc_ta_298fdda8250d",
+        "fc_ta_2d92e9d96de6",
+        "fc_ta_312b116a1692",
+        "fc_ta_33767615c820",
+        "fc_ta_429525c0d5f3",
+        "fc_ta_4ecc50677dc5",
+        "fc_ta_53552655e5c1",
+        "fc_ta_70e74522ea10",
+        "fc_ta_73b314e22d97",
+        "fc_ta_8c65350d20b5",
+        "fc_ta_9f18d1517448",
+        "fc_ta_a4935e3c484d",
+        "fc_ta_bf6bc21efcdd",
+        "fc_ta_c43dd0e0d965",
+        "fc_ta_c504a528b1e0",
+        "fc_ta_cf055e539b2e",
+        "fc_ta_dc2ec84e01cc",
+        "fc_ta_e56721af1b6f",
+        "fc_ta_ebb55507916b",
+        "fc_ta_f7f81cf87e22",
+        "nc_ta_8be2d2edfb84",
+        "nc_ta_fa94808080a1",
+        "factly_te_e778263f1029",
+        "nc_ur_da98a31533d2"
+      ],
+      "scam_scores": {
+        "aadhaar_pan_update": 0.007595,
+        "electricity_disconnect": 0.052873,
+        "fake_govt_scheme": 0.031637
+      },
+      "sentences": [
+        {
+          "advisory_id": "nc_hi_5918d19aaf6a",
+          "end": 69,
+          "score": 0.0529,
+          "start": 0,
+          "text": "ਜਨਮ ਅਸ਼ਟਮੀ ਦੇ ਮੌਕੇ 'ਤੇ ਵਾਰਾਣਸੀ ਪੁਲਿਸ ਵੱਲੋਂ ਬਾਂਦਰਾਂ ਨੂੰ ਖਾਣਾ ਖੁਆਇਆ ਗਿਆ",
+          "type": "electricity_disconnect"
+        }
+      ],
+      "status": "abstain"
+    },
+    "script": "gurmukhi",
+    "text": "ਜਨਮ ਅਸ਼ਟਮੀ ਦੇ ਮੌਕੇ 'ਤੇ ਵਾਰਾਣਸੀ ਪੁਲਿਸ ਵੱਲੋਂ ਬਾਂਦਰਾਂ ਨੂੰ ਖਾਣਾ ਖੁਆਇਆ ਗਿਆ"
+  },
+  {
+    "id": "smp_nc_clm_ur_04a0b7e2fd62",
+    "label": "UR · weak (test)",
+    "result": {
+      "matches": [
+        {
+          "id": "fc_as_998961581f56",
+          "sim": 0.5171
+        },
+        {
+          "id": "vn_ur_c289bbd2ab28",
+          "sim": 0.4813
+        },
+        {
+          "id": "nc_ur_00918ea175c2",
+          "sim": 0.4464
+        },
+        {
+          "id": "fc_as_411f65ee8dfa",
+          "sim": 0.4452
+        },
+        {
+          "id": "fc_as_8aaef94e2af3",
+          "sim": 0.4162
+        }
+      ],
+      "neighbors": [
+        {
+          "id": "fc_as_998961581f56",
+          "sim": 0.5171
+        },
+        {
+          "id": "fc_as_4ef3e1a99891",
+          "sim": 0.4813
+        },
+        {
+          "id": "nc_clm_en_735226ee9455",
+          "sim": 0.4529
+        }
+      ],
+      "pair_versions": [
+        "fc_as_998961581f56",
+        "fc_gu_d047573e79a2"
+      ],
+      "scam_scores": {
+        "digital_arrest": -0.056858,
+        "electricity_disconnect": 0.03345,
+        "investment_task": -0.012771
+      },
+      "sentences": [
+        {
+          "advisory_id": "fc_as_998961581f56",
+          "end": 50,
+          "score": 0.0335,
+          "start": 0,
+          "text": "حیفہ کی آئل ریفائنری پر مبینہ ایرانی حملے کا منظر۔",
+          "type": "electricity_disconnect"
+        }
+      ],
+      "status": "weak"
+    },
+    "script": "arabic",
+    "text": "حیفہ کی آئل ریفائنری پر مبینہ ایرانی حملے کا منظر۔"
+  },
+  {
+    "id": "smp_factly_te_020132b2da4b",
+    "label": "TE · match (test)",
+    "result": {
+      "matches": [
+        {
+          "id": "factly_te_020132b2da4b",
+          "sim": 1.0
+        },
+        {
+          "id": "factly_te_e778263f1029",
+          "sim": 0.6179
+        },
+        {
+          "id": "fc_hi_e52a90a518bb",
+          "sim": 0.594
+        },
+        {
+          "id": "fc_as_bf7b712d82aa",
+          "sim": 0.5107
+        },
+        {
+          "id": "factly_te_0a9eaf9e2161",
+          "sim": 0.4497
+        }
+      ],
+      "neighbors": [
+        {
+          "id": "factly_en_2031784052d2",
+          "sim": 0.7004
+        },
+        {
+          "id": "fc_en_1a565a4e66cc",
+          "sim": 0.6179
+        },
+        {
+          "id": "fc_hi_e52a90a518bb",
+          "sim": 0.594
+        }
+      ],
+      "pair_versions": [
+        "factly_en_2031784052d2",
+        "factly_te_020132b2da4b"
+      ],
+      "scam_scores": {
+        "aadhaar_pan_update": -0.061228,
+        "digital_arrest": -0.04423,
+        "fake_challan_apk": 0.089224
+      },
+      "sentences": [
+        {
+          "advisory_id": "factly_te_020132b2da4b",
+          "end": 292,
+          "score": 0.0892,
+          "start": 0,
+          "text": "మధ్యప్రదేశ్‌లోని అలీరాజ్‌పూర్‌కు సంబంధించిన వీడియోను జముయ్‌ ఘటనలో నిందితులను పోలీసులు అరెస్ట్ చేస్తున్న దృశ్యాలు అంటూ షేర్ చేస్తున్నారు — 19 సెప్టెంబర్ 2026న బీహార్‌లోని జముయ్‌లో మడ్వా పహాడ్ సమీపంలో కోచింగ్ క్లాస్‌ నుంచి ఇంటికి తిరిగి వస్తున్న 10వ తరగతి చదువుతున్న ఓ బాలుడు, బాలికను కొంతమంది…",
+          "type": "fake_challan_apk"
+        }
+      ],
+      "status": "match"
+    },
+    "script": "telugu",
+    "text": "మధ్యప్రదేశ్‌లోని అలీరాజ్‌పూర్‌కు సంబంధించిన వీడియోను జముయ్‌ ఘటనలో నిందితులను పోలీసులు అరెస్ట్ చేస్తున్న దృశ్యాలు అంటూ షేర్ చేస్తున్నారు — 19 సెప్టెంబర్ 2026న బీహార్‌లోని జముయ్‌లో మడ్వా పహాడ్ సమీపంలో కోచింగ్ క్లాస్‌ నుంచి ఇంటికి తిరిగి వస్తున్న 10వ తరగతి చదువుతున్న ఓ బాలుడు, బాలికను కొంతమంది…"
+  },
+  {
+    "id": "smp_fc_or_05c2b13ecbc2",
+    "label": "OR · match (test)",
+    "result": {
+      "matches": [
+        {
+          "id": "fc_or_05c2b13ecbc2",
+          "sim": 1.0
+        },
+        {
+          "id": "fc_or_62b8c19abf94",
+          "sim": 0.7578
+        },
+        {
+          "id": "fc_or_3efcc2f33354",
+          "sim": 0.6872
+        },
+        {
+          "id": "fc_gu_253bafa4c5cc",
+          "sim": 0.6197
+        },
+        {
+          "id": "fc_hi_fb8086e24da4",
+          "sim": 0.618
+        }
+      ],
+      "neighbors": [
+        {
+          "id": "fc_as_69af9b75e97e",
+          "sim": 0.745
+        },
+        {
+          "id": "fc_as_bcc2f97a77c2",
+          "sim": 0.6345
+        },
+        {
+          "id": "fc_gu_253bafa4c5cc",
+          "sim": 0.6197
+        }
+      ],
+      "pair_versions": [
+        "fc_or_05c2b13ecbc2"
+      ],
+      "scam_scores": {
+        "digital_arrest": -0.103329,
+        "electricity_disconnect": -0.111289,
+        "fake_challan_apk": -0.109623
+      },
+      "sentences": [
+        {
+          "advisory_id": "fc_or_05c2b13ecbc2",
+          "end": 97,
+          "score": -0.1033,
+          "start": 0,
+          "text": "ଶ୍ରୀଗଙ୍ଗାନଗର ନାବାଳିକା ଦୁଷ୍କର୍ମ ମାମଲାରେ ଅଭିଯୁକ୍ତ ଭାବରେ କିଛି ଲୋକଙ୍କର ଅସମ୍ପର୍କିତ ଭିଡିଓ ଭାଇରାଲ ହେଉଛି।",
+          "type": "digital_arrest"
+        },
+        {
+          "advisory_id": "fc_or_05c2b13ecbc2",
+          "end": 273,
+          "score": -0.1033,
+          "start": 98,
+          "text": "— ରାଜସ୍ଥାନର ଶ୍ରୀଗଙ୍ଗାନଗରରେ ଜଣେ ୧୩ ବର୍ଷୀୟା ନାବାଳିକାକୁ ଜୁନ୍ ୧୮ ରୁ ୨୩ ତାରିଖ ମଧ୍ୟରେ ଅପହରଣ କରି ସହରର ବିଭିନ୍ନ ହୋଟେଲରେ ରଖାଯାଇଥିଲା ଏବଂ ପାଞ୍ଚ ଦିନ ଧରି ଗଣଦୁଷ୍କର୍ମ କରାଯାଇଥିବା ଅଭିଯୋଗ ଆସିଛି।",
+          "type": "digital_arrest"
+        },
+        {
+          "advisory_id": "fc_or_05c2b13ecbc2",
+          "end": 289,
+          "score": -0.1033,
+          "start": 274,
+          "text": "୩୨ ଜଣ ସନ୍ଦିଗ୍ଧ…",
+          "type": "digital_arrest"
+        }
+      ],
+      "status": "match"
+    },
+    "script": "odia",
+    "text": "ଶ୍ରୀଗଙ୍ଗାନଗର ନାବାଳିକା ଦୁଷ୍କର୍ମ ମାମଲାରେ ଅଭିଯୁକ୍ତ ଭାବରେ କିଛି ଲୋକଙ୍କର ଅସମ୍ପର୍କିତ ଭିଡିଓ ଭାଇରାଲ ହେଉଛି। — ରାଜସ୍ଥାନର ଶ୍ରୀଗଙ୍ଗାନଗରରେ ଜଣେ ୧୩ ବର୍ଷୀୟା ନାବାଳିକାକୁ ଜୁନ୍ ୧୮ ରୁ ୨୩ ତାରିଖ ମଧ୍ୟରେ ଅପହରଣ କରି ସହରର ବିଭିନ୍ନ ହୋଟେଲରେ ରଖାଯାଇଥିଲା ଏବଂ ପାଞ୍ଚ ଦିନ ଧରି ଗଣଦୁଷ୍କର୍ମ କରାଯାଇଥିବା ଅଭିଯୋଗ ଆସିଛି। ୩୨ ଜଣ ସନ୍ଦିଗ୍ଧ…"
+  },
+  {
+    "id": "smp_nc_sc_pa_aa2223bdbd42",
+    "label": "PA · match (test)",
+    "result": {
+      "matches": [
+        {
+          "id": "nc_sc_pa_aa2223bdbd42",
+          "sim": 1.0
+        },
+        {
+          "id": "nc_sc_pa_b33ab724b206",
+          "sim": 0.4982
+        },
+        {
+          "id": "nc_bn_5bd01158d87b",
+          "sim": 0.3855
+        },
+        {
+          "id": "nc_hi_42d5a5b81bb2",
+          "sim": 0.3814
+        },
+        {
+          "id": "nc_sc_gu_3e2bc44d5f7f",
+          "sim": 0.3567
+        }
+      ],
+      "neighbors": [
+        {
+          "id": "nc_bn_5bd01158d87b",
+          "sim": 0.3855
+        },
+        {
+          "id": "nc_hi_42d5a5b81bb2",
+          "sim": 0.3814
+        },
+        {
+          "id": "nc_sc_gu_3e2bc44d5f7f",
+          "sim": 0.3567
+        }
+      ],
+      "pair_versions": [
+        "nc_sc_pa_aa2223bdbd42"
+      ],
+      "scam_scores": {
+        "digital_arrest": -0.001018,
+        "electricity_disconnect": 0.059606,
+        "investment_task": -0.007246
+      },
+      "sentences": [
+        {
+          "advisory_id": "nc_sc_pa_aa2223bdbd42",
+          "end": 78,
+          "score": 0.0596,
+          "start": 0,
+          "text": "Weekly Wrap: ਕੀ ਮੁੱਖ ਮੰਤਰੀ Charanjit Singh Channi ਨੇ ਜੋੜੇ ਟਿਊਬਵੈਲ ਦੇ ਕੁਨੈਕਸ਼ਨ?",
+          "type": "electricity_disconnect"
+        }
+      ],
+      "status": "match"
+    },
+    "script": "mixed",
+    "text": "Weekly Wrap: ਕੀ ਮੁੱਖ ਮੰਤਰੀ Charanjit Singh Channi ਨੇ ਜੋੜੇ ਟਿਊਬਵੈਲ ਦੇ ਕੁਨੈਕਸ਼ਨ?"
+  },
+  {
+    "id": "smp_vn_ml_04fec621a7c6",
+    "label": "ML · match (test)",
+    "result": {
+      "matches": [
+        {
+          "id": "vn_ml_04fec621a7c6",
+          "sim": 1.0
+        },
+        {
+          "id": "fc_sc_hi_e880b1bb064e",
+          "sim": 0.5773
+        },
+        {
+          "id": "vn_ml_694962b84c6a",
+          "sim": 0.4973
+        },
+        {
+          "id": "vn_ml_7b2ac9fd689f",
+          "sim": 0.4749
+        },
+        {
+          "id": "vn_ml_6471d01727e9",
+          "sim": 0.4673
+        }
+      ],
+      "neighbors": [
+        {
+          "id": "vn_ta_12a406d00d41",
+          "sim": 0.8608
+        },
+        {
+          "id": "vn_te_63595bc29974",
+          "sim": 0.8583
+        },
+        {
+          "id": "fc_sc_hi_e880b1bb064e",
+          "sim": 0.5773
+        }
+      ],
+      "pair_versions": [
+        "vn_ml_04fec621a7c6",
+        "vn_ta_12a406d00d41",
+        "vn_te_63595bc29974"
+      ],
+      "scam_scores": {
+        "aadhaar_pan_update": 0.070402,
+        "digital_arrest": 0.070979,
+        "loan_app": 0.07564
+      },
+      "sentences": [
+        {
+          "advisory_id": "vn_ml_04fec621a7c6",
+          "end": 290,
+          "score": 0.0756,
+          "start": 0,
+          "text": "Fact Check: വൈറൽ ചിത്രം പ്രധാനമന്ത്രി മോദിക്കൊപ്പമുള്ള ഹെൻറി കിസിംഗറിനെ ജോർജ്ജ് സോറോസായി തെറ്റിദ്ധരിച്ചു — ന്യൂഡൽഹി (വിശ്വാസ് ന്യൂസ്) : അമേരിക്കൻ വ്യവസായി ജോർജ്ജ് സോറോസും ഗാന്ധി കുടുംബവും തമ്മിലുള്ള ബന്ധത്തെക്കുറിച്ചുള്ള ആരോപണത്തെ തുടർന്ന് അടുത്തിടെ പാർലമെൻ്റിൽ കാര്യമായ ബഹളം ഉണ്ടായിരുന്നു.",
+          "type": "loan_app"
+        }
+      ],
+      "status": "match"
+    },
+    "script": "malayalam",
+    "text": "Fact Check: വൈറൽ ചിത്രം പ്രധാനമന്ത്രി മോദിക്കൊപ്പമുള്ള ഹെൻറി കിസിംഗറിനെ ജോർജ്ജ് സോറോസായി തെറ്റിദ്ധരിച്ചു — ന്യൂഡൽഹി (വിശ്വാസ് ന്യൂസ്) : അമേരിക്കൻ വ്യവസായി ജോർജ്ജ് സോറോസും ഗാന്ധി കുടുംബവും തമ്മിലുള്ള ബന്ധത്തെക്കുറിച്ചുള്ള ആരോപണത്തെ തുടർന്ന് അടുത്തിടെ പാർലമെൻ്റിൽ കാര്യമായ ബഹളം ഉണ്ടായിരുന്നു.…"
+  },
+  {
+    "id": "smp_nc_clm_bn_6df4a9cc06ad",
+    "label": "BN · investment task (test)",
+    "result": {
+      "matches": [
+        {
+          "id": "nc_bn_755d05a0a400",
+          "sim": 0.3879
+        },
+        {
+          "id": "nc_sc_hi_1a3ef0da4c16",
+          "sim": 0.3751
+        },
+        {
+          "id": "nc_sc_ta_fda7d92a360e",
+          "sim": 0.3655
+        },
+        {
+          "id": "nc_ta_f88737ca046b",
+          "sim": 0.3508
+        },
+        {
+          "id": "nc_sc_pa_3c1a5c1be9f2",
+          "sim": 0.3425
+        }
+      ],
+      "neighbors": [
+        {
+          "id": "nc_sc_clm_en_62691d337fb9",
+          "sim": 0.5092
+        },
+        {
+          "id": "nc_sc_clm_hi_1a02695b66ca",
+          "sim": 0.4961
+        },
+        {
+          "id": "nc_sc_clm_ta_bdf3a4545549",
+          "sim": 0.4496
+        }
+      ],
+      "pair_versions": [
+        "vn_as_2f5fb10e6ad2",
+        "vn_as_615565ac1081",
+        "fc_bn_2ae75c731172",
+        "nc_bn_06178ba00506",
+        "nc_bn_14f297571140",
+        "nc_bn_4970f7b24624",
+        "nc_bn_6460d203192a",
+        "nc_bn_755d05a0a400",
+        "nc_bn_b8411a91adfe",
+        "nc_bn_c7feb405cf54",
+        "nc_bn_e10b932b73b6",
+        "nc_bn_fa0e2eaf89a9",
+        "vn_bn_cc25642b99ce",
+        "factly_en_ee4af76ec5c0",
+        "fc_en_2d79d3c852f4",
+        "fc_en_99797810312a",
+        "fc_en_a112ca242945",
+        "nc_en_9723657f64df",
+        "nc_en_b95621769905",
+        "vn_en_8c969356669f",
+        "fc_gu_046917d80ef2",
+        "fc_gu_303bdeb1b13e",
+        "fc_gu_39ae6401384f",
+        "fc_gu_90e9547b60a5",
+        "fc_gu_a97bc77f1413",
+        "fc_gu_e9645a13c762",
+        "fc_gu_fd8559496b48",
+        "nc_gu_088c28632fd0",
+        "nc_gu_2af270586762",
+        "nc_gu_2c7bb49fa11a",
+        "nc_gu_4d0a8a159c52",
+        "nc_gu_5410bc30be0d",
+        "nc_gu_640c1d70b91f",
+        "nc_gu_7896d59e32ac",
+        "nc_gu_78c3c3ff5f5d",
+        "nc_gu_83ccf80c4427",
+        "nc_gu_c45fe3870b55",
+        "nc_gu_c7639de62784",
+        "nc_gu_f2ccabbfa2db",
+        "vn_gu_5058ae069aef",
+        "vn_gu_fc1339ab1e0a",
+        "fc_hi_0733b0275d33",
+        "fc_hi_e86395456ea9",
+        "nc_hi_2f340fe38867",
+        "nc_hi_50d92df6cf85",
+        "nc_hi_bf78e87a7d73",
+        "nc_hi_c6c66820d15b",
+        "nc_hi_efb3f10637c4",
+        "nc_hi_f20d8dfa9eb0",
+        "nc_hi_f83ccec10a9e",
+        "vn_hi_209ea9175371",
+        "vn_ml_48b5bd0e02c3",
+        "vn_ml_a1aea7d5ef96",
+        "vn_ml_fa0034de4b5f",
+        "nc_mr_0ec846e9c6e5",
+        "nc_mr_47b2f68d5343",
+        "nc_mr_6cc8ad1e6674",
+        "vn_mr_c5c318437fda",
+        "vn_mr_cc2a637ee3b3",
+        "fc_or_1527e9632fcc",
+        "fc_or_47ded42ab30b",
+        "fc_or_6141dd54777b",
+        "fc_or_75dd33c1addb",
+        "fc_or_769794eb3338",
+        "fc_or_cbad98d6a418",
+        "fc_or_e8e8fa566729",
+        "vn_or_120ab18a8d6b",
+        "vn_or_551bb0dec905",
+        "vn_or_9d6956c7307a",
+        "vn_or_cd294f46191e",
+        "nc_pa_1a4004be396a",
+        "nc_pa_219ba42eeef7",
+        "nc_pa_2ee5c58dfe64",
+        "nc_pa_48056e6b58e1",
+        "nc_pa_67ae8f39e384",
+        "nc_pa_ce1baffbffe6",
+        "nc_pa_d6f10ed3ef4d",
+        "nc_pa_d812aefff5ad",
+        "fc_ta_2b7682581268",
+        "fc_ta_2cf6540bb225",
+        "fc_ta_cca6dfdb8edb",
+        "vn_ta_9675239b77a7",
+        "factly_te_6b4823fb6964",
+        "vn_te_81e0c5992aee",
+        "vn_te_9c10d6c4c156",
+        "nc_ur_5f33365b384c",
+        "nc_ur_cae6ee26a6e6",
+        "vn_ur_1fdbf086e915",
+        "vn_ur_a4572ef30dcd"
+      ],
+      "scam_scores": {
+        "aadhaar_pan_update": 0.124708,
+        "fake_govt_scheme": 0.103657,
+        "investment_task": 0.297352
+      },
+      "sentences": [
+        {
+          "advisory_id": "nc_bn_755d05a0a400",
+          "end": 153,
+          "score": 0.2974,
+          "start": 0,
+          "text": "টাটা গ্রুপের চেয়ারম্যান এন চন্দ্রশেখরণ দাবি করেছেন যে, বামপন্থীরা পশ্চিমবঙ্গের ক্ষমতায় এলে, টাটা গ্রুপ আবার শিল্পে বিনিয়োগ কবে এবং সিঙ্গুরে শিল্প হবে।",
+          "type": "investment_task"
+        }
+      ],
+      "status": "abstain"
+    },
+    "script": "bengali",
+    "text": "টাটা গ্রুপের চেয়ারম্যান এন চন্দ্রশেখরণ দাবি করেছেন যে, বামপন্থীরা পশ্চিমবঙ্গের ক্ষমতায় এলে, টাটা গ্রুপ আবার শিল্পে বিনিয়োগ কবে এবং সিঙ্গুরে শিল্প হবে।"
+  },
+  {
+    "id": "smp_certin_1ed2c53a7c7f",
+    "label": "EN · official / non-scam (test)",
+    "result": {
+      "matches": [
+        {
+          "id": "fc_sc_en_0b73670331d6",
+          "sim": 0.4261
+        },
+        {
+          "id": "dot_ss_1ac37da13256",
+          "sim": 0.3558
+        },
+        {
+          "id": "nc_en_fe46c99547ba",
+          "sim": 0.3378
+        },
+        {
+          "id": "factly_en_26da884ed688",
+          "sim": 0.3319
+        },
+        {
+          "id": "nc_sc_gu_4df8835a8aab",
+          "sim": 0.3318
+        }
+      ],
+      "neighbors": [
+        {
+          "id": "nc_sc_mr_d93a8630515a",
+          "sim": 0.4261
+        },
+        {
+          "id": "nc_gu_b61c02087fec",
+          "sim": 0.3378
+        },
+        {
+          "id": "fc_as_43e53bb643e1",
+          "sim": 0.3319
+        }
+      ],
+      "pair_versions": [
+        "fc_sc_as_609cc71dfc26",
+        "fc_sc_en_0b73670331d6",
+        "fc_sc_en_bd455a3e8bbc",
+        "fc_sc_gu_aff999159ace",
+        "fc_sc_hi_2769858f62d6",
+        "fc_sc_hi_2e27a5bb23fb",
+        "fc_sc_hi_7ecc7951ee80",
+        "nc_sc_hi_b2a56558c05a",
+        "nc_sc_hi_eb0c9ea201f4",
+        "nc_sc_mr_d93a8630515a",
+        "fc_sc_ta_497944ee817e"
+      ],
+      "scam_scores": {
+        "aadhaar_pan_update": -0.481363,
+        "electricity_disconnect": -0.474955,
+        "investment_task": -0.551808
+      },
+      "sentences": [
+        {
+          "advisory_id": "fc_sc_en_0b73670331d6",
+          "end": 84,
+          "score": -0.475,
+          "start": 0,
+          "text": "15 Elemental Cyber Defense Controls for Micro, Small, and Medium Enterprises (MSMEs)",
+          "type": null
+        }
+      ],
+      "status": "abstain"
+    },
+    "script": "latin",
+    "text": "15 Elemental Cyber Defense Controls for Micro, Small, and Medium Enterprises (MSMEs)"
+  },
+  {
+    "id": "smp_certin_a49b7590d535",
+    "label": "EN · official / non-scam (test)",
+    "result": {
+      "matches": [
+        {
+          "id": "dot_ss_1ac37da13256",
+          "sim": 0.4326
+        },
+        {
+          "id": "nc_en_fe46c99547ba",
+          "sim": 0.3082
+        },
+        {
+          "id": "dot_ss_187a1e55b2c2",
+          "sim": 0.3036
+        },
+        {
+          "id": "fc_as_e5a36c7fb417",
+          "sim": 0.2974
+        },
+        {
+          "id": "fc_as_99f386cb407d",
+          "sim": 0.2846
+        }
+      ],
+      "neighbors": [
+        {
+          "id": "nc_clm_mr_a1d66269d8a1",
+          "sim": 0.3219
+        },
+        {
+          "id": "nc_gu_b61c02087fec",
+          "sim": 0.3082
+        },
+        {
+          "id": "fc_as_e5a36c7fb417",
+          "sim": 0.2974
+        }
+      ],
+      "pair_versions": [
+        "dot_ss_1ac37da13256"
+      ],
+      "scam_scores": {
+        "aadhaar_pan_update": -0.564334,
+        "electricity_disconnect": -0.605562,
+        "investment_task": -0.602281
+      },
+      "sentences": [
+        {
+          "advisory_id": "dot_ss_1ac37da13256",
+          "end": 68,
+          "score": -0.5643,
+          "start": 0,
+          "text": "Guidelines on Information Security Practices for Government Entities",
+          "type": null
+        }
+      ],
+      "status": "abstain"
+    },
+    "script": "latin",
+    "text": "Guidelines on Information Security Practices for Government Entities"
   }
 ]

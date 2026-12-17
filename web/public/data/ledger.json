@@ -1,5 +1,62 @@
 {
-  "by_purpose": [],
-  "total_calls": 0,
-  "total_texts": 0
+  "by_purpose": [
+    {
+      "dims": 2048,
+      "instruction": null,
+      "n_calls": 108,
+      "n_texts": 6864,
+      "purpose": "corpus"
+    },
+    {
+      "dims": 2048,
+      "instruction": null,
+      "n_calls": 45,
+      "n_texts": 2874,
+      "purpose": "exemplars"
+    },
+    {
+      "dims": 2048,
+      "instruction": "Represent whether this message asks the reader for money, credentials, or urgent action.",
+      "n_calls": 45,
+      "n_texts": 2878,
+      "purpose": "exemplars"
+    },
+    {
+      "dims": 256,
+      "instruction": null,
+      "n_calls": 1,
+      "n_texts": 32,
+      "purpose": "probe"
+    },
+    {
+      "dims": 512,
+      "instruction": null,
+      "n_calls": 1,
+      "n_texts": 32,
+      "purpose": "probe"
+    },
+    {
+      "dims": 1024,
+      "instruction": null,
+      "n_calls": 1,
+      "n_texts": 32,
+      "purpose": "probe"
+    },
+    {
+      "dims": 2048,
+      "instruction": null,
+      "n_calls": 2,
+      "n_texts": 2,
+      "purpose": "query"
+    },
+    {
+      "dims": 2048,
+      "instruction": null,
+      "n_calls": 43,
+      "n_texts": 2729,
+      "purpose": "reports"
+    }
+  ],
+  "total_calls": 246,
+  "total_texts": 15443
 }

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -31,31 +32,49 @@ def _dev_hash(dev_items: list[dict]) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
 
 
-def _recall_at_k(queries_idx: list[int], corpus: list[dict], vecs: np.ndarray, k: int = 5) -> float:
-    warning_idx = [i for i, it in enumerate(corpus) if it["type"] == "warning"]
+def _build_pair_lookup(corpus: list[dict], warning_idx: list[int]) -> tuple[dict[str, set[str]], dict[str, list[int]], dict[int, int]]:
+    pair_warn_langs: dict[str, set[str]] = defaultdict(set)
+    pair_warn_pos: dict[str, list[int]] = defaultdict(list)
+    wi_to_pos: dict[int, int] = {}
+    for pos, wi in enumerate(warning_idx):
+        wi_to_pos[wi] = pos
+        pid = corpus[wi].get("pair_id")
+        if pid:
+            pair_warn_langs[pid].add(corpus[wi]["lang"])
+            pair_warn_pos[pid].append(pos)
+    return pair_warn_langs, pair_warn_pos, wi_to_pos
+
+
+def _recall_at_k_fast(
+    queries_idx: list[int],
+    warning_idx: list[int],
+    pair_warn_pos: dict[str, list[int]],
+    wi_to_pos: dict[int, int],
+    corpus: list[dict],
+    vecs: np.ndarray,
+    k: int = 5,
+) -> float:
     if not queries_idx or not warning_idx:
         return 0.0
-    w_vecs = vecs[warning_idx]
+    sim_mat = vecs[queries_idx] @ vecs[warning_idx].T
     hits = 0
     total = 0
-    for qi in queries_idx:
+    for q_row, qi in enumerate(queries_idx):
         q = corpus[qi]
         pid = q.get("pair_id")
         if not pid:
             continue
-        # Targets must have same pair_id in ANOTHER language
         targets = {
-            pos for pos, wi in enumerate(warning_idx)
-            if corpus[wi].get("pair_id") == pid and corpus[wi]["lang"] != q["lang"]
+            pos for pos in pair_warn_pos.get(pid, ())
+            if corpus[warning_idx[pos]]["lang"] != q["lang"]
         }
         if not targets:
             continue
-        sims = w_vecs @ vecs[qi]
-        # Exclude exact self if query is also a warning
-        for pos, wi in enumerate(warning_idx):
-            if wi == qi:
-                sims[pos] = -2.0
-        top_pos = np.argsort(-sims)[:k]
+        sims = sim_mat[q_row]
+        self_pos = wi_to_pos.get(qi)
+        if self_pos is not None:
+            sims[self_pos] = -2.0
+        top_pos = np.argpartition(-sims, min(k, len(sims) - 1))[:k]
         if any(int(p) in targets for p in top_pos):
             hits += 1
         total += 1
@@ -74,9 +93,14 @@ def main() -> int:
 
     dev_idx = [i for i, it in enumerate(corpus) if it["split"] == "dev"]
     dev_items = [corpus[i] for i in dev_idx]
+    dev_warn_idx = [i for i in dev_idx if corpus[i]["type"] == "warning"]
+    pair_warn_langs, pair_warn_pos, wi_to_pos = _build_pair_lookup(corpus, dev_warn_idx)
+
     dev_queries = [
         i for i in dev_idx
-        if it_has_cross_warning(i, corpus)
+        if corpus[i]["type"] in ("warning", "scam_exemplar")
+        and corpus[i].get("pair_id")
+        and any(lg != corpus[i]["lang"] for lg in pair_warn_langs.get(corpus[i]["pair_id"], ()))
     ]
 
     # 1. Sweep alpha on dev by E1 Recall@5
@@ -84,43 +108,39 @@ def main() -> int:
     best_r5 = -1.0
     for alpha in [0.0, 0.25, 0.5, 0.75, 1.0]:
         cen = apply_centering(raw_vecs, [it["script"] for it in corpus], stats, alpha)
-        r5 = _recall_at_k(dev_queries, corpus, cen, k=5)
+        r5 = _recall_at_k_fast(dev_queries, dev_warn_idx, pair_warn_pos, wi_to_pos, corpus, cen, k=5)
+        print(f"dev alpha={alpha}: Recall@5={r5:.4f}", flush=True)
         if r5 > best_r5:
             best_r5 = r5
             best_alpha = alpha
 
     cen_vecs = apply_centering(raw_vecs, [it["script"] for it in corpus], stats, best_alpha)
 
-    # 2. Tune tau_hi / tau_lo on dev (F0.5 of answered & correct, with out-of-scope penalized)
-    dev_warn_idx = [i for i in dev_idx if corpus[i]["type"] == "warning"]
+    # 2. Tune tau_hi / tau_lo on dev (F0.5 of answered & correct)
     w_vecs = cen_vecs[dev_warn_idx] if dev_warn_idx else np.zeros((0, cen_vecs.shape[1]), dtype=np.float32)
-
     in_scope_sims: list[tuple[float, bool]] = []
-    for qi in dev_queries:
-        if len(w_vecs) == 0:
-            continue
-        sims = w_vecs @ cen_vecs[qi]
-        for pos, wi in enumerate(dev_warn_idx):
-            if wi == qi:
-                sims[pos] = -2.0
-        best_pos = int(np.argmax(sims))
-        best_sim = float(sims[best_pos])
-        correct = corpus[dev_warn_idx[best_pos]].get("pair_id") == corpus[qi].get("pair_id")
-        in_scope_sims.append((best_sim, bool(correct)))
+    if len(w_vecs) > 0 and dev_queries:
+        q_sim = cen_vecs[dev_queries] @ w_vecs.T
+        for row, qi in enumerate(dev_queries):
+            self_pos = wi_to_pos.get(qi)
+            if self_pos is not None:
+                q_sim[row, self_pos] = -2.0
+            best_pos = int(np.argmax(q_sim[row]))
+            best_sim = float(q_sim[row, best_pos])
+            correct = corpus[dev_warn_idx[best_pos]].get("pair_id") == corpus[qi].get("pair_id")
+            in_scope_sims.append((best_sim, bool(correct)))
 
     oos_idx = [
         i for i in dev_idx
         if corpus[i]["type"] in ("legit_exemplar", "report") and corpus[i]["scam_type"] == "other"
-    ][:200]
+    ][:250]
     oos_sims: list[float] = []
-    for oi in oos_idx:
-        if len(w_vecs) == 0:
-            continue
-        oos_sims.append(float(np.max(w_vecs @ cen_vecs[oi])))
+    if len(w_vecs) > 0 and oos_idx:
+        oos_sims = np.max(cen_vecs[oos_idx] @ w_vecs.T, axis=1).tolist()
 
     best_tau_hi = 0.72
     best_f05 = -1.0
-    beta2 = 0.25  # F0.5 weights precision 4x over recall
+    beta2 = 0.25
     all_cands = [s for s, _ in in_scope_sims] + oos_sims
     if all_cands:
         grid = np.linspace(max(0.35, min(all_cands)), min(0.95, max(all_cands)), 25)
@@ -137,10 +157,14 @@ def main() -> int:
                 best_tau_hi = float(tau)
     best_tau_lo = round(max(0.30, best_tau_hi - 0.14), 4)
 
-    # 3. Tune tau_scam on dev scam_exemplar vs legit_exemplar
+    # 3. Tune tau_scam on dev scam items (scam_type != other) vs legit_exemplar
     dev_corpus = [corpus[i] for i in dev_idx]
     scorer = ScamScorer.from_corpus(dev_corpus, cen_vecs)
-    pos_scores = [scorer.score_vector(cen_vecs[i])["risk"] for i in dev_idx if corpus[i]["type"] == "scam_exemplar"]
+    pos_scores = [
+        scorer.score_vector(cen_vecs[i])["risk"]
+        for i in dev_idx
+        if corpus[i]["type"] in ("scam_exemplar", "warning") and corpus[i]["scam_type"] != "other"
+    ]
     neg_scores = [scorer.score_vector(cen_vecs[i])["risk"] for i in dev_idx if corpus[i]["type"] == "legit_exemplar"]
     best_tau_scam = 0.06
     if pos_scores and neg_scores:
@@ -192,18 +216,6 @@ def main() -> int:
     TUNED_PATH.write_text(yaml.safe_dump(tuned, sort_keys=False), encoding="utf-8")
     print("Tuned on dev:", json.dumps(tuned, indent=2))
     return 0
-
-
-def it_has_cross_warning(idx: int, corpus: list[dict]) -> bool:
-    it = corpus[idx]
-    pid = it.get("pair_id")
-    if not pid or it["type"] not in ("warning", "scam_exemplar"):
-        return False
-    return any(
-        other["type"] == "warning" and other.get("pair_id") == pid and other["lang"] != it["lang"]
-        for other in corpus
-        if other["split"] == it["split"]
-    )
 
 
 if __name__ == "__main__":
