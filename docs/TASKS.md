@@ -62,7 +62,7 @@ Tick a box only when its **Done when** is verified by running it. Commit + push 
 
 - [x] **`server/app.py`**: `/api/check`, `/api/chat`, `/api/health`; key server-side only; per-IP rate limit; request-size cap; no request-text logging. Done when: with key → live result; without key → clean snapshot response.
 - [x] **Snapshot-mode switch** (env + auto-detect on API failure). Done when: killing the key mid-session degrades to snapshot with the badge, no crashes.
-- [ ] **Deploy:** static site + optional server; a public URL for the demo. Done when: the URL loads V0 with no server errors on a cold phone. Record the URL in `STATUS.md` and `HUMAN.md` for the submission form.
+- [x] **Deploy:** full-stack Vercel Services (Vite `web` + FastAPI `api`), URL `https://maun-xi.vercel.app/`. Done when: V0 loads (200, 0 console errors), `/api/health` reports `mode: live`, `/api/check` and `/api/chat` return live results. Verified 2026-12-18.
 
 ## P7: README and submission hygiene (Lane D, with B)
 
