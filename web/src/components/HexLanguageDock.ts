@@ -41,10 +41,10 @@ export function createHexLanguageDock(
   const defs = document.createElementNS(ns, "defs");
   const pat = document.createElementNS(ns, "pattern");
   pat.setAttribute("id", "hex-gap-dither");
-  pat.setAttribute("width", "6");
-  pat.setAttribute("height", "6");
+  pat.setAttribute("width", "8");
+  pat.setAttribute("height", "8");
   pat.setAttribute("patternUnits", "userSpaceOnUse");
-  pat.innerHTML = `<rect width="6" height="6" fill="#F4EDE1"/><rect x="0" y="0" width="2" height="2" fill="#B23A46" fill-opacity="0.72"/><rect x="3" y="3" width="2" height="2" fill="#B23A46" fill-opacity="0.45"/>`;
+  pat.innerHTML = `<rect width="8" height="8" fill="#F4EDE1"/><rect x="0" y="0" width="1" height="1" fill="#B23A46" fill-opacity="0.55"/><rect x="4" y="4" width="1" height="1" fill="#B23A46" fill-opacity="0.32"/>`;
   defs.appendChild(pat);
   svg.appendChild(defs);
 

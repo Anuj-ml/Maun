@@ -33,7 +33,7 @@ const SCAM_PALETTE: Record<string, string> = {
   upi_refund_qr: "#2E7C9A",
   aadhaar_pan_update: "#A84663",
   loan_app: "#6258A8",
-  other: "#6B7280",
+  other: "#4E9186",
 };
 
 export interface ProbeState {

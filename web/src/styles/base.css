@@ -201,8 +201,8 @@ textarea {
   background-image:
     radial-gradient(rgba(178, 58, 70, 0.5) 1px, transparent 1px),
     radial-gradient(rgba(178, 58, 70, 0.28) 1px, transparent 1px);
-  background-size: 6px 6px;
-  background-position: 0 0, 3px 3px;
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
 }
 
 .paper-surface {

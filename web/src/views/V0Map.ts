@@ -178,11 +178,11 @@ export function renderV0Map(
       const defs = svg.append("defs");
       const pat = defs.append("pattern")
         .attr("id", "map-gap-dither")
-        .attr("width", 6).attr("height", 6)
+        .attr("width", 8).attr("height", 8)
         .attr("patternUnits", "userSpaceOnUse");
-      pat.append("rect").attr("width", 6).attr("height", 6).attr("fill", "#F4EDE1");
-      pat.append("rect").attr("x", 0).attr("y", 0).attr("width", 2).attr("height", 2).attr("fill", "#B23A46").attr("fill-opacity", 0.72);
-      pat.append("rect").attr("x", 3).attr("y", 3).attr("width", 2).attr("height", 2).attr("fill", "#B23A46").attr("fill-opacity", 0.45);
+      pat.append("rect").attr("width", 8).attr("height", 8).attr("fill", "#F4EDE1");
+      pat.append("rect").attr("x", 0).attr("y", 0).attr("width", 1).attr("height", 1).attr("fill", "#B23A46").attr("fill-opacity", 0.55);
+      pat.append("rect").attr("x", 4).attr("y", 4).attr("width", 1).attr("height", 1).attr("fill", "#B23A46").attr("fill-opacity", 0.32);
 
       const glow = defs.append("radialGradient").attr("id", "lamp-halo");
       glow.append("stop").attr("offset", "0%").attr("stop-color", "#C98A1E").attr("stop-opacity", 0.95);
