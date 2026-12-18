@@ -147,6 +147,13 @@ def health() -> dict:
         "engine_ready": STATE.live_ready,
         "has_api_key": bool(os.environ.get("PARAM2_API_KEY", "").strip()),
         "has_base_url": bool(base_url),
+        "files": {
+            "corpus": (WEB_DATA_DIR / "corpus.json").exists(),
+            "centered_vectors": (VECTORS_DIR / "centered_default.npy").exists(),
+            "centering_stats": (VECTORS_DIR / "centering.json").exists(),
+            "tuned": (ROOT / "configs" / "tuned.yaml").exists(),
+            "samples": (WEB_DATA_DIR / "samples.json").exists(),
+        },
     }
 
 
