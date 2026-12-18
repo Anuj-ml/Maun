@@ -9,3 +9,4 @@ Log autonomous defaults and schema/contract changes as one line each.
 - `2026-12-17`: Added static `web/public/api/health` snapshot fallback and `base: "./"` in Vite so static snapshot builds run with zero console errors at both `/` and GitHub Pages `/Maun/`.
 - `2026-12-17`: Removed `.github/workflows/pages.yml` and added `vercel.json` at repo root (`outputDirectory: web/dist`) to standardize deployment on Vercel.
 - `2026-12-17`: Set report-to-cluster attachment threshold `tau_r` in `scripts/build_web_data.py` to follow `max(0.45, tau_lo)` (without altering `eval/` tuning/metrics) so short RSS news headlines attach to warning clusters and surface real cross-lingual warning gaps (`tau_r=0.45`, 41 gap clusters).
+- `2026-12-18`: Replaced single-project `vercel.json` with Vercel Services (`api` FastAPI at repo root + `web` Vite), top-level rewrites `/api/(.*)` → api and `/(.*)` → web, so one URL runs the full application instead of static files only.
