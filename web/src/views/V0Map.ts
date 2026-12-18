@@ -54,7 +54,7 @@ export function renderV0Map(
   stageGrid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px;align-items:start;";
 
   const mapCard = document.createElement("div");
-  mapCard.style.cssText = "border:1px solid var(--harbor-edge);background:radial-gradient(circle at 48% 46%, rgba(24,40,78,0.45), rgba(10,16,38,0.98));padding:12px;position:relative;";
+  mapCard.style.cssText = "border:1px solid var(--harbor-edge);background:radial-gradient(circle at 48% 46%, rgba(255,253,248,0.92), rgba(239,234,224,0.96));padding:12px;position:relative;";
 
   const rightCol = document.createElement("div");
   rightCol.style.cssText = "display:flex;flex-direction:column;gap:14px;";
@@ -63,10 +63,10 @@ export function renderV0Map(
   statBlock.style.cssText = "border:1px solid var(--harbor-edge);background:var(--harbor);padding:14px 16px;";
 
   const dockCard = document.createElement("div");
-  dockCard.style.cssText = "border:1px solid var(--harbor-edge);background:rgba(21,33,66,0.55);padding:14px;";
+  dockCard.style.cssText = "border:1px solid var(--harbor-edge);background:rgba(255,253,248,0.92);padding:14px;";
 
   const detailCard = document.createElement("div");
-  detailCard.style.cssText = "border:1px solid var(--harbor-edge);background:rgba(21,33,66,0.45);padding:12px 14px;font-size:14px;color:var(--fog);";
+  detailCard.style.cssText = "border:1px solid var(--harbor-edge);background:rgba(255,253,248,0.92);padding:12px 14px;font-size:14px;color:var(--fog);";
 
   rightCol.append(statBlock, dockCard, detailCard);
   stageGrid.append(mapCard, rightCol);
@@ -75,7 +75,7 @@ export function renderV0Map(
   mapNote.style.cssText = "font-size:13px;color:var(--fog);margin:10px 0 0;";
   mapNote.textContent = "States are coloured by dominant language. Many states speak several.";
 
-  const torn = createTornEdgeSvg("#0A1026", "#F3EBDD");
+  const torn = createTornEdgeSvg("#EFEAE0", "#FFFDF8");
 
   const ctaPaper = document.createElement("section");
   ctaPaper.className = "paper-surface";
@@ -110,7 +110,7 @@ export function renderV0Map(
       btn.style.cssText = `
         min-height:40px;padding:6px 12px;cursor:pointer;font-size:13px;
         border:1px solid ${active ? "var(--lamp)" : "var(--harbor-edge)"};
-        background:${active ? "rgba(244,199,123,0.16)" : "var(--harbor)"};
+        background:${active ? "rgba(154,90,18,0.10)" : "var(--harbor)"};
         color:${active ? "var(--lamp)" : "var(--fog)"};
       `;
       btn.addEventListener("click", () => {
@@ -180,14 +180,14 @@ export function renderV0Map(
         .attr("id", "map-gap-dither")
         .attr("width", 6).attr("height", 6)
         .attr("patternUnits", "userSpaceOnUse");
-      pat.append("rect").attr("width", 6).attr("height", 6).attr("fill", "#16182c");
-      pat.append("rect").attr("x", 0).attr("y", 0).attr("width", 2).attr("height", 2).attr("fill", "#E0457B").attr("fill-opacity", 0.72);
-      pat.append("rect").attr("x", 3).attr("y", 3).attr("width", 2).attr("height", 2).attr("fill", "#E0457B").attr("fill-opacity", 0.45);
+      pat.append("rect").attr("width", 6).attr("height", 6).attr("fill", "#F4EDE1");
+      pat.append("rect").attr("x", 0).attr("y", 0).attr("width", 2).attr("height", 2).attr("fill", "#B23A46").attr("fill-opacity", 0.72);
+      pat.append("rect").attr("x", 3).attr("y", 3).attr("width", 2).attr("height", 2).attr("fill", "#B23A46").attr("fill-opacity", 0.45);
 
       const glow = defs.append("radialGradient").attr("id", "lamp-halo");
-      glow.append("stop").attr("offset", "0%").attr("stop-color", "#FFE8B3").attr("stop-opacity", 0.95);
-      glow.append("stop").attr("offset", "35%").attr("stop-color", "#F4C77B").attr("stop-opacity", 0.55);
-      glow.append("stop").attr("offset", "100%").attr("stop-color", "#F4C77B").attr("stop-opacity", 0);
+      glow.append("stop").attr("offset", "0%").attr("stop-color", "#C98A1E").attr("stop-opacity", 0.95);
+      glow.append("stop").attr("offset", "35%").attr("stop-color", "#F2D9A4").attr("stop-opacity", 0.55);
+      glow.append("stop").attr("offset", "100%").attr("stop-color", "#F2D9A4").attr("stop-opacity", 0);
 
       const proj = d3.geoMercator().fitExtent([[18, 16], [w - 18, h - 16]], bundle.indiaGeo);
       const pathGen = d3.geoPath(proj);
@@ -201,16 +201,16 @@ export function renderV0Map(
           const code = (d.properties as any)?.code as string;
           const lang = bundle.langRegions.state_dominant_lang[code] ?? "hi";
           const st = cellByLang.get(lang)?.status ?? "nodata";
-          if (mapMode === "dots") return "#0e1735";
-          if (st === "warned") return "rgba(244,199,123,0.22)";
+          if (mapMode === "dots") return "#E4E7EA";
+          if (st === "warned") return "rgba(242,217,164,0.70)";
           if (st === "gap") return "url(#map-gap-dither)";
-          return "#121C3A";
+          return "#E4E7EA";
         })
         .attr("stroke", (d) => {
           const code = (d.properties as any)?.code as string;
           const lang = bundle.langRegions.state_dominant_lang[code] ?? "hi";
           const st = cellByLang.get(lang)?.status ?? "nodata";
-          return st === "warned" ? "rgba(244,199,123,0.55)" : st === "gap" ? "rgba(224,69,123,0.65)" : "rgba(240,236,227,0.16)";
+          return st === "warned" ? "rgba(154,90,18,0.45)" : st === "gap" ? "rgba(178,58,70,0.60)" : "rgba(28,37,52,0.18)";
         })
         .attr("stroke-width", 0.85)
         .style("transition", "fill 600ms ease, stroke 600ms ease")
@@ -238,9 +238,9 @@ export function renderV0Map(
         if (mapMode === "glow") {
           if (st === "warned") {
             lightsGroup.append("circle").attr("cx", centroid[0]).attr("cy", centroid[1]).attr("r", 22).attr("fill", "url(#lamp-halo)");
-            lightsGroup.append("circle").attr("cx", centroid[0]).attr("cy", centroid[1]).attr("r", 2.6).attr("fill", "#FFE8B3");
+            lightsGroup.append("circle").attr("cx", centroid[0]).attr("cy", centroid[1]).attr("r", 2.6).attr("fill", "#9A5A12");
           } else if (st === "gap") {
-            lightsGroup.append("circle").attr("cx", centroid[0]).attr("cy", centroid[1]).attr("r", 4).attr("fill", "#E0457B").attr("class", "gap-pulse");
+            lightsGroup.append("circle").attr("cx", centroid[0]).attr("cy", centroid[1]).attr("r", 4).attr("fill", "#B23A46").attr("class", "gap-pulse");
           }
         } else {
           // Dot-matrix cluster inside state centroid
@@ -250,7 +250,7 @@ export function renderV0Map(
                 .attr("cx", centroid[0] + dx)
                 .attr("cy", centroid[1] + dy)
                 .attr("r", 1.35)
-                .attr("fill", st === "warned" ? "#F4C77B" : st === "gap" ? "#E0457B" : "#283761");
+                .attr("fill", st === "warned" ? "#9A5A12" : st === "gap" ? "#B23A46" : "#B9C1CB");
             }
           }
         }

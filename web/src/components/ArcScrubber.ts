@@ -8,8 +8,8 @@ export function createArcScrubber<T>(
   nodes: ArcScrubberNode<T>[],
   activeIdx: number,
   onSelect: (idx: number, node: ArcScrubberNode<T>) => void,
-  accentColor = "#F4C77B",
-  textColor = "#F0ECE3",
+  accentColor = "#9A5A12",
+  textColor = "#1C2534",
 ): HTMLElement {
   const wrap = document.createElement("div");
   wrap.className = "arc-scrubber";

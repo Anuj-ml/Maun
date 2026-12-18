@@ -1,11 +1,11 @@
 import type { GapCell, LangMeta, LangRegions } from "../lib/types";
 
 const FAMILY_BORDER: Record<string, string> = {
-  "Indo-Aryan": "#94A3C4",
-  Dravidian: "#7CC6B8",
-  Austroasiatic: "#D7B47B",
-  "Sino-Tibetan": "#B99CE0",
-  "Indo-European": "#B8C2D8",
+  "Indo-Aryan": "#7A8796",
+  Dravidian: "#4E9186",
+  Austroasiatic: "#A98545",
+  "Sino-Tibetan": "#8069A8",
+  "Indo-European": "#7E8FA8",
 };
 
 function hexPoints(cx: number, cy: number, r: number): string {
@@ -44,7 +44,7 @@ export function createHexLanguageDock(
   pat.setAttribute("width", "6");
   pat.setAttribute("height", "6");
   pat.setAttribute("patternUnits", "userSpaceOnUse");
-  pat.innerHTML = `<rect width="6" height="6" fill="#1b142c"/><rect x="0" y="0" width="2" height="2" fill="#E0457B" fill-opacity="0.72"/><rect x="3" y="3" width="2" height="2" fill="#E0457B" fill-opacity="0.45"/>`;
+  pat.innerHTML = `<rect width="6" height="6" fill="#F4EDE1"/><rect x="0" y="0" width="2" height="2" fill="#B23A46" fill-opacity="0.72"/><rect x="3" y="3" width="2" height="2" fill="#B23A46" fill-opacity="0.45"/>`;
   defs.appendChild(pat);
   svg.appendChild(defs);
 
@@ -77,17 +77,17 @@ export function createHexLanguageDock(
     poly.setAttribute("points", hexPoints(cx, cy, r));
 
     if (status === "warned") {
-      poly.setAttribute("fill", "#F4C77B");
+      poly.setAttribute("fill", "#F2D9A4");
       poly.setAttribute("fill-opacity", "0.9");
     } else if (status === "gap") {
       poly.setAttribute("fill", "url(#hex-gap-dither)");
       poly.setAttribute("class", "gap-pulse");
     } else {
-      poly.setAttribute("fill", "#152142");
+      poly.setAttribute("fill", "#E4E7EA");
     }
 
-    const famColor = FAMILY_BORDER[info.family] ?? "#94A3C4";
-    poly.setAttribute("stroke", selectedLang === code ? "#FFE8B3" : status === "gap" ? "#E0457B" : famColor);
+    const famColor = FAMILY_BORDER[info.family] ?? "#7A8796";
+    poly.setAttribute("stroke", selectedLang === code ? "#9A5A12" : status === "gap" ? "#B23A46" : famColor);
     poly.setAttribute("stroke-width", selectedLang === code ? "2.4" : "1.1");
     poly.setAttribute("stroke-opacity", selectedLang === code ? "1" : "0.65");
     g.appendChild(poly);
@@ -99,7 +99,7 @@ export function createHexLanguageDock(
     lbl.setAttribute("font-family", "Inter, sans-serif");
     lbl.setAttribute("font-weight", "600");
     lbl.setAttribute("font-size", "11");
-    lbl.setAttribute("fill", status === "warned" ? "#191B22" : "#F0ECE3");
+    lbl.setAttribute("fill", "#1C2534");
     lbl.textContent = meta.short;
     g.appendChild(lbl);
 
@@ -140,9 +140,9 @@ export function createHexLanguageDock(
   legend.style.color = "var(--fog)";
   legend.style.marginTop = "8px";
   legend.innerHTML = `
-    <span><i style="display:inline-block;width:10px;height:10px;background:#F4C77B;vertical-align:middle;margin-right:4px;"></i>Warned</span>
-    <span><i class="dither-gap" style="display:inline-block;width:10px;height:10px;border:1px solid #E0457B;vertical-align:middle;margin-right:4px;"></i>Gap (reported, no warning)</span>
-    <span><i style="display:inline-block;width:10px;height:10px;background:#152142;border:1px solid rgba(148,163,196,0.5);vertical-align:middle;margin-right:4px;"></i>No data</span>
+    <span><i style="display:inline-block;width:10px;height:10px;background:#F2D9A4;vertical-align:middle;margin-right:4px;"></i>Warned</span>
+    <span><i class="dither-gap" style="display:inline-block;width:10px;height:10px;border:1px solid #B23A46;vertical-align:middle;margin-right:4px;"></i>Gap (reported, no warning)</span>
+    <span><i style="display:inline-block;width:10px;height:10px;background:#E4E7EA;border:1px solid rgba(94,104,117,0.4);vertical-align:middle;margin-right:4px;"></i>No data</span>
     <span>Border tint = language family</span>
   `;
 

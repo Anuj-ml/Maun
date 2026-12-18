@@ -1,24 +1,36 @@
 :root {
-  /* Night World (ref-01, ref-02, ref-05) */
-  --midnight: #0a1026;
-  --harbor: #152142;
-  --harbor-edge: rgba(240, 236, 227, 0.14);
-  --lamp: #f4c77b;
-  --lamp-core: #ffe8b3;
-  --static: #e0457b;
-  --fog: #94a3c4;
-  --ink-night: #f0ece3;
+  /* Light world — paper ground, sampled from ref-07/08/10/12. User override: no dark theme. */
+  --page: #f6f3ec;
+  --surface: #fffdf8;
+  --surface-alt: #efeae0;
+  --rule: rgba(28, 37, 52, 0.16);
+  --ink: #1c2534;
+  --ink-muted: #5e6875;
 
-  /* Paper Evidence World (ref-10, ref-11, ref-12) */
-  --cobalt: #1848d8;
-  --paper: #f3ebdd;
-  --paper-proof: #f5f2e9;
-  --excerpt: #eed5dc;
-  --receipt: #f4e49c;
-  --ink: #191b22;
-  --ink-muted: #4b5060;
-  --amber-deep: #b8681c;
-  --rule-paper: rgba(25, 27, 34, 0.16);
+  --warned: #9a5a12;
+  --warned-fill: #f2d9a4;
+  --warned-core: #ffe6ad;
+  --gap: #b23a46;
+  --gap-fill: #f4dedb;
+  --nodata: #aeb5bf;
+  --nodata-fill: #e6e9ed;
+  --cobalt: #3b5ba8;
+
+  /* Backward-compatible aliases: component code keeps semantic names. */
+  --midnight: var(--page);
+  --harbor: var(--surface-alt);
+  --harbor-edge: var(--rule);
+  --lamp: var(--warned);
+  --lamp-core: var(--warned-core);
+  --static: var(--gap);
+  --fog: var(--ink-muted);
+  --ink-night: var(--ink);
+  --paper: var(--surface);
+  --paper-proof: var(--page);
+  --excerpt: #f2e1dc;
+  --receipt: #f6e8b0;
+  --amber-deep: var(--warned);
+  --rule-paper: var(--rule);
 
   /* Typography */
   --font-display: "Cormorant Garamond", "Noto Sans Devanagari", serif;

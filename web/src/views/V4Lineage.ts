@@ -50,7 +50,7 @@ export function renderV4Lineage(container: HTMLElement, bundle: AppDataBundle): 
   topControls.append(clusterRail, modeBtn);
 
   const boardWrap = document.createElement("div");
-  boardWrap.style.cssText = "border:1px solid var(--harbor-edge);background:#080E22;padding:14px;overflow-x:auto;";
+  boardWrap.style.cssText = "border:1px solid var(--harbor-edge);background:#EFEAE0;padding:14px;overflow-x:auto;";
 
   const scrubberWrap = document.createElement("div");
   scrubberWrap.style.cssText = "margin-top:14px;display:flex;flex-direction:column;align-items:center;";
@@ -73,7 +73,7 @@ export function renderV4Lineage(container: HTMLElement, bundle: AppDataBundle): 
       b.style.cssText = `
         min-height:40px;padding:6px 12px;cursor:pointer;font-size:13px;
         border:1px solid ${active ? "var(--lamp)" : "var(--harbor-edge)"};
-        background:${active ? "rgba(244,199,123,0.16)" : "var(--harbor)"};
+        background:${active ? "rgba(154,90,18,0.10)" : "var(--harbor)"};
         color:${active ? "var(--lamp)" : "var(--fog)"};
       `;
       b.addEventListener("click", () => {
@@ -111,12 +111,12 @@ export function renderV4Lineage(container: HTMLElement, bundle: AppDataBundle): 
       svg.setAttribute("viewBox", `0 0 760 ${H}`);
       svg.style.cssText = "width:100%;min-width:520px;height:auto;";
 
-      svg.innerHTML = `<text x="24" y="34" fill="#F4C77B" font-family="Cormorant Garamond, serif" font-size="24" font-style="italic">Origin: ${bundle.langNames[anchor.lang]?.en ?? anchor.lang} (${anchor.date})</text>`;
+      svg.innerHTML = `<text x="24" y="34" fill="#9A5A12" font-family="Cormorant Garamond, serif" font-size="24" font-style="italic">Origin: ${bundle.langNames[anchor.lang]?.en ?? anchor.lang} (${anchor.date})</text>`;
       entries.forEach(([lg, cnt], idx) => {
         const yEnd = 68 + idx * 44;
         const w = Math.min(22, 4 + cnt * 3);
         const hasEm = visibleNodes.some((n) => n.lang === lg && emergingSet.has(n.id));
-        const col = hasEm ? "#E0457B" : "#F4C77B";
+        const col = hasEm ? "#B23A46" : "#9A5A12";
         const path = document.createElementNS(ns, "path");
         path.setAttribute("d", `M 140 ${H / 2} C 340 ${H / 2}, 420 ${yEnd}, 610 ${yEnd}`);
         path.setAttribute("fill", "none");
@@ -128,7 +128,7 @@ export function renderV4Lineage(container: HTMLElement, bundle: AppDataBundle): 
         const lbl = document.createElementNS(ns, "text");
         lbl.setAttribute("x", "624");
         lbl.setAttribute("y", String(yEnd + 4));
-        lbl.setAttribute("fill", "#F0ECE3");
+        lbl.setAttribute("fill", "#1C2534");
         lbl.setAttribute("font-size", "13");
         lbl.textContent = `${bundle.langNames[lg]?.en ?? lg} (${cnt})${hasEm ? " · emerging" : ""}`;
         svg.appendChild(lbl);
@@ -170,7 +170,7 @@ export function renderV4Lineage(container: HTMLElement, bundle: AppDataBundle): 
         line.setAttribute("y1", String(p1[1]));
         line.setAttribute("x2", String(p2[0]));
         line.setAttribute("y2", String(p2[1]));
-        line.setAttribute("stroke", "#E0457B");
+        line.setAttribute("stroke", "#B23A46");
         line.setAttribute("stroke-width", "1.4");
         line.setAttribute("stroke-opacity", "0.78");
         svg.appendChild(line);
@@ -183,8 +183,8 @@ export function renderV4Lineage(container: HTMLElement, bundle: AppDataBundle): 
         pill.setAttribute("width", "44");
         pill.setAttribute("height", "16");
         pill.setAttribute("rx", "3");
-        pill.setAttribute("fill", "#080E22");
-        pill.setAttribute("stroke", "#E0457B");
+        pill.setAttribute("fill", "#EFEAE0");
+        pill.setAttribute("stroke", "#B23A46");
         pill.setAttribute("stroke-opacity", "0.65");
         svg.appendChild(pill);
 
@@ -192,7 +192,7 @@ export function renderV4Lineage(container: HTMLElement, bundle: AppDataBundle): 
         tag.setAttribute("x", String(mx));
         tag.setAttribute("y", String(my + 1));
         tag.setAttribute("text-anchor", "middle");
-        tag.setAttribute("fill", "#F4C77B");
+        tag.setAttribute("fill", "#9A5A12");
         tag.setAttribute("font-size", "10.5");
         tag.setAttribute("font-family", "Inter, sans-serif");
         tag.textContent = `Δ ${ed.sim_delta.toFixed(2)}`;
@@ -217,11 +217,11 @@ export function renderV4Lineage(container: HTMLElement, bundle: AppDataBundle): 
           width:250px;
           padding:10px 12px;
           border:${isEm ? "2px solid var(--static)" : isAnchor ? "2px solid var(--lamp)" : "1px solid var(--rule-paper)"};
-          box-shadow:0 8px 20px rgba(0,0,0,0.38);
+          box-shadow:0 8px 20px rgba(28,37,52,0.14);
           z-index:${isAnchor ? 3 : 2};
         `;
         card.innerHTML = `
-          <span style="position:absolute;top:-5px;left:12px;width:9px;height:9px;border-radius:50%;background:#E0457B;border:1px solid #191B22;"></span>
+          <span style="position:absolute;top:-5px;left:12px;width:9px;height:9px;border-radius:50%;background:#B23A46;border:1px solid #FFFDF8;"></span>
           <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-muted);">
             <strong>${bundle.langNames[n.lang]?.en ?? n.lang}</strong>
             <span class="tabular">${n.date}</span>

@@ -25,7 +25,7 @@ export function renderV5Proof(container: HTMLElement, bundle: AppDataBundle): vo
     </p>
   `;
 
-  const torn = createTornEdgeSvg("#0A1026", "#F5F2E9");
+  const torn = createTornEdgeSvg("#EFEAE0", "#F6F3EC");
 
   // Light editorial Paper World (ref-12)
   const paper = document.createElement("div");
@@ -36,22 +36,22 @@ export function renderV5Proof(container: HTMLElement, bundle: AppDataBundle): vo
   metricsRow.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--rule-paper);";
 
   const c1 = document.createElement("div");
-  c1.appendChild(createLeaderCallout(`E1 Recall@5 (n=${e1.n ?? 0})`, `${((e1.recall_at_5_centered ?? 0) * 100).toFixed(1)}%`, "#B8681C"));
-  c1.appendChild(createCometGlyphSvg(Number(e1.recall_at_5_raw ?? 0), Number(e1.recall_at_5_centered ?? 0), "Raw → centered", "#B8681C", "#191B22"));
+  c1.appendChild(createLeaderCallout(`E1 Recall@5 (n=${e1.n ?? 0})`, `${((e1.recall_at_5_centered ?? 0) * 100).toFixed(1)}%`, "#9A5A12"));
+  c1.appendChild(createCometGlyphSvg(Number(e1.recall_at_5_raw ?? 0), Number(e1.recall_at_5_centered ?? 0), "Raw → centered", "#9A5A12", "#1C2534"));
 
   const c2 = document.createElement("div");
-  c2.appendChild(createLeaderCallout(`E4 Purity@10 (n=${e4.n ?? 0})`, `${((e4.purity_at_10_centered ?? 0) * 100).toFixed(1)}%`, "#B8681C"));
-  c2.appendChild(createCometGlyphSvg(Number(e4.purity_at_10_raw ?? 0), Number(e4.purity_at_10_centered ?? 0), "Script cone collapse", "#B8681C", "#191B22"));
+  c2.appendChild(createLeaderCallout(`E4 Purity@10 (n=${e4.n ?? 0})`, `${((e4.purity_at_10_centered ?? 0) * 100).toFixed(1)}%`, "#9A5A12"));
+  c2.appendChild(createCometGlyphSvg(Number(e4.purity_at_10_raw ?? 0), Number(e4.purity_at_10_centered ?? 0), "Script cone collapse", "#9A5A12", "#1C2534"));
 
   const c3 = document.createElement("div");
-  c3.appendChild(createLeaderCallout(`E3 Scam AUROC (n=${e3.n ?? 0})`, `${Number(e3.auroc_knn ?? 0).toFixed(3)}`, "#B8681C"));
+  c3.appendChild(createLeaderCallout(`E3 Scam AUROC (n=${e3.n ?? 0})`, `${Number(e3.auroc_knn ?? 0).toFixed(3)}`, "#9A5A12"));
   const e3Sub = document.createElement("div");
   e3Sub.style.cssText = "font-size:13px;color:var(--ink-muted);margin-top:6px;";
   e3Sub.textContent = `Centroid: ${Number(e3.auroc_centroid ?? 0).toFixed(3)}${e3.auroc_instruction != null ? ` · Instruction: ${Number(e3.auroc_instruction).toFixed(3)}` : ""} · FPR@TPR0.9: ${Number(e3.fpr_at_tpr90 ?? 0).toFixed(3)}`;
   c3.appendChild(e3Sub);
 
   const c4 = document.createElement("div");
-  c4.appendChild(createLeaderCallout(`E2 Precision @ τ_hi`, `${((e2.precision ?? 0) * 100).toFixed(1)}%`, "#B8681C"));
+  c4.appendChild(createLeaderCallout(`E2 Precision @ τ_hi`, `${((e2.precision ?? 0) * 100).toFixed(1)}%`, "#9A5A12"));
   const e2Sub = document.createElement("div");
   e2Sub.style.cssText = "font-size:13px;color:var(--ink-muted);margin-top:6px;";
   e2Sub.textContent = `Coverage: ${((e2.coverage ?? 0) * 100).toFixed(1)}% · τ_hi=${e2.tau_hi ?? "—"}, τ_lo=${e2.tau_lo ?? "—"} (n=${e2.n ?? 0})`;
@@ -85,7 +85,7 @@ export function renderV5Proof(container: HTMLElement, bundle: AppDataBundle): vo
     t.setAttribute("y", "22");
     t.setAttribute("text-anchor", "middle");
     t.setAttribute("font-size", "11");
-    t.setAttribute("fill", "#191B22");
+    t.setAttribute("fill", "#1C2534");
     t.textContent = bundle.langNames[lg]?.short ?? lg.toUpperCase();
     bSvg.appendChild(t);
   });
@@ -96,7 +96,7 @@ export function renderV5Proof(container: HTMLElement, bundle: AppDataBundle): vo
     lbl.setAttribute("x", "8");
     lbl.setAttribute("y", String(cy + 4));
     lbl.setAttribute("font-size", "12");
-    lbl.setAttribute("fill", "#191B22");
+    lbl.setAttribute("fill", "#1C2534");
     lbl.textContent = clusterChipLabel(cl, bundle.gapMatrix, clusters).slice(0, 34);
     bSvg.appendChild(lbl);
 
@@ -104,7 +104,7 @@ export function renderV5Proof(container: HTMLElement, bundle: AppDataBundle): vo
       const cx = 245 + li * 46;
       const counts = cellLookup.get(`${cl.cluster_id}|${lg}`) ?? { w: 0, r: 0 };
       const radius = counts.r > 0 ? Math.min(14, 5 + Math.sqrt(counts.r) * 2.5) : counts.w > 0 ? 4.5 : 2;
-      const fill = counts.w > 0 ? "#B8681C" : counts.r > 0 ? "#E0457B" : "#191B22";
+      const fill = counts.w > 0 ? "#9A5A12" : counts.r > 0 ? "#B23A46" : "#1C2534";
       const opacity = counts.w > 0 ? Math.min(0.95, 0.35 + counts.w * 0.15) : counts.r > 0 ? 0.78 : 0.14;
       const dot = document.createElementNS(ns, "circle");
       dot.setAttribute("cx", String(cx));
@@ -128,7 +128,7 @@ export function renderV5Proof(container: HTMLElement, bundle: AppDataBundle): vo
     </p>
     <table style="width:100%;border-collapse:collapse;font-size:13px;" class="tabular">
       <thead>
-        <tr style="border-bottom:1.5px solid #191B22;text-align:left;">
+        <tr style="border-bottom:1.5px solid #1C2534;text-align:left;">
           <th style="padding:6px;">Purpose</th>
           <th style="padding:6px;text-align:right;">Calls</th>
           <th style="padding:6px;text-align:right;">Texts</th>
@@ -173,7 +173,7 @@ export function renderV5Proof(container: HTMLElement, bundle: AppDataBundle): vo
     <h2 class="chapter-title" style="font-size:26px;margin:0 0 6px;">Corpus coverage (${bundle.corpus.length} items)</h2>
     <table style="width:100%;border-collapse:collapse;font-size:13px;" class="tabular">
       <thead>
-        <tr style="border-bottom:1.5px solid #191B22;text-align:left;">
+        <tr style="border-bottom:1.5px solid #1C2534;text-align:left;">
           <th style="padding:5px;">Language</th>
           <th style="padding:5px;text-align:right;">Warnings</th>
           <th style="padding:5px;text-align:right;">Scam exemplars</th>
@@ -222,7 +222,7 @@ export function renderV5Proof(container: HTMLElement, bundle: AppDataBundle): vo
     matSection.innerHTML = `
       <h2 class="chapter-title" style="font-size:24px;margin:0 0 6px;">Matryoshka dimension sweep (E1)</h2>
       <table style="width:100%;max-width:520px;border-collapse:collapse;font-size:13px;" class="tabular">
-        <thead><tr style="border-bottom:1.5px solid #191B22;text-align:left;"><th style="padding:5px;">Dims</th><th style="padding:5px;text-align:right;">Recall@5</th><th style="padding:5px;text-align:right;">MRR</th><th style="padding:5px;text-align:right;">FP16 size (MB)</th></tr></thead>
+        <thead><tr style="border-bottom:1.5px solid #1C2534;text-align:left;"><th style="padding:5px;">Dims</th><th style="padding:5px;text-align:right;">Recall@5</th><th style="padding:5px;text-align:right;">MRR</th><th style="padding:5px;text-align:right;">FP16 size (MB)</th></tr></thead>
         <tbody>
           ${dimsSweep.map((r: any) => `<tr style="border-bottom:1px solid var(--rule-paper);"><td style="padding:5px;">${r.dims}</td><td style="padding:5px;text-align:right;">${(r.recall_at_5 * 100).toFixed(1)}%</td><td style="padding:5px;text-align:right;">${Number(r.mrr).toFixed(3)}</td><td style="padding:5px;text-align:right;">${r.payload_mb_fp16}</td></tr>`).join("")}
         </tbody>

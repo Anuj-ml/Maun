@@ -123,7 +123,7 @@ export function renderEvidenceSheet(opts: EvidenceSheetOptions): HTMLElement {
         <div style="position:relative;height:14px;background:rgba(25,27,34,0.12);margin:8px 0 6px;">
           <div style="height:100%;width:${pct.toFixed(1)}%;background:${isAbstain ? "#5e6472" : "var(--ink)"};"></div>
           <div title="Weak threshold ${tauLo.toFixed(2)}" style="position:absolute;left:${loPct}%;top:-3px;bottom:-3px;width:2px;background:var(--cobalt);"></div>
-          <div title="Match threshold ${tauHi.toFixed(2)}" style="position:absolute;left:${hiPct}%;top:-3px;bottom:-3px;width:2px;background:#b8254d;"></div>
+          <div title="Match threshold ${tauHi.toFixed(2)}" style="position:absolute;left:${hiPct}%;top:-3px;bottom:-3px;width:2px;background:#9A2F3B;"></div>
         </div>
         <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-muted);" class="tabular">
           <span>0.00</span>
@@ -137,14 +137,14 @@ export function renderEvidenceSheet(opts: EvidenceSheetOptions): HTMLElement {
     const signalsHtml = topSignals.length
       ? `
         <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--rule-paper);">
-          <div style="font-size:13px;font-weight:600;margin-bottom:6px;color:${riskCrossed ? "#9e1c47" : "var(--ink)"};">
+          <div style="font-size:13px;font-weight:600;margin-bottom:6px;color:${riskCrossed ? "#9A2F3B" : "var(--ink)"};">
             Pattern signals ${riskCrossed ? "(elevated scam-pattern signal)" : "(no scam pattern threshold crossed; caveat applies)"}
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             ${topSignals
               .map(
                 ([st, sc]) => `
-                <span class="tabular" style="padding:4px 9px;border:1px solid ${sc >= tauScam ? "#E0457B" : "var(--rule-paper)"};background:${sc >= tauScam ? "rgba(224,69,123,0.12)" : "transparent"};font-size:13px;">
+                <span class="tabular" style="padding:4px 9px;border:1px solid ${sc >= tauScam ? "#B23A46" : "var(--rule-paper)"};background:${sc >= tauScam ? "rgba(178,58,70,0.12)" : "transparent"};font-size:13px;">
                   ${escapeHtml(labelScamType(st))}: <strong>${sc >= 0 ? "+" : ""}${sc.toFixed(3)}</strong>
                 </span>`,
               )
@@ -163,7 +163,7 @@ export function renderEvidenceSheet(opts: EvidenceSheetOptions): HTMLElement {
           const alpha = isHot ? Math.min(0.42, 0.14 + Math.max(0, s.score) * 1.1) : 0;
           const adv = s.advisory_id ? bundle.corpusById.get(s.advisory_id) : undefined;
           return `
-            <div style="padding:7px 9px;margin-bottom:6px;border-left:3px solid ${isHot ? "#E0457B" : "rgba(25,27,34,0.18)"};background:${isHot ? `rgba(224,69,123,${alpha.toFixed(2)})` : "rgba(25,27,34,0.03)"};">
+            <div style="padding:7px 9px;margin-bottom:6px;border-left:3px solid ${isHot ? "#B23A46" : "rgba(25,27,34,0.18)"};background:${isHot ? `rgba(178,58,70,${alpha.toFixed(2)})` : "rgba(25,27,34,0.03)"};">
               <div style="font-family:var(--font-body);font-size:15px;">${escapeHtml(s.text)}</div>
               <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;" class="tabular">
                 Signal: ${s.score >= 0 ? "+" : ""}${s.score.toFixed(3)}
@@ -244,8 +244,8 @@ export function renderEvidenceSheet(opts: EvidenceSheetOptions): HTMLElement {
       const card = document.createElement("div");
       card.style.cssText = `
         padding:10px 12px;
-        background:rgba(255,255,255,0.58);
-        border:1px solid ${idx === 0 ? "#E0457B" : "rgba(25,27,34,0.2)"};
+        background:rgba(255,253,248,0.72);
+        border:1px solid ${idx === 0 ? "#B23A46" : "rgba(25,27,34,0.2)"};
         opacity:${opacity};
         filter:blur(${blurPx}px);
         transition:filter 0.2s ease, opacity 0.2s ease;
@@ -270,10 +270,10 @@ export function renderEvidenceSheet(opts: EvidenceSheetOptions): HTMLElement {
     filSvg.setAttribute("viewBox", "0 0 420 44");
     filSvg.style.cssText = "width:100%;height:38px;display:block;margin-bottom:6px;";
     filSvg.innerHTML = `
-      <circle cx="210" cy="8" r="4" fill="#191B22"/>
-      <path d="M 210 8 C 210 28, 70 16, 65 40" fill="none" stroke="#191B22" stroke-opacity="0.45" stroke-width="1"/>
-      <path d="M 210 8 C 210 26, 210 22, 210 40" fill="none" stroke="#E0457B" stroke-opacity="0.8" stroke-width="1.3"/>
-      <path d="M 210 8 C 210 28, 350 16, 355 40" fill="none" stroke="#191B22" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="210" cy="8" r="4" fill="#1C2534"/>
+      <path d="M 210 8 C 210 28, 70 16, 65 40" fill="none" stroke="#1C2534" stroke-opacity="0.45" stroke-width="1"/>
+      <path d="M 210 8 C 210 26, 210 22, 210 40" fill="none" stroke="#B23A46" stroke-opacity="0.8" stroke-width="1.3"/>
+      <path d="M 210 8 C 210 28, 350 16, 355 40" fill="none" stroke="#1C2534" stroke-opacity="0.35" stroke-width="1"/>
     `;
     ex.append(filSvg, filWrap);
     desk.appendChild(ex);

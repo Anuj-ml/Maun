@@ -17,7 +17,11 @@ All 12 images in `docs/refs/` visually inspected and pixel-sampled (`2026-12-17`
 | `ref-11` | Warm craft `#988878`–`#181818`, paper grain opacity `0.05`, notched folder tabs, crisp 1-bit pixel dither `#181818`/`#989898` | Desktop stacked folder tab navigation (V0–V5), subtle paper grain on Paper sheets, dithered pixel static texture for `gap` accessibility | Khaki palette, decorative barcodes & `CODE_00x //` labels |
 | `ref-12` | Editorial paper `#F4F2EA`, ink `#1C1C22`, active accent `#C97A2B` (deepened amber), dotted arc (`1px dashed`), light serif numerals `~42px` | Dotted arc α scrubber (`0, .25, .5, .75, 1`) with enlarged active serif numeral, V5 Proof light editorial Paper world with deepened amber highlights | Decorative scene illustrations |
 
-## Derived Maun Token Mapping
+## User override (2026-12-18): light-first product
+
+Anuj rejected the dark-theme ground. Dark refs stay the source for **parts and composition** (ref-02 frames/torn edge, ref-03 filaments, ref-04 leader lines, ref-08 hex dock, ref-09 strings, ref-10 sheets/tabs/stamps, ref-11 dither, ref-12 arc). Ground colours above are **not** used. Sampled light replacement: page `#F6F3EC` and surface `#FFFDF8` (ref-12 editorial paper, ref-07/08 pale grounds), ink `#1C2534`, muted `#5E6875`, warned `#9A5A12` with fill `#F2D9A4` + core `#FFE6AD` (ref-12 deepened amber), gap/risk `#B23A46` with fill `#F4DEDB` + 1-bit dither (ref-04 alarm red, darkened for ≥4.5:1 on paper), no data `#E6E9ED`, cobalt accent `#3B5BA8` kept only behind evidence sheets (ref-10). Semantics unchanged: warmth = warning, dither = gap, flat grey = no data.
+
+## Derived Maun Token Mapping (dark refs; historical, not shipped)
 - `--bg-midnight: #0A1026` (ref-01 deep navy, no pure black)
 - `--bg-harbor: #152142` (ref-01/06 secondary night surface)
 - `--accent-lamp: #F4C77B` / `--accent-lamp-core: #FFE8B3` (ref-01 warm gold)

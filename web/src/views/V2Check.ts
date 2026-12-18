@@ -35,7 +35,7 @@ export function renderV2Check(
     : "Demo snapshot mode: live embedding is offline. Click any sample chip below to inspect a precomputed result.";
   textarea.disabled = !bundle.liveMode;
   textarea.style.cssText =
-    "width:100%;padding:12px;background:#0A1026;color:var(--ink-night);border:1px solid var(--harbor-edge);font-family:var(--font-body);font-size:16px;resize:vertical;";
+    "width:100%;padding:12px;background:#FFFDF8;color:var(--ink-night);border:1px solid var(--harbor-edge);font-family:var(--font-body);font-size:16px;resize:vertical;";
 
   const btnRow = document.createElement("div");
   btnRow.style.cssText = "display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;";
@@ -46,7 +46,7 @@ export function renderV2Check(
   checkBtn.disabled = !bundle.liveMode;
   checkBtn.style.cssText = `
     min-height:44px;padding:10px 18px;font-weight:600;border:none;cursor:${bundle.liveMode ? "pointer" : "not-allowed"};
-    background:${bundle.liveMode ? "var(--lamp)" : "#283559"};color:${bundle.liveMode ? "#191B22" : "var(--fog)"};
+    background:${bundle.liveMode ? "var(--lamp)" : "#DDE2E8"};color:${bundle.liveMode ? "#FFFFFF" : "var(--fog)"};
   `;
 
   const clearBtn = document.createElement("button");
@@ -67,7 +67,7 @@ export function renderV2Check(
 
   const renderEmpty = () => {
     rightPanel.innerHTML = `
-      <div style="border:1px solid var(--harbor-edge);background:rgba(21,33,66,0.45);padding:22px;color:var(--fog);">
+      <div style="border:1px solid var(--harbor-edge);background:rgba(255,253,248,0.92);padding:22px;color:var(--fog);">
         <div class="italic-annot" style="font-size:24px;color:var(--ink-night);margin-bottom:6px;">Ready to inspect</div>
         <p style="margin:0;font-size:15px;">
           ${
@@ -99,7 +99,7 @@ export function renderV2Check(
     chip.type = "button";
     chip.textContent = smp.label;
     chip.style.cssText =
-      "min-height:40px;padding:6px 11px;background:#0A1026;color:var(--lamp);border:1px solid rgba(244,199,123,0.4);cursor:pointer;font-size:13px;text-align:left;";
+      "min-height:40px;padding:6px 11px;background:#FFFDF8;color:var(--lamp);border:1px solid rgba(154,90,18,0.45);cursor:pointer;font-size:13px;text-align:left;";
     chip.addEventListener("click", () => showSample(smp));
     chips.appendChild(chip);
   });
@@ -138,7 +138,7 @@ export function renderV2Check(
       );
     } catch (err) {
       rightPanel.innerHTML = `
-        <div style="border:1px solid var(--static);background:rgba(224,69,123,0.12);padding:16px;">
+        <div style="border:1px solid var(--static);background:rgba(178,58,70,0.10);padding:16px;">
           <strong>Check could not reach the live API.</strong>
           <p style="margin:6px 0 0;font-size:14px;color:var(--fog);">Select one of the sample chips on the left to inspect precomputed results (${String(err)}).</p>
         </div>

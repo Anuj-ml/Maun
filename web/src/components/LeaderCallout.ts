@@ -75,7 +75,7 @@ export function createCometGlyphSvg(
   return svg;
 }
 
-export function createLeaderCallout(label: string, value: string, accent = "#F4C77B"): HTMLElement {
+export function createLeaderCallout(label: string, value: string, accent = "#9A5A12"): HTMLElement {
   const row = document.createElement("div");
   row.style.display = "flex";
   row.style.flexDirection = "column";

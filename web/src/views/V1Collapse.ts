@@ -5,35 +5,35 @@ import { labelScamType } from "../lib/script";
 import type { CorpusItem, ViewId } from "../lib/types";
 
 const SCRIPT_PALETTE: Record<string, string> = {
-  devanagari: "#F4C77B",
-  latin: "#6EA8FE",
-  tamil: "#5ED6B3",
-  bengali: "#F29D79",
-  gujarati: "#C7A6FF",
-  odia: "#E680A7",
-  telugu: "#92D66B",
-  malayalam: "#6CD4E8",
-  gurmukhi: "#FFD166",
-  arabic: "#B8B8FF",
-  kannada: "#A0E7E5",
-  olchiki: "#FFAEBC",
-  meeteimayek: "#B4F8C8",
-  mixed: "#D0D7E8",
+  devanagari: "#9A5A12",
+  latin: "#2F5FA8",
+  tamil: "#2E8073",
+  bengali: "#A85832",
+  gujarati: "#7256A8",
+  odia: "#A84470",
+  telugu: "#5B8A2E",
+  malayalam: "#2E7C9A",
+  gurmukhi: "#B07A12",
+  arabic: "#6258A8",
+  kannada: "#3E867F",
+  olchiki: "#A84663",
+  meeteimayek: "#3F8A5C",
+  mixed: "#6B7280",
 };
 
 const SCAM_PALETTE: Record<string, string> = {
-  digital_arrest: "#E0457B",
-  kyc_freeze: "#F4C77B",
-  fake_govt_scheme: "#6EA8FE",
-  investment_task: "#5ED6B3",
-  electricity_disconnect: "#F29D79",
-  parcel_customs: "#C7A6FF",
-  job_task: "#92D66B",
-  lottery_prize: "#FFD166",
-  upi_refund_qr: "#6CD4E8",
-  aadhaar_pan_update: "#FFAEBC",
-  loan_app: "#B8B8FF",
-  other: "#5A6585",
+  digital_arrest: "#B23A46",
+  kyc_freeze: "#9A5A12",
+  fake_govt_scheme: "#2F5FA8",
+  investment_task: "#2E8073",
+  electricity_disconnect: "#A85832",
+  parcel_customs: "#7256A8",
+  job_task: "#5B8A2E",
+  lottery_prize: "#B07A12",
+  upi_refund_qr: "#2E7C9A",
+  aadhaar_pan_update: "#A84663",
+  loan_app: "#6258A8",
+  other: "#6B7280",
 };
 
 export interface ProbeState {
@@ -67,7 +67,7 @@ export async function renderV1Collapse(
 
   // Left: Sticky Galaxy Canvas + Region Select Box (ref-06)
   const canvasBox = document.createElement("div");
-  canvasBox.style.cssText = "border:1px solid var(--harbor-edge);background:#070C1F;padding:10px;position:relative;";
+  canvasBox.style.cssText = "border:1px solid var(--harbor-edge);background:#FAF7EF;padding:10px;position:relative;";
 
   const canvas = document.createElement("canvas");
   canvas.width = 760;
@@ -110,17 +110,17 @@ export async function renderV1Collapse(
   const r5Raw = Number(bundle.evalData?.E1?.recall_at_5_raw ?? 0);
   const r5Cen = Number(bundle.evalData?.E1?.recall_at_5_centered ?? 0);
 
-  metricsCard.appendChild(createCometGlyphSvg(pRaw, pCen, "Script purity@10 (lower = less script cone)", "#E0457B", "#F0ECE3"));
-  metricsCard.appendChild(createCometGlyphSvg(r5Raw, r5Cen, "Cross-lingual Recall@5", "#F4C77B", "#F0ECE3"));
+  metricsCard.appendChild(createCometGlyphSvg(pRaw, pCen, "Script purity@10 (lower = less script cone)", "#B23A46", "#1C2534"));
+  metricsCard.appendChild(createCometGlyphSvg(r5Raw, r5Cen, "Cross-lingual Recall@5", "#9A5A12", "#1C2534"));
   metricsCard.appendChild(createLeaderCallout("Centered Recall@5", `${(r5Cen * 100).toFixed(1)}%`));
 
   const selCard = document.createElement("div");
-  selCard.style.cssText = "border:1px solid var(--harbor-edge);background:rgba(21,33,66,0.55);padding:14px;font-size:13px;max-height:260px;overflow:auto;";
+  selCard.style.cssText = "border:1px solid var(--harbor-edge);background:rgba(255,253,248,0.92);padding:14px;font-size:13px;max-height:260px;overflow:auto;";
   selCard.innerHTML = `<div style="font-weight:600;margin-bottom:6px;">Region select (drag on galaxy)</div><div style="color:var(--fog);">No region selected yet. Drag a box with handles A–D over the galaxy to list points and their languages.</div>`;
 
   if (probe) {
     const probeNote = document.createElement("div");
-    probeNote.style.cssText = "border:1px solid var(--lamp);background:rgba(244,199,123,0.1);padding:10px 12px;font-size:13px;";
+    probeNote.style.cssText = "border:1px solid var(--lamp);background:rgba(154,90,18,0.08);padding:10px 12px;font-size:13px;";
     probeNote.innerHTML = `
       <div style="color:var(--lamp);font-weight:600;">Probe dot active from Check</div>
       <div style="color:var(--ink-night);margin:4px 0;">"${probe.queryText.slice(0, 90)}"</div>
@@ -156,8 +156,8 @@ export async function renderV1Collapse(
       ry: rxy[1],
       cx: cxy[0],
       cy: cxy[1],
-      scriptColor: SCRIPT_PALETTE[item?.script ?? "latin"] ?? "#94A3C4",
-      scamColor: SCAM_PALETTE[item?.scam_type ?? "other"] ?? "#5A6585",
+      scriptColor: SCRIPT_PALETTE[item?.script ?? "latin"] ?? "#5E6875",
+      scamColor: SCAM_PALETTE[item?.scam_type ?? "other"] ?? "#6B7280",
     };
   });
 
@@ -218,7 +218,7 @@ export async function renderV1Collapse(
         const [hx, hy] = toCanvas(hnx, hny);
         ctx.save();
         ctx.setLineDash([3, 4]);
-        ctx.strokeStyle = "#F4C77B";
+        ctx.strokeStyle = "#9A5A12";
         ctx.lineWidth = 1.1;
         ctx.beginPath();
         ctx.moveTo(hx, hy);
@@ -234,12 +234,12 @@ export async function renderV1Collapse(
       const [gx, gy] = toCanvas(probeXY[0], probeXY[1]);
       ctx.beginPath();
       ctx.arc(gx, gy, 11, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(244,199,123,0.28)";
+      ctx.fillStyle = "rgba(154,90,18,0.12)";
       ctx.fill();
       ctx.beginPath();
       ctx.arc(gx, gy, 5, 0, Math.PI * 2);
-      ctx.fillStyle = "#FFE8B3";
-      ctx.strokeStyle = "#E0457B";
+      ctx.fillStyle = "#9A5A12";
+      ctx.strokeStyle = "#B23A46";
       ctx.lineWidth = 2;
       ctx.fill();
       ctx.stroke();
@@ -251,7 +251,7 @@ export async function renderV1Collapse(
       const y = Math.min(dragRect.y0, dragRect.y1);
       const w = Math.abs(dragRect.x1 - dragRect.x0);
       const h = Math.abs(dragRect.y1 - dragRect.y0);
-      ctx.strokeStyle = "#94C4F4";
+      ctx.strokeStyle = "#2F5FA8";
       ctx.lineWidth = 1.2;
       ctx.strokeRect(x, y, w, h);
       const corners: [number, number, string][] = [
@@ -263,11 +263,11 @@ export async function renderV1Collapse(
       corners.forEach(([cx, cy, ch]) => {
         ctx.beginPath();
         ctx.arc(cx, cy, 8, 0, Math.PI * 2);
-        ctx.fillStyle = "#0A1026";
+        ctx.fillStyle = "#FFFDF8";
         ctx.fill();
-        ctx.strokeStyle = "#94C4F4";
+        ctx.strokeStyle = "#2F5FA8";
         ctx.stroke();
-        ctx.fillStyle = "#F0ECE3";
+        ctx.fillStyle = "#1C2534";
         ctx.font = "10px Inter, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";

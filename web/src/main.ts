@@ -47,13 +47,13 @@ async function boot(): Promise<void> {
   const root = document.getElementById("app");
   if (!root) return;
 
-  root.innerHTML = `<div style="padding:32px;color:#94A3C4;font-family:Inter,sans-serif;">Loading Maun index…</div>`;
+  root.innerHTML = `<div style="padding:32px;color:#5E6875;font-family:Inter,sans-serif;">Loading Maun index…</div>`;
 
   let bundle: AppDataBundle;
   try {
     bundle = await loadInitialData();
   } catch (err) {
-    root.innerHTML = `<div style="padding:32px;color:#E0457B;">Failed to load Maun data: ${String(err)}</div>`;
+    root.innerHTML = `<div style="padding:32px;color:#B23A46;">Failed to load Maun data: ${String(err)}</div>`;
     return;
   }
 

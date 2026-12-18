@@ -8,12 +8,13 @@ Think night-light satellite imagery. **Light = warning exists. Darkness with sta
 
 ## 2. Design plan (tokens)
 
-**Colour (named; keep semantic):**
-- Midnight `#0D1430` page · Harbor `#172449` surfaces · Lamp `#F4C77B` warning present
-- Static `#E0457B` gap / risk (used only for gaps and risk, nowhere else) · Fog `#8E9BBA` secondary text
-- Paper `#F3EBDD` evidence panels (matched advisory cards, chat detail) · Ink `#1A1A22` text on Paper
+**Colour (named; keep semantic):** Anuj overrode the dark reference palette on 2026-12-18: the product is light-first. Dark refs supply composition and parts (hairlines, torn edge, file tabs, dither, arcs), not the ground colour.
+- Page `#F6F3EC` · Surface `#FFFDF8` · Surface alt `#EFEAE0` · Rule `rgba(28,37,52,0.16)`
+- Warned `#9A5A12` (text/stroke) with fill `#F2D9A4` and core `#FFE6AD` — light = warning indexed
+- Gap / risk `#B23A46` with fill `#F4DEDB` + dither (used only for gaps and risk) · No data `#E6E9ED`
+- Ink `#1C2534` · Muted `#5E6875` · Cobalt `#3B5BA8` (small evidence-desk accent only)
 
-**Palette status:** the hex values above are provisional. Final values are sampled from `docs/refs/` (night navy and gold from ref-01, Paper and cobalt from ref-10, the alarm hue from ref-04) and logged in `docs/refs/NOTES.md` and `DECISIONS.md`. Keep the semantics.
+**Palette status:** final light values are logged in `docs/refs/NOTES.md` and `DECISIONS.md`. Keep the semantics: warmth = warning exists, dithered rust = reported with no warning, flat grey = no data.
 
 **Type (from the references):** display serif = a light, high-contrast serif for statuses and big numerals (ref-10, ref-12); chapter titles = a condensed bold grotesque (ref-04); annotations = italic serif (ref-04, ref-10); body = Newsreader or equivalent readable serif/sans, generous line-height; Indic = Noto Serif / Noto Sans per script, **self-hosted subsets** for all scripts present in the corpus (Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam, Arabic/Urdu, Ol Chiki, Meetei Mayek). Tabular numerals for data. Sentence case everywhere. Line length <70 characters.
 

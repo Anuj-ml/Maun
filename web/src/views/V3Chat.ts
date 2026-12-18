@@ -34,7 +34,7 @@ export function renderV3Chat(
 
   const dropPanel = document.createElement("div");
   dropPanel.style.cssText =
-    "border:1px dashed rgba(244,199,123,0.45);background:var(--harbor);padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px;";
+    "border:1px dashed rgba(154,90,18,0.40);background:var(--harbor);padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px;";
 
   const fileLabel = document.createElement("label");
   fileLabel.style.cssText = "display:inline-flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;";
@@ -48,7 +48,7 @@ export function renderV3Chat(
   sampleBtn.type = "button";
   sampleBtn.textContent = "Try with a sample chat (constructed)";
   sampleBtn.style.cssText =
-    "min-height:44px;padding:8px 14px;background:var(--lamp);color:#191B22;border:none;font-weight:600;cursor:pointer;";
+    "min-height:44px;padding:8px 14px;background:var(--lamp);color:#FFFFFF;border:none;font-weight:600;cursor:pointer;";
 
   dropPanel.append(fileLabel, sampleBtn);
 
@@ -59,7 +59,7 @@ export function renderV3Chat(
   splitGrid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px;align-items:start;";
 
   const timelineCol = document.createElement("div");
-  timelineCol.style.cssText = "border:1px solid var(--harbor-edge);background:#090F24;padding:14px;";
+  timelineCol.style.cssText = "border:1px solid var(--harbor-edge);background:#F7F4EC;padding:14px;";
 
   const detailCol = document.createElement("div");
   detailCol.innerHTML = `<div style="border:1px solid var(--harbor-edge);padding:20px;color:var(--fog);">Load the constructed sample chat or drop a WhatsApp .txt export above, then click any flagged bead to inspect its evidence sheet.</div>`;
@@ -216,7 +216,7 @@ export function renderV3Chat(
       chip.type = "button";
       chip.textContent = `${labelScamType(g.type)} · ${g.count}× across ${g.scripts.size} script${g.scripts.size > 1 ? "s" : ""}`;
       chip.style.cssText =
-        "min-height:40px;padding:6px 12px;background:rgba(224,69,123,0.14);border:1px solid var(--static);color:var(--ink-night);cursor:pointer;font-size:13px;";
+        "min-height:40px;padding:6px 12px;background:rgba(178,58,70,0.10);border:1px solid var(--static);color:var(--ink-night);cursor:pointer;font-size:13px;";
       chip.addEventListener("click", () => selectRow(g.firstRow));
       groupsBar.appendChild(chip);
     });
@@ -246,7 +246,7 @@ export function renderV3Chat(
           const btn = document.createElement("button");
           btn.type = "button";
           btn.style.cssText =
-            "display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--harbor);border:1px solid rgba(224,69,123,0.65);color:var(--ink-night);cursor:pointer;text-align:left;min-height:44px;";
+            "display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--harbor);border:1px solid rgba(178,58,70,0.50);color:var(--ink-night);cursor:pointer;text-align:left;min-height:44px;";
           const sim = r.result?.matches[0]?.sim ?? 0.7;
           const sz = Math.round(10 + sim * 8);
           btn.innerHTML = `
@@ -257,7 +257,7 @@ export function renderV3Chat(
           rowList.appendChild(btn);
         } else {
           const tick = document.createElement("div");
-          tick.style.cssText = "display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(148,163,196,0.55);padding:2px 6px;";
+          tick.style.cssText = "display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(94,104,117,0.70);padding:2px 6px;";
           tick.innerHTML = `<span style="width:6px;height:1px;background:var(--fog);display:inline-block;"></span><span>${r.senderToken}: ${r.text.slice(0, 72)}</span>`;
           rowList.appendChild(tick);
         }
