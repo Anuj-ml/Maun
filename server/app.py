@@ -137,10 +137,16 @@ STATE = _EngineState()
 @app.get("/api/health")
 def health() -> dict:
     live = STATE.is_live_enabled()
+    features = load_features()
+    base_url = os.environ.get("PARAM2_API_BASE_URL", "").strip() or str(features.get("api_base_url", "")).strip()
     return {
         "status": "ok",
         "mode": "live" if live else "snapshot",
         "snapshot_mode": not live,
+        "engine_loaded": STATE.loaded,
+        "engine_ready": STATE.live_ready,
+        "has_api_key": bool(os.environ.get("PARAM2_API_KEY", "").strip()),
+        "has_base_url": bool(base_url),
     }
 
 
