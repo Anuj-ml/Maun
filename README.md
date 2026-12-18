@@ -4,6 +4,8 @@
 
 Maun maps where Indian digital scams are reported across languages without an indexed warning, and matches suspicious WhatsApp/SMS forwards to human-authored advisories across 22 scheduled Indian languages and English. **BharatGen Param 2 Embedding (`bharatgenai/Param2-Embedding-1.4B`) is the only AI model anywhere in the system** — there is no LLM, translator, language-ID classifier, or re-ranker, so Maun cannot hallucinate advice.
 
+**Live full-stack demo: [https://maun-xi.vercel.app/](https://maun-xi.vercel.app/)** — Vite frontend and FastAPI `/api/check`, `/api/chat`, `/api/health` on one Vercel URL (`/api/health` reports `mode: live`). If the Param 2 key expires, the same URL degrades cleanly to precomputed snapshot results.
+
 ## Architecture
 
 ```
@@ -142,7 +144,7 @@ Total API calls: **246** · Total texts embedded: **15443**
 - Languages without public fact-check or regional RSS feeds in our index remain explicitly marked `nodata` rather than padded.
 - Headline gap speaker estimates sum Census 2011 mother-tongue (L1) speaker counts over languages marked `gap` for a cluster; state map fills show dominant language only.
 - Constructed evaluation sets (`romanized_slice.jsonl`, `sample_chat.txt`) are labeled `constructed: true` and reported separately from natural corpus items.
-- See `docs/HUMAN.md` for live Vercel deployment steps and pending human audit sheets (`docs/E5_AUDIT.csv`, `docs/E7_AUDIT.csv`).
+- The deployed demo is at [https://maun-xi.vercel.app/](https://maun-xi.vercel.app/); live mode needs `PARAM2_API_KEY` set in Vercel (see `docs/HUMAN.md`). Pending human audit sheets: `docs/E5_AUDIT.csv`, `docs/E7_AUDIT.csv`.
 
 ## Credits
 
